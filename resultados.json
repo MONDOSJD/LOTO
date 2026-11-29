@@ -967,5 +967,62 @@
     "ganadores": "984619"
    }
   ]
+ },
+ "2026-11-28": {
+  "n": [
+   5,
+   6,
+   15,
+   25,
+   39,
+   41
+  ],
+  "c": 8,
+  "r": 3,
+  "bote": "4900000",
+  "escrutinio": [
+   {
+    "tipo": "Especial (6 Aciertos + R)",
+    "cat": 1,
+    "premio": "0",
+    "ganadores": "0"
+   },
+   {
+    "tipo": "1ª (6 Aciertos)",
+    "cat": 2,
+    "premio": "0",
+    "ganadores": "0"
+   },
+   {
+    "tipo": "2ª (5 Aciertos + C)",
+    "cat": 3,
+    "premio": "89993",
+    "ganadores": "2"
+   },
+   {
+    "tipo": "3ª (5 Aciertos)",
+    "cat": 4,
+    "premio": "1783,64",
+    "ganadores": "185"
+   },
+   {
+    "tipo": "4ª (4 Aciertos)",
+    "cat": 5,
+    "premio": "46,54",
+    "ganadores": "10313"
+   },
+   {
+    "tipo": "5ª (3 Aciertos)",
+    "cat": 6,
+    "premio": "8",
+    "ganadores": "195195"
+   },
+   {
+    "tipo": "Reintegro",
+    "cat": 7,
+    "premio": "1",
+    "ganadores": "1044277"
+   }
+  ]
  }
 }
