@@ -15,7 +15,7 @@ window.addEventListener('unhandledrejection',e=>{errs.push('promesa: '+(e.reason
 document.addEventListener('DOMContentLoaded',()=>{if(errs.length)show();setTimeout(()=>{const sp=document.getElementById('splash');if(sp)sp.remove();if(!document.querySelector('#v-inicio .sq')&&!document.body.classList.contains('sub')){errs.push('La pantalla de inicio no se ha dibujado. Versión '+(document.querySelector('meta[name=loto-version]')||{}).content);show()}},6000)});})();
 </script>
 <title>Loto Egipto</title>
-<meta name="loto-version" content="1796222583">
+<meta name="loto-version" content="1796224223">
 <link rel="manifest" href="manifest.json?v=13">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=13">
 <link rel="icon" href="icon-192.png?v=13">
@@ -749,6 +749,7 @@ function applyAuto(){
     m.draws.push({d,wd:'DLMXJVS'[dt.getDay()],p,auto:true});m.draws.sort((a,b)=>a.d-b.d);
   }
   if(ptCh)try{localStorage.setItem(PKEY,JSON.stringify(PT))}catch(e){}
+  {const n=new Date(),ty=n.getFullYear(),tm=n.getMonth()+1,l=meses[meses.length-1];if(l&&(l.y*12+l.m)<(ty*12+tm))meses.push({y:ty,m:tm,tot:[0,0,0],draws:[],pago:null})}
   meses.forEach((m,i)=>{m.enCurso=i===meses.length-1;if(i>=BASE_N-1)m.tot=[0,1,2].map(j=>m.draws.reduce((s,x)=>s+(+x.p[j]||0),0))});
   cur=meses[meses.length-1];
 }
