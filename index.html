@@ -15,7 +15,7 @@ window.addEventListener('unhandledrejection',e=>{errs.push('promesa: '+(e.reason
 document.addEventListener('DOMContentLoaded',()=>{if(errs.length)show();setTimeout(()=>{const sp=document.getElementById('splash');if(sp)sp.remove();if(!document.querySelector('#v-inicio .sq')&&!document.body.classList.contains('sub')){errs.push('La pantalla de inicio no se ha dibujado. Versión '+(document.querySelector('meta[name=loto-version]')||{}).content);show()}},6000)});})();
 </script>
 <title>Loto Egipto</title>
-<meta name="loto-version" content="1796053754">
+<meta name="loto-version" content="1796222583">
 <link rel="manifest" href="manifest.json?v=13">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=13">
 <link rel="icon" href="icon-192.png?v=13">
@@ -767,7 +767,7 @@ function weekTxt(k){const [y,m,d]=k.split('-').map(Number);const a=new Date(y,m-
 let draft=null, ocrState='', editMode=false, semMsg='', showFoto=false, pendFoto=null, dudRows=[];
 const ball=(n,cls='')=>`<span class="nb ${cls}" style="display:inline-flex;align-items:center;justify-content:center">${String(n).padStart(2,'0')}</span>`;
 const apName=k=>k<P.length?P[k]:`Apuesta ${k+1}`;
-function curBol(){const b=getBol();return b&&b.semana===weekKey()?b:null}
+function curBol(){const b=getBol();if(b&&b.semana===weekKey())return b;const h=getHist()[weekKey()];return h&&h.apuestas&&h.apuestas.length?{semana:weekKey(),apuestas:h.apuestas,reintegro:h.reintegro}:null}
 let semWk=null;
 function renderSemana(){
   const nowWk=weekKey(), wk=semWk||nowWk, past=wk!==nowWk;
