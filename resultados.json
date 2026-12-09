@@ -1138,5 +1138,119 @@
     "ganadores": "930960"
    }
   ]
+ },
+ "2026-12-05": {
+  "n": [
+   10,
+   19,
+   20,
+   23,
+   34,
+   42
+  ],
+  "c": 2,
+  "r": 5,
+  "bote": "10500000",
+  "escrutinio": [
+   {
+    "tipo": "Especial (6 Aciertos + R)",
+    "cat": 1,
+    "premio": "0",
+    "ganadores": "0"
+   },
+   {
+    "tipo": "1ª (6 Aciertos)",
+    "cat": 2,
+    "premio": "0",
+    "ganadores": "0"
+   },
+   {
+    "tipo": "2ª (5 Aciertos + C)",
+    "cat": 3,
+    "premio": "49937,32",
+    "ganadores": "4"
+   },
+   {
+    "tipo": "3ª (5 Aciertos)",
+    "cat": 4,
+    "premio": "2543,1",
+    "ganadores": "144"
+   },
+   {
+    "tipo": "4ª (4 Aciertos)",
+    "cat": 5,
+    "premio": "64,44",
+    "ganadores": "8266"
+   },
+   {
+    "tipo": "5ª (3 Aciertos)",
+    "cat": 6,
+    "premio": "8",
+    "ganadores": "165126"
+   },
+   {
+    "tipo": "Reintegro",
+    "cat": 7,
+    "premio": "1",
+    "ganadores": "1172526"
+   }
+  ]
+ },
+ "2026-12-07": {
+  "n": [
+   4,
+   6,
+   24,
+   26,
+   27,
+   43
+  ],
+  "c": 39,
+  "r": 4,
+  "bote": "12000000",
+  "escrutinio": [
+   {
+    "tipo": "Especial (6 Aciertos + R)",
+    "cat": 1,
+    "premio": "0",
+    "ganadores": "0"
+   },
+   {
+    "tipo": "1ª (6 Aciertos)",
+    "cat": 2,
+    "premio": "0",
+    "ganadores": "0"
+   },
+   {
+    "tipo": "2ª (5 Aciertos + C)",
+    "cat": 3,
+    "premio": "103412,97",
+    "ganadores": "1"
+   },
+   {
+    "tipo": "3ª (5 Aciertos)",
+    "cat": 4,
+    "premio": "1708,02",
+    "ganadores": "111"
+   },
+   {
+    "tipo": "4ª (4 Aciertos)",
+    "cat": 5,
+    "premio": "48,83",
+    "ganadores": "5648"
+   },
+   {
+    "tipo": "5ª (3 Aciertos)",
+    "cat": 6,
+    "premio": "8",
+    "ganadores": "104436"
+   },
+   {
+    "tipo": "Reintegro",
+    "cat": 7,
+    "premio": "1",
+    "ganadores": "558816"
+   }
+  ]
  }
 }
