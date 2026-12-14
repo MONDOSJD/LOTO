@@ -1366,5 +1366,62 @@
     "ganadores": "993140"
    }
   ]
+ },
+ "2026-12-14": {
+  "n": [
+   3,
+   23,
+   24,
+   26,
+   33,
+   47
+  ],
+  "c": 25,
+  "r": 6,
+  "bote": "16300000",
+  "escrutinio": [
+   {
+    "tipo": "Especial (6 Aciertos + R)",
+    "cat": 1,
+    "premio": "0",
+    "ganadores": "0"
+   },
+   {
+    "tipo": "1ª (6 Aciertos)",
+    "cat": 2,
+    "premio": "690373,38",
+    "ganadores": "1"
+   },
+   {
+    "tipo": "2ª (5 Aciertos + C)",
+    "cat": 3,
+    "premio": "18658,74",
+    "ganadores": "6"
+   },
+   {
+    "tipo": "3ª (5 Aciertos)",
+    "cat": 4,
+    "premio": "2137,98",
+    "ganadores": "96"
+   },
+   {
+    "tipo": "4ª (4 Aciertos)",
+    "cat": 5,
+    "premio": "42,89",
+    "ganadores": "6960"
+   },
+   {
+    "tipo": "5ª (3 Aciertos)",
+    "cat": 6,
+    "premio": "8",
+    "ganadores": "127317"
+   },
+   {
+    "tipo": "Reintegro",
+    "cat": 7,
+    "premio": "1",
+    "ganadores": "625435"
+   }
+  ]
  }
 }
