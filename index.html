@@ -15,7 +15,7 @@ window.addEventListener('unhandledrejection',e=>{errs.push('promesa: '+(e.reason
 document.addEventListener('DOMContentLoaded',()=>{if(errs.length)show();setTimeout(()=>{const sp=document.getElementById('splash');if(sp)sp.remove();if(!document.querySelector('#v-inicio .sq')&&!document.body.classList.contains('sub')){errs.push('La pantalla de inicio no se ha dibujado. Versión '+(document.querySelector('meta[name=loto-version]')||{}).content);show()}},6000)});})();
 </script>
 <title>Loto Egipto</title>
-<meta name="loto-version" content="1797522884">
+<meta name="loto-version" content="1797523289">
 <link rel="manifest" href="manifest.json?v=13">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=13">
 <link rel="icon" href="icon-192.png?v=13">
@@ -295,12 +295,16 @@ section{display:none}section.on{display:block}
 #v-clasif .card.rec{padding-top:14px;padding-bottom:6px}
 #v-clasif .card.rec h2{font-size:20px;margin-bottom:6px}
 #v-clasif .card.rec h2 small{display:block;margin:2px 0 0;font-size:12px}
-#v-clasif .rec .list li{align-items:center;padding:8px 0;font-size:19px}
-#v-clasif .rec .rn{font-weight:700}
+#v-clasif .rec .list{counter-reset:rp}
+#v-clasif .rec .list li{flex-wrap:wrap;align-items:center;padding:10px 0;font-size:21px;cursor:pointer;counter-increment:rp}
+#v-clasif .rec .rn{font-weight:700;display:flex;align-items:center;gap:8px}
+#v-clasif .rec .rp::before{content:counter(rp) "º";font-style:normal;font-size:14px;font-weight:700;color:var(--muted);min-width:24px;display:inline-block}
+#v-clasif .rec .nopos .rp{display:none}
 #v-clasif .rec .rv{font-weight:800;text-align:right;white-space:nowrap}
-#v-clasif .rec .rv .meta{display:block;font-weight:400;font-size:12px}
-#v-clasif .rec .list li:first-child{font-size:26px;padding:10px 0}
-#v-clasif .rec .list li:first-child .rn{font-weight:800}
+#v-clasif .rec .chev{color:var(--muted);font-weight:400;display:inline-block;transition:transform .2s}
+#v-clasif .rec li.open .chev{transform:rotate(90deg)}
+#v-clasif .rec .rx{display:none;flex-basis:100%;font-size:14px;color:var(--muted);padding:4px 0 0 32px}
+#v-clasif .rec li.open .rx{display:block}
 .row{display:flex;gap:10px;flex-wrap:wrap}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .tile{border:1px solid var(--line);border-radius:12px;padding:12px;position:relative;overflow:hidden}
@@ -601,9 +605,10 @@ function renderHMes(){
   </div>
   <div class="card sorteos">
     ${m.draws.length?`<div class="scroll"><table><thead><tr><th></th>${P.map((p,i)=>`<th>${D.corto[i]}</th>`).join('')}</tr></thead>
-    <tbody>${m.draws.slice().sort((a,b)=>a.d-b.d).map(x=>`<tr><td>${DIA[x.wd]||''} ${x.d}</td>${x.p.map(v=>v>0?`<td><span class="pt">${v}</span></td>`:`<td class="zero">${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
+    <tbody>${m.draws.slice().sort((a,b)=>a.d-b.d).map(x=>{const k=`${m.y}-${String(m.m).padStart(2,'0')}-${String(x.d).padStart(2,'0')}`,ok=!!getRes()[k];return `<tr${ok?` class="drow hdrow" data-dd="${k}"`:''}><td>${DIA[x.wd]||''} ${x.d}${ok?' <span class="chev">›</span>':''}</td>${x.p.map(v=>v>0?`<td><span class="pt">${v}</span></td>`:`<td class="zero">${v}</td>`).join('')}</tr>`}).join('')}</tbody></table></div>`
     :`<p class="note" style="margin:4px 0;text-align:center">En el Excel de este mes solo están los totales, no el detalle de cada sorteo.</p>`}
   </div>`;
+  document.querySelectorAll('#v-hmes .hdrow').forEach(r=>r.onclick=()=>{const [y,mo,d]=r.dataset.dd.split('-').map(Number);semWk=weekKey(new Date(y,mo-1,d));selDay=r.dataset.dd;resEdit=false;editMode=false;semMsg='';location.hash='semana'});
 }
 
 
@@ -612,13 +617,13 @@ function renderRec(){
   const ms=closed().filter(m=>m.tot&&m.tot.every(v=>typeof v==='number'));
   const ml=m=>`${label(m).slice(0,3).toLowerCase()} ${String(m.y).slice(2)}`;
   const nuevo=m=>m.y>2022||(m.y===2022&&m.m>=9);
-  const who=(i,v,extra)=>`<span class="rn">${P[i]}</span><span class="rv">${v}${extra?`<span class="meta">${extra}</span>`:''}</span>`;
+  const who=(i,v,extra)=>`<span class="rn"><i class="rp"></i>${P[i]}</span><span class="rv">${v}${extra?` <span class="chev">›</span>`:''}</span>${extra?`<span class="rx">${extra}</span>`:''}`;
   // rachas de meses
   function streak(test){return [0,1,2].map(i=>{let best={n:0},c=0,st=null;ms.forEach((m,k)=>{if(test(m,i)){if(!c)st=m;c++;if(c>best.n)best={n:c,a:st,b:m}}else c=0});const cur=(()=>{let n=0;for(let k=ms.length-1;k>=0&&test(ms[k],i);k--)n++;return n})();return Object.assign(best,{i,cur})})}
   const isTop=(m,i)=>highs(m.tot).includes(i)&&highs(m.tot).length<3, isLow=(m,i)=>lows(m.tot).includes(i)&&lows(m.tot).length<3;
   const sW=streak(isTop),sL=streak(isLow),sNoL=streak((m,i)=>!lows(m.tot).includes(i)),sNoW=streak((m,i)=>!highs(m.tot).includes(i));
-  const rng=x=>x.n?`${ml(x.a)} – ${ml(x.b)}${x.cur===x.n?' · sigue':''}`:'';
-  const stRows=arr=>arr.slice().sort((a,b)=>b.n-a.n).map((x,k)=>`<li>${who(x.i,x.n+' mes'+(x.n===1?'':'es'),k?'':rng(x))}</li>`).join('');
+  const rng=x=>x.n?`De ${ml(x.a)} a ${ml(x.b)}${x.cur===x.n?' · sigue ahora':''}`:'';
+  const stRows=arr=>arr.slice().sort((a,b)=>b.n-a.n).map(x=>`<li>${who(x.i,x.n+' mes'+(x.n===1?'':'es'),rng(x))}</li>`).join('');
   // meses ganados / perdidos
   const cnt=f=>[0,1,2].map(i=>ms.filter(m=>f(m,i)).length);
   const won=cnt((m,i)=>highs(m.tot).length===1&&highs(m.tot)[0]===i), lost=cnt((m,i)=>lows(m.tot).length===1&&lows(m.tot)[0]===i);
@@ -636,7 +641,7 @@ function renderRec(){
   const bestDraw=[];dr.forEach(x=>x.p.forEach((v,i)=>bestDraw.push({v,i,x})));bestDraw.sort((a,b)=>b.v-a.v);
   const drS=t=>[0,1,2].map(i=>{let b={n:0},c=0,st;dr.forEach(x=>{if(t(x.p[i])){if(!c)st=x;c++;if(c>b.n)b={n:c,a:st,b:x}}else c=0});return Object.assign(b,{i})}).sort((a,b)=>b.n-a.n);
   const dl=x=>`${x.d}/${x.m.m}/${String(x.m.y).slice(2)}`;
-  const drRows=arr=>arr.map((x,k)=>`<li>${who(x.i,x.n+' sorteos',x.n&&!k?dl(x.a)+' – '+dl(x.b):'')}</li>`).join('');
+  const drRows=arr=>arr.map(x=>`<li>${who(x.i,x.n+' sorteos',x.n?'Del '+dl(x.a)+' al '+dl(x.b):'')}</li>`).join('');
   const card=(t,sub,body)=>`<div class="card rec"><h2>${t.replace(/^\S+\s/,'')}${sub?`<small>${sub}</small>`:''}</h2><ul class="list">${body}</ul></div>`;
   const rk=(arr,suf)=>[0,1,2].sort((a,b)=>arr[b]-arr[a]).map(i=>`<li>${who(i,arr[i]+suf)}</li>`).join('');
   $('#v-clasif').innerHTML=
@@ -654,8 +659,9 @@ function renderRec(){
     (bestDraw.length?card('🎯 Más puntos en un sorteo','2010–2021',bestDraw.slice(0,3).map(x=>`<li>${who(x.i,x.v+' pts',dl(x.x))}</li>`).join('')):'')+
     (dr.length?card('📈 Más sorteos seguidos puntuando','2010–2021',drRows(drS(v=>v>0))):'')+
     (dr.length?card('📉 Más sorteos seguidos sin puntuar','2010–2021',drRows(drS(v=>v===0))):'')+
-    card('🤝 Triples empates','los tres igual en el mes',`<li><span class="rn">${triple.length} veces</span><span class="rv">${triple.length?`<span class="meta">última: ${ml(triple[triple.length-1])}</span>`:''}</span></li>`)+
-    `<p class="note" style="text-align:center">Calculado con todos los meses cerrados desde ${MES[ms[0].m-1].toLowerCase()} ${ms[0].y}.</p>`;
+    card('🤝 Triples empates','los tres igual en el mes',`<li class="nopos"><span class="rn"><i class="rp"></i>${triple.length} veces</span><span class="rv">${triple.length?'<span class="chev">›</span>':''}</span>${triple.length?`<span class="rx">${triple.map(ml).join(' · ')}</span>`:''}</li>`)+
+    `<p class="note" style="text-align:center">Toca una fila para ver cuándo fue.<br>Calculado con todos los meses cerrados desde ${MES[ms[0].m-1].toLowerCase()} ${ms[0].y}.</p>`;
+  document.querySelectorAll('#v-clasif .rec li').forEach(li=>{if(li.querySelector('.rx'))li.onclick=()=>li.classList.toggle('open')});
 }
 // ---------- CENAS ----------
 let cenTab='pend';
