@@ -15,7 +15,7 @@ window.addEventListener('unhandledrejection',e=>{errs.push('promesa: '+(e.reason
 document.addEventListener('DOMContentLoaded',()=>{if(errs.length)show();setTimeout(()=>{const sp=document.getElementById('splash');if(sp)sp.remove();if(!document.querySelector('#v-inicio .sq')&&!document.body.classList.contains('sub')){errs.push('La pantalla de inicio no se ha dibujado. Versión '+(document.querySelector('meta[name=loto-version]')||{}).content);show()}},6000)});})();
 </script>
 <title>Loto Egipto</title>
-<meta name="loto-version" content="1797624618">
+<meta name="loto-version" content="1797624714">
 <link rel="manifest" href="manifest.json?v=13">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=13">
 <link rel="icon" href="icon-192.png?v=13">
@@ -604,7 +604,6 @@ function renderHMes(){
         <div class="big">${t[i]}</div>
         <div class="sub">${sh[i]<1e-9?'no paga':'paga '+frac(sh[i])}</div>
       </div>`).join('')})()}</div>
-    ${pg?`<p class="note" style="margin:8px 0 0;text-align:center">Cena${pg.sitio?' en <b>'+pg.sitio+'</b>':''}${pg.fecha?' · '+pg.fecha.split('-').reverse().join('/'):''}</p>`:''}
   </div>
   <div class="card sorteos">
     ${m.draws.length?`<div class="scroll"><table><thead><tr><th></th>${P.map((p,i)=>`<th>${D.corto[i]}</th>`).join('')}</tr></thead>
