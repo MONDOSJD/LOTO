@@ -15,7 +15,7 @@ window.addEventListener('unhandledrejection',e=>{errs.push('promesa: '+(e.reason
 document.addEventListener('DOMContentLoaded',()=>{if(errs.length)show();setTimeout(()=>{const sp=document.getElementById('splash');if(sp)sp.remove();if(!document.querySelector('#v-inicio .sq')&&!document.body.classList.contains('sub')){errs.push('La pantalla de inicio no se ha dibujado. Versión '+(document.querySelector('meta[name=loto-version]')||{}).content);show()}},6000)});})();
 </script>
 <title>Loto Egipto</title>
-<meta name="loto-version" content="1797624714">
+<meta name="loto-version" content="1797624886">
 <link rel="manifest" href="manifest.json?v=13">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=13">
 <link rel="icon" href="icon-192.png?v=13">
@@ -170,9 +170,19 @@ body{min-height:100vh}
 .sq.fotobar.numbar.ok{background:linear-gradient(180deg,#5af08c 0%,#22c45a 55%,#16a548 100%);border:2px solid #14963f;color:#04381a;transform:translateY(-4px);box-shadow:0 9px 0 #0d7a32,0 10px 0 #0a5f27,0 16px 20px rgba(0,0,0,.35),inset 0 3px 0 rgba(255,255,255,.5),inset 0 -5px 0 rgba(0,0,0,.12);transition:transform .08s,box-shadow .08s}
 .sq.fotobar.numbar.ko{background:linear-gradient(180deg,#f47272 0%,#e04848 55%,#c93636 100%);border-color:#b32f2f;box-shadow:0 5px 0 #8f2424,0 9px 14px rgba(0,0,0,.25),inset 0 2px 0 rgba(255,255,255,.35);color:#fff}
 .sq.fotobar.numbar.ok:active{transform:translateY(5px);box-shadow:0 1px 0 #0d7a32,0 2px 0 #0a5f27,0 3px 6px rgba(0,0,0,.3),inset 0 3px 0 rgba(255,255,255,.4)}
+.sq.fotobar.numbar .nbtx>span:last-child{position:relative;z-index:2}
 .sq.fotobar.numbar .nbtx{display:flex;align-items:center;justify-content:center;gap:12px;text-shadow:0 1px 0 rgba(255,255,255,.45)}
-.sq.fotobar.numbar .siren{flex:none;font-size:34px;line-height:1;animation:siren 2.6s ease-in-out infinite}
-@keyframes siren{0%,55%,100%{filter:none;transform:scale(1)}62%{filter:drop-shadow(0 0 10px #ff2a2a) drop-shadow(0 0 18px #ff5a5a) brightness(1.3);transform:scale(1.15)}70%{filter:none;transform:scale(1)}78%{filter:drop-shadow(0 0 10px #ff2a2a) drop-shadow(0 0 18px #ff5a5a) brightness(1.3);transform:scale(1.15)}86%{filter:none;transform:scale(1)}}.sq.fotobar.numbar.ko:active{box-shadow:0 1px 0 #8f2424}
+.sq.fotobar.numbar .siren{flex:none;position:relative;width:42px;height:46px;perspective:160px}
+.siren i{position:absolute;display:block}
+.siren .sbs{left:3px;right:3px;bottom:0;height:10px;border-radius:3px 3px 4px 4px;background:linear-gradient(180deg,#f2f2f2 0%,#b9b9b9 45%,#6d6d6d 100%);box-shadow:0 2px 2px rgba(0,0,0,.35)}
+.siren .sdm{left:7px;right:7px;bottom:9px;height:31px;border-radius:15px 15px 3px 3px;overflow:hidden;background:radial-gradient(ellipse at 50% 100%,#c40000 0%,#8a0000 70%,#5c0000 100%);box-shadow:inset 0 -4px 5px rgba(0,0,0,.4),inset 0 2px 2px rgba(255,255,255,.25)}
+.siren .sdm::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,60,40,0) 0%,rgba(255,80,50,.9) 35%,#fff6d0 50%,rgba(255,80,50,.9) 65%,rgba(255,60,40,0) 100%);width:70%;left:-70%;animation:sirBand 1.4s linear infinite;mix-blend-mode:screen}
+.siren .sdm::after{content:"";position:absolute;left:4px;top:3px;width:9px;height:14px;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,0));transform:rotate(-12deg)}
+.siren .sgl{left:-30px;right:-30px;top:-28px;bottom:-16px;border-radius:50%;background:radial-gradient(circle at 50% 50%,rgba(255,240,200,.95) 0%,rgba(255,60,40,.85) 16%,rgba(255,30,20,.45) 36%,rgba(255,0,0,0) 68%);animation:sirGlow 1.4s linear infinite;pointer-events:none}
+.siren .sbm{left:50%;top:6px;width:90px;height:30px;margin-top:0;transform-origin:0 50%;background:linear-gradient(90deg,rgba(255,250,225,1) 0%,rgba(255,80,55,.8) 30%,rgba(255,40,30,0) 100%);clip-path:polygon(0 40%,100% 0,100% 100%,0 60%);filter:blur(1.5px);animation:sirBeam 1.4s linear infinite;pointer-events:none;mix-blend-mode:screen}
+@keyframes sirBand{0%{left:-70%}50%{left:100%}50.01%,100%{left:-70%}}
+@keyframes sirGlow{0%{opacity:.1;transform:scale(.8)}18%{opacity:.8}25%{opacity:1;transform:scale(1.05)}32%{opacity:.8}50%,100%{opacity:.08;transform:scale(.8)}}
+@keyframes sirBeam{0%{transform:rotateY(180deg);opacity:.55}25%{transform:rotateY(270deg);opacity:1}50%{transform:rotateY(360deg);opacity:.55}75%{transform:rotateY(450deg);opacity:.15}100%{transform:rotateY(540deg);opacity:.55}}.sq.fotobar.numbar.ko:active{box-shadow:0 1px 0 #8f2424}
 .sq.wide.col{flex-direction:column;gap:12px;padding:20px 14px 16px}
 .sq.wide.col>div:last-child{text-align:center}
 .dchips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
@@ -1123,7 +1133,7 @@ function renderInicio(){
     cenas:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 3v8a2 2 0 0 0 2 2v8M5 3v5a2 2 0 0 0 2 2M9 3v5M17 21V3c-2 1-3 4-3 7h3"/></svg>'};
   $('#v-inicio').innerHTML=`<div class="grid">
     <button class="sq k6 wide col" data-go="semana">${ic.semana}</button>
-    ${(()=>{const b=curBol(),ok=b&&b.apuestas.length;return `<button class="sq fotobar numbar ${ok?'ok':'ko'}" data-go="semana">${ok?'<span class="nbtx"><span class="siren">🚨</span><span>Números de la semana disponibles</span></span>':'<span>⚠ Números de la semana no disponibles</span>'}</button>`})()}
+    ${(()=>{const b=curBol(),ok=b&&b.apuestas.length;return `<button class="sq fotobar numbar ${ok?'ok':'ko'}" data-go="semana">${ok?'<span class="nbtx"><span class="siren"><i class="sbm"></i><i class="sgl"></i><i class="sdm"></i><i class="sbs"></i></span><span>Números de la semana disponibles</span></span>':'<span>⚠ Números de la semana no disponibles</span>'}</button>`})()}
     <button class="sq k5 fotobar fb2" data-go="boleto">${ic.boleto}<span>Hacer foto del boleto</span></button>
     <button class="sq k1 u" data-go="mes"><div class="uw"><div class="hd"><svg class="ic ic-his" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><rect class="b1" x="5" y="11" width="3" height="10" rx=".5"/><rect class="b2" x="10.5" y="5" width="3" height="16" rx=".5"/><rect class="b3" x="16" y="13" width="3" height="8" rx=".5"/></svg><span>MARCADOR</span></div><div class="ticker alt"><div class="tk ta"><span class="pc">${label(cur).toUpperCase()}/${String(cur.y).slice(2)}:</span>${tk}</div></div><div class="ticker t3 alt"><div class="tk tb">${tkS}</div></div></div></button>
     <button class="sq k4 u" data-go="cenas"><div class="uw"><div class="hd"><svg class="ic ic-cen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g class="fork"><path d="M7 3v8a2 2 0 0 0 2 2v8M5 3v5a2 2 0 0 0 2 2M9 3v5"/></g><g class="knife"><path d="M17 21V3c-2 1-3 4-3 7h3"/></g></svg><span>CENAS</span></div>${pend.length?`<div class="ticker t2 tdbl"><div class="tk"><span class="pc">Próximas cenas a pagar:</span><span class="rows">${pend.slice(0,2).map(m=>{const sh=shares(m);const mx=Math.max(...sh);const ord=[0,1,2].sort((a,b)=>sh[a]-sh[b]);return `<span class="r"><span class="pm">${label(m)}/${String(m.y).slice(2)}</span>`+ord.map(i=>`<span>${P[i]} <b class="${sh[i]<1e-9?'free':(Math.abs(sh[i]-mx)<1e-9?'max':'mid')}">${sh[i]<1e-9?'0':frac(sh[i])}</b></span>`).join('')+`</span>`}).join('')}</span></div></div>`:'<div class="d">Ninguna pendiente</div>'}</div></button>
