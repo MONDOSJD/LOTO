@@ -15,7 +15,7 @@ window.addEventListener('unhandledrejection',e=>{errs.push('promesa: '+(e.reason
 document.addEventListener('DOMContentLoaded',()=>{if(errs.length)show();setTimeout(()=>{const sp=document.getElementById('splash');if(sp)sp.remove();if(!document.querySelector('#v-inicio .sq')&&!document.body.classList.contains('sub')){errs.push('La pantalla de inicio no se ha dibujado. Versión '+(document.querySelector('meta[name=loto-version]')||{}).content);show()}},6000)});})();
 </script>
 <title>Loto Egipto</title>
-<meta name="loto-version" content="1797585488">
+<meta name="loto-version" content="1797588854">
 <link rel="manifest" href="manifest.json?v=13">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=13">
 <link rel="icon" href="icon-192.png?v=13">
@@ -167,12 +167,12 @@ body{min-height:100vh}
 .sq.fotobar svg{width:30px;height:30px;color:#fff;margin:0}
 .sq.fotobar.fb2{margin-top:-4px}
 .sq.fotobar.numbar{font-size:20px;font-weight:800;text-align:center;line-height:1.25;min-height:112px}
-.sq.fotobar.numbar.ok{background:linear-gradient(180deg,#5af08c 0%,#22c45a 55%,#16a548 100%);border-color:#14963f;box-shadow:0 5px 0 #0d7a32,0 0 16px rgba(40,230,110,.55),inset 0 2px 0 rgba(255,255,255,.4);color:#04381a}
+.sq.fotobar.numbar.ok{background:linear-gradient(180deg,#137a37 0%,#0d5f2a 55%,#094a20 100%);border-color:#063a18;box-shadow:0 5px 0 #042d12,0 9px 14px rgba(0,0,0,.3),inset 0 2px 0 rgba(255,255,255,.15);color:#04381a;padding-top:18px}
 .sq.fotobar.numbar.ko{background:linear-gradient(180deg,#f47272 0%,#e04848 55%,#c93636 100%);border-color:#b32f2f;box-shadow:0 5px 0 #8f2424,0 9px 14px rgba(0,0,0,.25),inset 0 2px 0 rgba(255,255,255,.35);color:#fff}
 .sq.fotobar.numbar.ok:active{box-shadow:0 1px 0 #0d7a32}
-.sq.fotobar.numbar .nbkey{display:inline-block;padding:10px 16px;border-radius:12px;background:linear-gradient(180deg,#b6ff9e 0%,#5dff3a 45%,#2cf21a 100%);border:2px solid #1fc40f;color:#033d10;box-shadow:0 5px 0 #149a0a,0 0 18px rgba(80,255,40,.9),inset 0 2px 0 rgba(255,255,255,.7);animation:nbblink 1.1s ease-in-out infinite}
-.sq.fotobar.numbar.ok:active .nbkey{transform:translateY(4px);box-shadow:0 1px 0 #149a0a,0 0 10px rgba(80,255,40,.7)}
-@keyframes nbblink{0%,100%{filter:brightness(1);box-shadow:0 5px 0 #149a0a,0 0 22px rgba(80,255,40,1),inset 0 2px 0 rgba(255,255,255,.7)}50%{filter:brightness(.82);box-shadow:0 5px 0 #149a0a,0 0 4px rgba(80,255,40,.3),inset 0 2px 0 rgba(255,255,255,.5)}}.sq.fotobar.numbar.ko:active{box-shadow:0 1px 0 #8f2424}
+.sq.fotobar.numbar .nbkey{display:inline-block;padding:12px 18px;border-radius:14px;background:linear-gradient(180deg,#f4ffd6 0%,#d8ff6a 30%,#b6ff1a 70%,#9cf000 100%);border:2px solid #7fc400;color:#173d00;text-shadow:0 1px 0 rgba(255,255,255,.6);box-shadow:0 8px 0 #4f8a00,0 9px 0 #2f5600,0 14px 16px rgba(0,0,0,.45),inset 0 3px 0 rgba(255,255,255,.85),inset 0 -4px 0 rgba(0,0,0,.12);transform:translateY(-4px);animation:nbblink 3.2s ease-in-out infinite}
+.sq.fotobar.numbar.ok:active .nbkey{transform:translateY(3px);box-shadow:0 1px 0 #4f8a00,0 2px 0 #2f5600,0 3px 5px rgba(0,0,0,.35),inset 0 3px 0 rgba(255,255,255,.85)}
+@keyframes nbblink{0%,62%,100%{filter:brightness(1)}70%{filter:brightness(1.18) drop-shadow(0 0 14px #c8ff3a)}78%{filter:brightness(.88)}86%{filter:brightness(1.15) drop-shadow(0 0 12px #c8ff3a)}}.sq.fotobar.numbar.ko:active{box-shadow:0 1px 0 #8f2424}
 .sq.wide.col{flex-direction:column;gap:12px;padding:20px 14px 16px}
 .sq.wide.col>div:last-child{text-align:center}
 .dchips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
