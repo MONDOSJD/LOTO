@@ -15,7 +15,7 @@ window.addEventListener('unhandledrejection',e=>{errs.push('promesa: '+(e.reason
 document.addEventListener('DOMContentLoaded',()=>{if(errs.length)show();setTimeout(()=>{const sp=document.getElementById('splash');if(sp)sp.remove();if(!document.querySelector('#v-inicio .sq')&&!document.body.classList.contains('sub')){errs.push('La pantalla de inicio no se ha dibujado. Versión '+(document.querySelector('meta[name=loto-version]')||{}).content);show()}},6000)});})();
 </script>
 <title>Loto Egipto</title>
-<meta name="loto-version" content="1797625119">
+<meta name="loto-version" content="1797625270">
 <link rel="manifest" href="manifest.json?v=13">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=13">
 <link rel="icon" href="icon-192.png?v=13">
@@ -289,6 +289,19 @@ body>header,body>main{zoom:.9}.cuB .cjBtn.cuN{display:flex;align-items:center;ju
 #fotoOv .fx{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:34px;line-height:48px;padding:0;cursor:pointer}
 body.noscroll{overflow:hidden}
 .mesv tr.drow{cursor:pointer}.mesv tr.drow:active td{background:#eef6ff}.mesv .chev{color:var(--muted);font-weight:700}
+#v-mes .tile{padding:9px 4px}
+#v-mes .tile .name{font-size:17px}
+#v-mes .tile .big{font-size:40px}
+#v-mes .tile .sub{font-size:13px}
+#v-mes .sorteos td{font-size:20px;height:44px;font-weight:600}
+#v-mes .sorteos th{font-size:17px;height:30px}
+#v-mes .sorteos .pt{min-width:34px;height:34px;border-radius:17px;font-size:19px}
+#v-mes .semcard h2{font-size:21px}
+#v-mes .semrank .sr{padding:12px 4px}
+#v-mes .semrank .sr .nm{font-size:17px}
+#v-mes .semrank .sr b{font-size:40px}
+#v-mes .semcard td{font-size:23px;padding:15px 6px;font-weight:600}
+#v-mes .semcard th{font-size:17px}
 .wklbl{margin:0 0 10px;font-weight:800;font-size:16px;text-align:center;color:var(--text2)}
 .btnrow.b2{flex-wrap:nowrap;gap:8px}.btnrow.b2 .btn{flex:1 1 0;min-width:0;padding:12px 8px;font-size:16px;line-height:1.2;font-weight:700;border-radius:14px;white-space:normal;min-height:62px}
 .btnrow.b3{flex-wrap:nowrap;gap:6px}.btnrow.b3 .btn{flex:1 1 0;min-width:0;padding-left:2px;padding-right:2px;font-size:12.5px;white-space:nowrap}
