@@ -15,7 +15,7 @@ window.addEventListener('unhandledrejection',e=>{errs.push('promesa: '+(e.reason
 document.addEventListener('DOMContentLoaded',()=>{if(errs.length)show();setTimeout(()=>{const sp=document.getElementById('splash');if(sp)sp.remove();if(!document.querySelector('#v-inicio .sq')&&!document.body.classList.contains('sub')){errs.push('La pantalla de inicio no se ha dibujado. Versión '+(document.querySelector('meta[name=loto-version]')||{}).content);show()}},6000)});})();
 </script>
 <title>Loto Egipto</title>
-<meta name="loto-version" content="1797625657">
+<meta name="loto-version" content="1797625847">
 <link rel="manifest" href="manifest.json?v=13">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=13">
 <link rel="icon" href="icon-192.png?v=13">
@@ -176,13 +176,13 @@ body{min-height:100vh}
 .siren i{position:absolute;display:block}
 .siren .sbs{left:3px;right:3px;bottom:0;height:10px;border-radius:3px 3px 4px 4px;background:linear-gradient(180deg,#f2f2f2 0%,#b9b9b9 45%,#6d6d6d 100%);box-shadow:0 2px 2px rgba(0,0,0,.35)}
 .siren .sdm{left:7px;right:7px;bottom:9px;height:31px;border-radius:15px 15px 3px 3px;overflow:hidden;background:radial-gradient(ellipse at 50% 100%,#c40000 0%,#8a0000 70%,#5c0000 100%);box-shadow:inset 0 -4px 5px rgba(0,0,0,.4),inset 0 2px 2px rgba(255,255,255,.25)}
-.siren .sdm::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,200,60,0) 0%,rgba(255,220,80,.9) 35%,#fffbd8 50%,rgba(255,220,80,.9) 65%,rgba(255,200,60,0) 100%);width:70%;left:-70%;animation:sirBand 1.4s linear infinite;mix-blend-mode:screen}
+.siren .sdm::before{content:"";position:absolute;top:-4px;bottom:-4px;width:150%;left:-150%;background:radial-gradient(ellipse 50% 70% at 50% 50%,rgba(255,252,215,.95) 0%,rgba(255,232,110,.75) 25%,rgba(255,205,70,.35) 55%,rgba(255,190,50,0) 100%);filter:blur(5px);animation:sirBand 1.4s linear infinite;mix-blend-mode:screen}
 .siren .sdm::after{content:"";position:absolute;left:4px;top:3px;width:9px;height:14px;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,0));transform:rotate(-12deg)}
 .siren .sgl{left:-26px;right:-26px;top:-24px;bottom:-14px;border-radius:50%;background:radial-gradient(circle at 50% 50%,rgba(255,252,210,.98) 0%,rgba(255,230,90,.85) 18%,rgba(255,200,50,.45) 40%,rgba(255,170,30,0) 70%);animation:sirGlow 1.4s linear infinite;pointer-events:none}
-.siren .sbm{left:50%;top:-14px;width:58px;height:72px;transform-origin:0 50%;background:radial-gradient(ellipse 100% 55% at 0% 50%,rgba(255,253,225,1) 0%,rgba(255,240,120,.95) 30%,rgba(255,225,70,.6) 58%,rgba(255,210,50,0) 100%);border-radius:0 50% 50% 0;filter:blur(7px);animation:sirBeam 1.4s linear infinite;pointer-events:none}
-@keyframes sirBand{0%{left:-70%}50%{left:100%}50.01%,100%{left:-70%}}
+.siren .sbm{left:50%;top:-16px;width:96px;height:76px;margin-left:-48px;border-radius:50%;background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(255,250,200,.85) 0%,rgba(255,232,110,.55) 35%,rgba(255,215,70,.2) 65%,rgba(255,200,50,0) 100%);filter:blur(10px);animation:sirBeam 1.4s linear infinite;pointer-events:none}
+@keyframes sirBand{0%{left:-150%;opacity:.6}25%{opacity:1}50%{left:100%;opacity:.6}50.01%,100%{left:-150%;opacity:0}}
 @keyframes sirGlow{0%{opacity:.1;transform:scale(.8)}18%{opacity:.8}25%{opacity:1;transform:scale(1.05)}32%{opacity:.8}50%,100%{opacity:.08;transform:scale(.8)}}
-@keyframes sirBeam{0%{transform:rotateY(180deg);opacity:.55}25%{transform:rotateY(270deg);opacity:1}50%{transform:rotateY(360deg);opacity:.55}75%{transform:rotateY(450deg);opacity:.15}100%{transform:rotateY(540deg);opacity:.55}}.sq.fotobar.numbar.ko:active{box-shadow:0 1px 0 #8f2424}
+@keyframes sirBeam{0%{transform:translateX(-26px) scaleX(.7);opacity:.45}25%{transform:translateX(0) scaleX(1.25);opacity:1}50%{transform:translateX(26px) scaleX(.7);opacity:.45}75%{transform:translateX(0) scaleX(.9);opacity:.08}100%{transform:translateX(-26px) scaleX(.7);opacity:.45}}.sq.fotobar.numbar.ko:active{box-shadow:0 1px 0 #8f2424}
 .sq.wide.col{flex-direction:column;gap:12px;padding:20px 14px 16px}
 .sq.wide.col>div:last-child{text-align:center}
 .dchips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
