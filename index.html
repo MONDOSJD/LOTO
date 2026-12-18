@@ -15,7 +15,7 @@ window.addEventListener('unhandledrejection',e=>{errs.push('promesa: '+(e.reason
 document.addEventListener('DOMContentLoaded',()=>{if(errs.length)show();setTimeout(()=>{const sp=document.getElementById('splash');if(sp)sp.remove();if(!document.querySelector('#v-inicio .sq')&&!document.body.classList.contains('sub')){errs.push('La pantalla de inicio no se ha dibujado. Versión '+(document.querySelector('meta[name=loto-version]')||{}).content);show()}},6000)});})();
 </script>
 <title>Loto Egipto</title>
-<meta name="loto-version" content="1797626264">
+<meta name="loto-version" content="1797626376">
 <link rel="manifest" href="manifest.json?v=13">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=13">
 <link rel="icon" href="icon-192.png?v=13">
@@ -653,7 +653,7 @@ function renderHMes(){
   <div class="card sorteos">
     ${m.draws.length?`<div class="scroll"><table><thead><tr><th></th>${P.map((p,i)=>`<th>${D.corto[i]}</th>`).join('')}</tr></thead>
     <tbody>${m.draws.slice().sort((a,b)=>a.d-b.d).map(x=>{const k=`${m.y}-${String(m.m).padStart(2,'0')}-${String(x.d).padStart(2,'0')}`,ok=!!getRes()[k];return `<tr${ok?` class="drow hdrow" data-dd="${k}"`:''}><td>${DIA[x.wd]||''} ${x.d}${ok?' <span class="chev">›</span>':''}</td>${x.p.map(v=>v>0?`<td><span class="pt">${v}</span></td>`:`<td class="zero">${v}</td>`).join('')}</tr>`}).join('')}</tbody></table></div>`
-    :`<div style="text-align:center;padding:14px 6px"><p style="font-size:19px;font-weight:700;margin:0 0 6px;line-height:1.35">Solo hay datos oficiales guardados desde el 1 de enero de 2027</p><p style="font-size:15px;color:var(--muted);margin:0;line-height:1.4">Es cuando empezamos oficialmente. De este mes solo tenemos los puntos totales.</p></div>`}
+    :`<div style="text-align:center;padding:14px 6px"><p style="font-size:19px;font-weight:700;margin:0 0 6px;line-height:1.35">Solo hay datos completos guardados, desde el 1 de enero de 2027</p><p style="font-size:15px;color:var(--muted);margin:0;line-height:1.4">Es cuando empezamos oficialmente con el funcionamiento de la app. De este mes solo tenemos los puntos totales.</p></div>`}
   </div>`;
   document.querySelectorAll('#v-hmes .hdrow').forEach(r=>r.onclick=()=>{const [y,mo,d]=r.dataset.dd.split('-').map(Number);semWk=weekKey(new Date(y,mo-1,d));selDay=r.dataset.dd;resEdit=false;editMode=false;semMsg='';location.hash='semana'});
 }
