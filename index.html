@@ -15,7 +15,7 @@ window.addEventListener('unhandledrejection',e=>{errs.push('promesa: '+(e.reason
 document.addEventListener('DOMContentLoaded',()=>{if(errs.length)show();setTimeout(()=>{const sp=document.getElementById('splash');if(sp)sp.remove();if(!document.querySelector('#v-inicio .sq')&&!document.body.classList.contains('sub')){errs.push('La pantalla de inicio no se ha dibujado. Versión '+(document.querySelector('meta[name=loto-version]')||{}).content);show()}},6000)});})();
 </script>
 <title>Loto Egipto</title>
-<meta name="loto-version" content="1797626083">
+<meta name="loto-version" content="1797626173">
 <link rel="manifest" href="manifest.json?v=13">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=13">
 <link rel="icon" href="icon-192.png?v=13">
@@ -176,11 +176,11 @@ body{min-height:100vh}
 .siren i{position:absolute;display:block}
 .siren .sbs{left:3px;right:3px;bottom:0;height:10px;border-radius:3px 3px 4px 4px;background:linear-gradient(180deg,#f2f2f2 0%,#b9b9b9 45%,#6d6d6d 100%);box-shadow:0 2px 2px rgba(0,0,0,.35)}
 .siren .sdm{left:7px;right:7px;bottom:9px;height:31px;border-radius:15px 15px 3px 3px;overflow:hidden;background:radial-gradient(ellipse at 50% 100%,#c40000 0%,#8a0000 70%,#5c0000 100%);box-shadow:inset 0 -4px 5px rgba(0,0,0,.4),inset 0 2px 2px rgba(255,255,255,.25)}
-.siren .sdm::before{content:"";position:absolute;top:-4px;bottom:-4px;width:150%;left:-150%;background:radial-gradient(ellipse 50% 70% at 50% 50%,rgba(255,252,215,.95) 0%,rgba(255,232,110,.75) 25%,rgba(255,205,70,.35) 55%,rgba(255,190,50,0) 100%);filter:blur(5px);animation:sirBand 1.4s linear infinite;mix-blend-mode:screen}
+.siren .sdm::before{content:"";position:absolute;top:-4px;bottom:-4px;width:150%;left:-150%;background:radial-gradient(ellipse 60% 85% at 50% 50%,rgba(255,254,225,1) 0%,rgba(255,240,130,1) 30%,rgba(255,215,80,.75) 60%,rgba(255,195,50,0) 100%);filter:blur(4px);animation:sirBand 1.4s linear infinite;mix-blend-mode:screen}
 .siren .sdm::after{content:"";position:absolute;left:4px;top:3px;width:9px;height:14px;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,0));transform:rotate(-12deg)}
 .siren .sgl{left:-26px;right:-26px;top:-24px;bottom:-14px;border-radius:50%;background:radial-gradient(circle at 50% 50%,rgba(255,252,210,.98) 0%,rgba(255,230,90,.85) 18%,rgba(255,200,50,.45) 40%,rgba(255,170,30,0) 70%);animation:sirGlow 1.4s linear infinite;pointer-events:none}
 .siren .sbm{left:50%;top:-16px;width:96px;height:76px;margin-left:-48px;border-radius:50%;background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(255,250,200,.85) 0%,rgba(255,232,110,.55) 35%,rgba(255,215,70,.2) 65%,rgba(255,200,50,0) 100%);filter:blur(10px);animation:sirBeam 1.4s linear infinite;pointer-events:none}
-@keyframes sirBand{0%{left:-150%;opacity:.6}25%{opacity:1}50%{left:100%;opacity:.6}50.01%,100%{left:-150%;opacity:0}}
+@keyframes sirBand{0%{left:-150%;opacity:.8}25%{opacity:1}50%{left:100%;opacity:.8}50.01%,100%{left:-150%;opacity:0}}
 @keyframes sirGlow{0%{opacity:.1;transform:scale(.8)}18%{opacity:.8}25%{opacity:1;transform:scale(1.05)}32%{opacity:.8}50%,100%{opacity:.08;transform:scale(.8)}}
 @keyframes sirBeam{0%{transform:translateX(-26px) scaleX(.7);opacity:.45}25%{transform:translateX(0) scaleX(1.25);opacity:1}50%{transform:translateX(26px) scaleX(.7);opacity:.45}75%{transform:translateX(0) scaleX(.9);opacity:.08}100%{transform:translateX(-26px) scaleX(.7);opacity:.45}}.sq.fotobar.numbar.ko:active{box-shadow:0 1px 0 #8f2424}
 .sq.wide.col{flex-direction:column;gap:12px;padding:20px 14px 16px}
@@ -305,10 +305,9 @@ body.noscroll{overflow:hidden}
 #v-cenas .list li{padding-top:12px;padding-bottom:12px}
 #v-cenas .list li>span:last-child{font-size:18px}
 #v-cenas .list .meta{font-size:15px}
-#v-cenas .rank li{font-size:20px;padding:11px 0}
+#v-cenas .rank li{font-size:24px;padding:12px 0}
 #v-cenas .rank .rn{font-weight:700}
-#v-cenas .rank .rn .bar{height:8px}
-#v-cenas .rank b{font-size:24px}
+#v-cenas .rank b{font-size:26px}
 #v-cenas .rank .rp,#v-cenas .rank .rp.m1,#v-cenas .rank .rp.m2,#v-cenas .rank .rp.m3{font-size:20px;width:34px}
 #v-cenas .stab{font-size:17px}
 #v-mes .tile{padding:5px 4px}
@@ -726,7 +725,7 @@ function renderCenas(){
   let body='';
   if(cenTab==='pend')body=pend.length?`<ul class="list">${pend.map(m=>`<li class="cpend"><span><b class="mlab">${label(m)} ${m.y}</b>${RESTR?'':`<br><button class="asig" data-ak="${cenaKey(m)}">🍽️ Asignar cena</button>`}</span><span class="paytx" style="text-align:right">${payTxt(m,'<br>',true)}</span></li>`).join('')}</ul>`:'<p class="note">No hay cenas pendientes.</p>';
   if(cenTab==='todas')body=`<ul class="list">${paid.map(m=>`<li><span><b class="mlab">${label(m)} ${m.y}</b><br><span class="paytx">${payTxt(m," · ",true)}</span></span><span style="text-align:right">${cap(m.pago.sitio||'—')}<br><span class="meta">${fmt(m.pago.fecha)}${m.pago.importe?` · ${m.pago.importe} €`:''}</span></span></li>`).join('')}</ul>`;
-  if(cenTab==='sitios'){let pos=0,prev=null;body=`<ol class="rank">${top.map(([k,v],i)=>{if(v!==prev){pos=i+1;prev=v}return `<li><span class="rp ${pos<=3?'m'+pos:''}">${pos}</span><span class="rn">${k}<div class="bar" style="width:${v/mx*100}%"></div></span><b>${v}</b></li>`}).join('')}</ol>`}
+  if(cenTab==='sitios'){let pos=0,prev=null;body=`<ol class="rank">${top.map(([k,v],i)=>{if(v!==prev){pos=i+1;prev=v}return `<li><span class="rp ${pos<=3?'m'+pos:''}">${pos}</span><span class="rn">${k}</span><b>${v}</b></li>`}).join('')}</ol>`}
   $("#v-cenas").innerHTML=`<div class="subtabs">${tabs.map(([k,t,n])=>`<button class="stab ${k===cenTab?'on':''}" data-ct="${k}">${t}<span>${n}</span></button>`).join('')}</div>
   <div class="card">${body}</div>`;
   document.querySelectorAll('[data-ct]').forEach(x=>x.onclick=()=>{cenTab=x.dataset.ct;renderCenas()});
