@@ -15,7 +15,7 @@ window.addEventListener('unhandledrejection',e=>{errs.push('promesa: '+(e.reason
 document.addEventListener('DOMContentLoaded',()=>{if(errs.length)show();setTimeout(()=>{const sp=document.getElementById('splash');if(sp)sp.remove();if(!document.querySelector('#v-inicio .sq')&&!document.body.classList.contains('sub')){errs.push('La pantalla de inicio no se ha dibujado. Versión '+(document.querySelector('meta[name=loto-version]')||{}).content);show()}},6000)});})();
 </script>
 <title>Loto Egipto</title>
-<meta name="loto-version" content="1797626376">
+<meta name="loto-version" content="1797718753">
 <link rel="manifest" href="manifest.json?v=13">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=13">
 <link rel="icon" href="icon-192.png?v=13">
@@ -398,10 +398,12 @@ select,input{font:inherit;color:var(--text);background:var(--surface);border:1px
 .kv div:nth-child(even){font-weight:600;text-align:right}
 .mine{font-size:11px;color:var(--accent);font-weight:700}
 @media (max-width:560px){.tile .big{font-size:28px}.form{grid-template-columns:1fr 1fr}main{padding:12px}}
+.autot{font-style:normal;font-size:11px;font-weight:800;color:#0d7a32;background:#d9f7e2;border-radius:6px;padding:1px 6px}
+.bomov li>b{white-space:nowrap}
 </style>
 </head>
 <body>
-<div id="splash" aria-hidden="true"><img id="splImg" src="splash.jpg?v=5" alt="" onload="this.classList.add('on')"><div class="splT"><div class="splL">LOTO</div><div class="splE">EGIPTO</div><div class="splS">Peña de Primitiva</div></div></div>
+<div id="splash" aria-hidden="true"><img id="splImg" src="splash.jpg?v=6" alt="" onload="this.classList.add('on')"><div class="splT"><div class="splL">LOTO</div><div class="splE">EGIPTO</div><div class="splS">Peña de Primitiva</div></div></div>
 <script>(function(){const sp=document.getElementById('splash');const im=document.getElementById('splImg');if(im.complete&&im.naturalWidth)im.classList.add('on');requestAnimationFrame(()=>sp.classList.add('ready'));const close=()=>{if(sp.isConnected)sp.remove()};sp.addEventListener('click',close);setTimeout(close,4800)})();</script>
 <header>
   <div class="brand"><button id="back" aria-label="Volver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h1 id="ttl"></h1><div id="hx" style="margin-left:auto"></div></div>
@@ -432,7 +434,7 @@ window.LOTO_DATA={"jugadores":["Guillermo","Ricardo","Raúl"],"corto":["GUI","RI
 const D=window.LOTO_DATA, P=D.jugadores, N=P.length;
 const CAJA_BOTE=50; // saldo inicial del bote
 const BOTE={inicial:CAJA_BOTE,movs:[]};
-const boteTot=()=>Math.round((BOTE.inicial+BOTE.movs.reduce((a,m)=>a+(+m.i||0),0))*100)/100;
+const boteTot=()=>Math.round((BOTE.inicial+BOTE.movs.reduce((a,m)=>a+(+m.i||0),0)+premiosAuto().reduce((a,m)=>a+m.i,0))*100)/100;
 const eur=v=>(Math.round(v*100)/100).toLocaleString('es-ES',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2})+' €';
 // Cuotas: saldo de inicio a 2/1/2027 (importe pendiente) y movimientos [{f:'AAAA-MM-DD',c:'concepto',i:importe}]
 const CUOTAS={raul:{inicio:null,movs:[]},ric:{inicio:null,movs:[]}};
@@ -835,6 +837,21 @@ function drawDays(k){const [y,m,d]=k.split('-').map(Number);return [[0,'Lun'],[3
 function drawDates(k){return drawDays(k).map(o=>{const r=getRes()[o.k];return `<button class="dchip ${o.k===selDay?'on':''}" data-day="${o.k}"><span>${o.n}</span><b>${o.x.getDate()}${r?'<i class="dok">✓</i>':''}</b><span>${MES[o.x.getMonth()].slice(0,3).toLowerCase()}</span></button>`}).join('')}
 const RKEY='loto.res.v1';
 let OFF={};
+// ---------- premios automáticos de cada sorteo → ingresos de Caja ----------
+const PREMIO_DESDE='2027-01-01'; // inicio oficial de la peña en la app
+function premiosAuto(){const out=[];let H;try{H=getHist()}catch(e){return out}
+  for(const f of Object.keys(OFF).sort()){const r=OFF[f];if(f<PREMIO_DESDE||!r||!Array.isArray(r.n))continue;
+    const b=H[weekKey(new Date(f+'T12:00'))];if(!b||!b.apuestas||!b.apuestas.length)continue;
+    const esc=r.escrutinio||[];const pz=re=>{const e=esc.find(e=>re.test(e.tipo||''));return e?(parseFloat(String(e.premio).replace(/\./g,'').replace(',','.'))||0):0};
+    const rein=b.reintegro!=null&&r.r!=null&&+b.reintegro===+r.r;let tot=0;const det=[];
+    b.apuestas.forEach((a,j)=>{if(!a||!a.length)return;const h=a.filter(x=>r.n.includes(x)).length,c=a.includes(r.c);let cat=null;
+      if(h===6)cat=rein?[/Especial/,'6 aciertos + R']:[/1ª/,'6 aciertos'];else if(h===5&&c)cat=[/2ª/,'5 aciertos + C'];else if(h===5)cat=[/3ª/,'5 aciertos'];else if(h===4)cat=[/4ª/,'4 aciertos'];else if(h===3)cat=[/5ª/,'3 aciertos'];
+      if(cat){const v=pz(cat[0]);if(v>0){tot+=v;det.push(`${P[j]||'Apuesta '+(j+1)}: ${cat[1]}`)}}
+      if(rein&&h!==6){tot+=pz(/Reintegro/)||1}});
+    if(rein)det.push('Reintegro');
+    if(tot>0)out.push({f,c:'🎉 Premio sorteo · '+det.join(' · '),i:Math.round(tot*100)/100,auto:true})}
+  return out}
+
 function getRes(){let m={};try{m=JSON.parse(localStorage.getItem(RKEY)||'{}')}catch(e){}return Object.assign(m,OFF)}
 (async()=>{try{const r=await fetch('https://raw.githubusercontent.com/MONDOSJD/LOTO/main/boletos.json?t='+Date.now(),{cache:'no-store'});if(r.ok){Object.assign(REMOTE_BOL,await r.json());if(typeof applyAuto==='function')applyAuto();if(typeof renderAll==='function')renderAll()}}catch(e){}if(ghTok())ghPushAll()})();
 (async()=>{try{const r=await fetch('https://raw.githubusercontent.com/MONDOSJD/LOTO/main/resultados.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const j=await r.json();for(const k in j){if(j[k]&&Array.isArray(j[k].n))OFF[k]={...j[k],oficial:true}}if(typeof applyAuto==='function')applyAuto();if(typeof renderAll==='function')renderAll()}}catch(e){}})();
@@ -1244,7 +1261,7 @@ let boMode='in';
 function renderBote(){const today=iso(new Date()),ayer=iso(new Date(Date.now()-864e5));
   const fd=f=>{const d=new Date(f+'T12:00');const t=d.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'});return t.charAt(0).toUpperCase()+t.slice(1)};
   const fsel=boV.f||today,inn=boMode==='in';
-  const movs=BOTE.movs.map((m,k)=>({...m,k})).sort((a,b)=>b.f.localeCompare(a.f)||b.k-a.k);
+  const movs=[...BOTE.movs.map((m,k)=>({...m,k})),...premiosAuto().map((m,k)=>({...m,k:-1-k}))].sort((a,b)=>b.f.localeCompare(a.f)||b.k-a.k);
   $('#v-bote').innerHTML=`<button class="cjBtn acb" id="boAcc">🔑 ACCESO A CAJA</button>
   <div id="boAccP" class="card bofrm" style="display:${boOpen?'':'none'}">
     <div class="boTabs"><button class="boTab in ${inn?'on':''}" data-bm="in">＋ INGRESOS</button><button class="boTab out ${inn?'':'on'}" data-bm="out">− GASTOS</button></div>
@@ -1257,7 +1274,7 @@ function renderBote(){const today=iso(new Date()),ayer=iso(new Date(Date.now()-8
     ${boMsg?`<p class="bomsg">${boMsg}</p>`:''}
   </div>
   <div class="card"><div class="cjB big"><span>CAJA</span><b>${eur(boteTot())}</b></div>
-  <h2 style="margin:16px 0 6px">Movimientos</h2>${movs.length?`<ul class="list bomov">${movs.map(m=>`<li><span><b>${m.f.split('-').reverse().join('/')}</b><br><span class="meta">${m.c}</span></span><b class="${m.i<0?'neg':'pos'}">${m.i>0?'+':'−'}${eur(Math.abs(m.i))}</b></li>`).join('')}</ul>`:'<p class="note" style="margin:0">Todavía no hay movimientos.</p>'}
+  <h2 style="margin:16px 0 6px">Movimientos</h2>${movs.length?`<ul class="list bomov">${movs.map(m=>`<li><span><b>${m.f.split('-').reverse().join('/')}</b><br><span class="meta">${m.c}${m.auto?' <i class="autot">automático</i>':''}</span></span><b class="${m.i<0?'neg':'pos'}">${m.i>0?'+':'−'}${eur(Math.abs(m.i))}</b></li>`).join('')}</ul>`:'<p class="note" style="margin:0">Todavía no hay movimientos.</p>'}
   <p class="note" style="margin:10px 0 0">Saldo inicial: ${eur(BOTE.inicial)}</p></div>`;
   const keep=()=>{boV={f:$('#boF').value||today,c:$('#boC').value,i:$('#boI').value}};
   $('#boAcc').onclick=()=>{if(RESTR){restrToast();return}boOpen=!boOpen;boMsg='';renderBote()};
