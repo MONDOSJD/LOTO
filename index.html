@@ -15,7 +15,7 @@ window.addEventListener('unhandledrejection',e=>{errs.push('promesa: '+(e.reason
 document.addEventListener('DOMContentLoaded',()=>{if(errs.length)show();setTimeout(()=>{const sp=document.getElementById('splash');if(sp)sp.remove();if(!document.querySelector('#v-inicio .sq')&&!document.body.classList.contains('sub')){errs.push('La pantalla de inicio no se ha dibujado. Versión '+(document.querySelector('meta[name=loto-version]')||{}).content);show()}},6000)});})();
 </script>
 <title>Loto Egipto</title>
-<meta name="loto-version" content="1797754727">
+<meta name="loto-version" content="1797894572">
 <link rel="manifest" href="manifest.json?v=13">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=13">
 <link rel="icon" href="icon-192.png?v=13">
@@ -171,6 +171,9 @@ body{min-height:100vh}
 .sq.fotobar.numbar.ko{background:linear-gradient(180deg,#f47272 0%,#e04848 55%,#c93636 100%);border-color:#b32f2f;box-shadow:0 5px 0 #8f2424,0 9px 14px rgba(0,0,0,.25),inset 0 2px 0 rgba(255,255,255,.35);color:#fff}
 .sq.fotobar.numbar.ok:active{transform:translateY(5px);box-shadow:0 1px 0 #0d7a32,0 2px 0 #0a5f27,0 3px 6px rgba(0,0,0,.3),inset 0 3px 0 rgba(255,255,255,.4)}
 .sq.fotobar.numbar .nbtx>span:last-child{position:relative;z-index:2}
+.sq.fotobar.numbar.ok .nbtx>span:last-child{text-shadow:none;background:linear-gradient(100deg,#04381a 0%,#04381a 41%,#fff3a0 46%,#fffbe0 50%,#ffe14a 54%,#04381a 59%,#04381a 100%);background-size:300% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:sirTxt 1.4s linear infinite,sirTxtGl 1.4s linear infinite}
+@keyframes sirTxt{0%,8%{background-position:100% 0}62%{background-position:0% 0}62.01%,100%{background-position:100% 0}}
+@keyframes sirTxtGl{0%,10%{filter:drop-shadow(0 0 0 rgba(255,225,80,0))}35%{filter:drop-shadow(0 0 6px rgba(255,230,90,.95))}60%,100%{filter:drop-shadow(0 0 0 rgba(255,225,80,0))}}
 .sq.fotobar.numbar .nbtx{display:flex;align-items:center;justify-content:center;gap:12px;text-shadow:0 1px 0 rgba(255,255,255,.45)}
 .sq.fotobar.numbar .siren{flex:none;position:relative;width:42px;height:46px;perspective:160px}
 .siren i{position:absolute;display:block}
