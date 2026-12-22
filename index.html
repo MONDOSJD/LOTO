@@ -15,7 +15,7 @@ window.addEventListener('unhandledrejection',e=>{errs.push('promesa: '+(e.reason
 document.addEventListener('DOMContentLoaded',()=>{if(errs.length)show();setTimeout(()=>{const sp=document.getElementById('splash');if(sp)sp.remove();if(!document.querySelector('#v-inicio .sq')&&!document.body.classList.contains('sub')){errs.push('La pantalla de inicio no se ha dibujado. Versión '+(document.querySelector('meta[name=loto-version]')||{}).content);show()}},6000)});})();
 </script>
 <title>Loto Egipto</title>
-<meta name="loto-version" content="1797934066">
+<meta name="loto-version" content="1797934394">
 <link rel="manifest" href="manifest.json?v=13">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=13">
 <link rel="icon" href="icon-192.png?v=13">
@@ -1254,23 +1254,21 @@ function renderCuotas(){
   $('#v-cuotas').innerHTML=`<div class="cuHead"><span>${cuoTab==='raul'?'RAÚL':'RICARDO'}</span><b>${eur(cuoSaldo(cuoTab))}</b></div>
   ${(()=>{const c=CUOTAS[cuoTab],eu=v=>v==null?'—':(Math.round(v*100)/100).toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';const act=c.inicio==null&&!c.movs.length?null:(c.inicio||0)+c.movs.reduce((a,m)=>a+(+m.i||0),0);return `<button class="cjBtn ingr" id="cuIng">＋ INGRESOS</button><div id="cuIngP" class="card bofrm" style="display:${cuOpen?'':'none'}">${(()=>{const today=iso(new Date()),ayer=iso(new Date(Date.now()-864e5)),sem=(()=>{const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));return iso(d)})(),fsel=cuV.f||today,q=[today,ayer,sem].includes(fsel);return `<label>Fecha</label>
     <div class="boQuick boDate"><button type="button" data-cqd="${today}" class="${fsel===today?'on':''}">Hoy</button><button type="button" data-cqd="${ayer}" class="${fsel===ayer?'on':''}">Ayer</button><button type="button" data-cqd="${sem}" class="${fsel===sem&&sem!==today&&sem!==ayer?'on':''}">Esta semana</button><button type="button" id="cuOtra" class="${q?'':'on'}">📅 ${q?'Otra fecha':fsel.split('-').reverse().join('/')}</button><input type="date" id="cuF" value="${fsel}"></div>
-    <label>Concepto<input type="text" id="cuC" maxlength="60" placeholder="Ej.: cuota, transferencia…" value="${cuV.c.replace(/"/g,'&quot;')}"></label>
     <label>Importe (€)<input type="text" id="cuI" inputmode="decimal" placeholder="0,00" value="${cuV.i}"></label>
     <button class="cjBtn boMas boSave" id="cuSave">Guardar ingreso</button>${cuMsg?`<p class="bomsg">${cuMsg}</p>`:''}`})()}</div><div class="card"><div class="cuS"><span>Saldo de inicio<small>2 de enero de 2027</small></span><b>${eu(c.inicio)}</b></div>
     <h2 style="margin:16px 0 6px">Movimientos</h2>${c.movs.length?`<ul class="list">${c.movs.map(m=>`<li><span>${m.f.split('-').reverse().join('/')}<br><span class="meta">${m.c}</span></span><b style="color:${m.i<0?'#c93636':'#0b8a3a'}">${m.i>0?'+':''}${eu(m.i)}</b></li>`).join('')}</ul>`:'<p class="note" style="margin:0">Todavía no hay movimientos.</p>'}
     <div class="cuS act"><span>Saldo actual</span><b>${eu(act)}</b></div></div>`})()}`;
   document.querySelectorAll('[data-cu]').forEach(b=>b.onclick=()=>{cuoTab=b.dataset.cu;renderCuotas()});
-  const today=iso(new Date()),keep=()=>{cuV={f:$('#cuF').value||today,c:$('#cuC').value,i:$('#cuI').value}};
+  const today=iso(new Date()),keep=()=>{cuV={f:$('#cuF').value||today,c:'',i:$('#cuI').value}};
   $('#cuIng').onclick=()=>{if(RESTR){restrToast();return}cuOpen=!cuOpen;cuMsg='';renderCuotas()};
   $('#cuOtra').onclick=()=>{const x=$('#cuF');try{x.showPicker()}catch(e){x.focus();x.click()}};
   $('#cuF').onchange=()=>{keep();renderCuotas()};
   document.querySelectorAll('[data-cqd]').forEach(b=>b.onclick=()=>{keep();cuV.f=b.dataset.cqd;renderCuotas()});
   $('#cuSave').onclick=async()=>{const b=$('#cuSave');keep();
-    const c=cuV.c.trim(),v=parseFloat((cuV.i||'').replace(/\./g,'').replace(',','.')),f=cuV.f||today,who=cuoTab==='raul'?'Raúl':'Ricardo';
-    if(!c){cuMsg='⚠ Escribe el concepto.';renderCuotas();return}
+    const c='Ingreso',v=parseFloat((cuV.i||'').replace(/\./g,'').replace(',','.')),f=cuV.f||today,who=cuoTab==='raul'?'Raúl':'Ricardo';
     if(!(v>0)){cuMsg='⚠ Escribe un importe mayor que 0.';renderCuotas();return}
     const i=Math.round(v*100)/100;
-    if(!confirm(`Ingreso de ${eur(i)} a ${who} el ${f.split('-').reverse().join('/')} — ${c}?`))return;
+    if(!confirm(`Ingreso de ${eur(i)} a ${who} el ${f.split('-').reverse().join('/')}?`))return;
     b.disabled=true;b.textContent='Guardando…';
     const err=await cuoPush(cuoTab,{f,c,i});cuMsg=err?'⚠ '+err:'✓ Apuntado. Saldo de '+who+': '+eur(cuoSaldo(cuoTab));if(!err){cuOpen=false;cuV={f:'',c:'',i:''}}renderCuotas();
   }}
