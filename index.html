@@ -15,7 +15,7 @@ window.addEventListener('unhandledrejection',e=>{errs.push('promesa: '+(e.reason
 document.addEventListener('DOMContentLoaded',()=>{if(errs.length)show();setTimeout(()=>{const sp=document.getElementById('splash');if(sp)sp.remove();if(!document.querySelector('#v-inicio .sq')&&!document.body.classList.contains('sub')){errs.push('La pantalla de inicio no se ha dibujado. Versión '+(document.querySelector('meta[name=loto-version]')||{}).content);show()}},6000)});})();
 </script>
 <title>Loto Egipto</title>
-<meta name="loto-version" content="1797967926">
+<meta name="loto-version" content="1797967995">
 <link rel="manifest" href="manifest.json?v=13">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=13">
 <link rel="icon" href="icon-192.png?v=13">
@@ -307,7 +307,7 @@ body.noscroll{overflow:hidden}
 #v-cenaed .cehd{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:4px}
 #v-cenaed .mlab{font-size:22px;text-transform:uppercase}
 #v-cenaed .paytx{font-size:18px;text-align:right}
-#v-cenas .rsit{cursor:pointer}#v-cenas .rsit.rhi{background:#fff4c2;border-radius:10px;box-shadow:0 0 0 2px #f0c419}#v-cenas .gsit{cursor:pointer;text-decoration:underline;text-decoration-color:#c9c4b6;text-underline-offset:3px}#v-cenas .rchev{font-style:normal;font-size:26px;color:#9a968c;margin-left:6px}
+#v-cenas .mgo{cursor:pointer;color:#1d5fbf;text-decoration:underline;text-decoration-color:#c5d8f7;text-underline-offset:3px}#v-cenas .rsit{cursor:pointer}#v-cenas .rsit.rhi{background:#fff4c2;border-radius:10px;box-shadow:0 0 0 2px #f0c419}#v-cenas .gsit{cursor:pointer;text-decoration:underline;text-decoration-color:#c9c4b6;text-underline-offset:3px}#v-cenas .rchev{font-style:normal;font-size:26px;color:#9a968c;margin-left:6px}
 #v-cenasit .cshd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}#v-cenasit .cshd b{font-size:24px}#v-cenasit .cshd span{font-size:17px;font-weight:800;color:#1d5fbf}#v-cenasit .csl b{font-size:18px}#v-cenasit .csl .meta{font-size:15px}
 #v-cenaed .cfsel{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700;padding:12px 14px;border-radius:10px;border:2px solid #b9b5aa;background:#fff;color:#2b2a27;margin-top:-4px}#v-cenaed #cfOk{font-size:24px;letter-spacing:.03em}#v-cenaed .boDate input{padding:0;border:0}
 #cuSave{position:relative;overflow:hidden}#cuSave::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-60%;width:45%;background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.25) 30%,rgba(255,255,230,.85) 50%,rgba(255,255,255,.25) 70%,rgba(255,255,255,0) 100%);transform:skewX(-18deg);pointer-events:none;animation:saveShine 3.2s ease-in-out infinite}#cuSave:disabled::after{display:none}
@@ -746,13 +746,14 @@ function renderCenas(){
   if(!tabs.some(t=>t[0]===cenTab))cenTab='pend';
   let body='';
   if(cenTab==='pend')body=pend.length?`<ul class="list">${pend.map(m=>`<li class="cpend"><span><b class="mlab">${label(m)} ${m.y}</b>${RESTR?'':`<br><button class="asig" data-ak="${cenaKey(m)}">🍽️ Asignar cena</button>`}</span><span class="paytx" style="text-align:right">${payTxt(m,'<br>',true)}</span></li>`).join('')}</ul>`:'<p class="note">No hay cenas pendientes.</p>';
-  if(cenTab==='todas')body=`<ul class="list">${paid.map(m=>`<li><span><b class="mlab">${label(m)} ${m.y}</b><br><span class="paytx">${payTxt(m," · ",true)}</span></span><span style="text-align:right" ${norm(m.pago.sitio)?`class="gsit" data-gs="${norm(m.pago.sitio).replace(/"/g,'&quot;')}"`:''}>${cap(m.pago.sitio||'—')}<br><span class="meta">${fmt(m.pago.fecha)}${m.pago.importe?` · ${m.pago.importe} €`:''}</span></span></li>`).join('')}</ul>`;
+  if(cenTab==='todas')body=`<ul class="list">${paid.map(m=>`<li><span><b class="mlab${meses.indexOf(m)>=0?' mgo':''}" ${meses.indexOf(m)>=0?`data-hm="${meses.indexOf(m)}"`:''}>${label(m)} ${m.y}${meses.indexOf(m)>=0?' ›':''}</b><br><span class="paytx">${payTxt(m," · ",true)}</span></span><span style="text-align:right" ${norm(m.pago.sitio)?`class="gsit" data-gs="${norm(m.pago.sitio).replace(/"/g,'&quot;')}"`:''}>${cap(m.pago.sitio||'—')}<br><span class="meta">${fmt(m.pago.fecha)}${m.pago.importe?` · ${m.pago.importe} €`:''}</span></span></li>`).join('')}</ul>`;
   if(cenTab==='sitios'){let pos=0,prev=null;body=`<ol class="rank">${top.map(([k,v],i)=>{if(v!==prev){pos=i+1;prev=v}return `<li class="rsit${k===cenHi?' rhi':''}" data-sit="${k.replace(/"/g,'&quot;')}"><span class="rp ${pos<=3?'m'+pos:''}">${pos}</span><span class="rn">${k}</span><b>${v}</b><i class="rchev">›</i></li>`}).join('')}</ol><p class="note" style="margin:10px 0 0">Toca un restaurante para ver cuándo fuimos.</p>`}
   $("#v-cenas").innerHTML=`<div class="subtabs">${tabs.map(([k,t,n])=>`<button class="stab ${k===cenTab?'on':''}" data-ct="${k}">${t}<span>${n}</span></button>`).join('')}</div>
   <div class="card">${body}</div>`;
   document.querySelectorAll('[data-ct]').forEach(x=>x.onclick=()=>{cenTab=x.dataset.ct;cenHi='';renderCenas()});
   document.querySelectorAll('[data-ak]').forEach(x=>x.onclick=()=>{cenEd=x.dataset.ak;cenV={};cenMsg='';location.hash='cenaed'});
   document.querySelectorAll('[data-sit]').forEach(x=>x.onclick=()=>{cenSit=x.dataset.sit;cenHi='';location.hash='cenasit'});
+  document.querySelectorAll('#v-cenas .mgo').forEach(b=>b.onclick=()=>{const i=+b.dataset.hm;if(meses[i]===cur){location.hash='mes';return}hmIdx=i;try{sessionStorage.setItem('lotoHM',hmIdx)}catch(x){}location.hash='hmes'});
   document.querySelectorAll('[data-gs]').forEach(x=>x.onclick=()=>{cenTab='sitios';cenHi=x.dataset.gs;renderCenas();const r=document.querySelector('#v-cenas .rhi');if(r)r.scrollIntoView({block:'center',behavior:'smooth'})});
 }
 let CENVIS={},cenSit='',cenHi='',cfWk=false;
