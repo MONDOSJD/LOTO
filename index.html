@@ -15,7 +15,7 @@ window.addEventListener('unhandledrejection',e=>{errs.push('promesa: '+(e.reason
 document.addEventListener('DOMContentLoaded',()=>{if(errs.length)show();setTimeout(()=>{const sp=document.getElementById('splash');if(sp)sp.remove();if(!document.querySelector('#v-inicio .sq')&&!document.body.classList.contains('sub')){errs.push('La pantalla de inicio no se ha dibujado. Versión '+(document.querySelector('meta[name=loto-version]')||{}).content);show()}},6000)});})();
 </script>
 <title>Loto Egipto</title>
-<meta name="loto-version" content="1797934649">
+<meta name="loto-version" content="1797934815">
 <link rel="manifest" href="manifest.json?v=13">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=13">
 <link rel="icon" href="icon-192.png?v=13">
@@ -764,16 +764,17 @@ function renderCenaEd(){const m=cenEdM();if(!m){location.replace('#cenas');retur
    const fill=()=>{const q=nz(inp.value.trim()),l=all.filter(n=>!q||nz(n).includes(q));sg.innerHTML=l.map(n=>`<button type="button" data-sg="${n.replace(/"/g,'&quot;')}">${n}<i>${CENVIS[n].length}</i></button>`).join('');sg.style.display=l.length?'':'none';
      sg.querySelectorAll('[data-sg]').forEach(b=>b.onpointerdown=e=>{e.preventDefault();inp.value=b.dataset.sg;cenV.sitio=inp.value;sg.style.display='none';inp.blur()})};
    document.querySelectorAll('[data-cfd]').forEach(b=>b.onclick=()=>{cenV={sitio:inp.value,fecha:b.dataset.cfd};renderCenaEd()});
-   $('#cfOtra').onclick=()=>{const x=$('#cfFecha');try{x.showPicker()}catch(e){x.focus();x.click()}};
-   $('#cfFecha').onchange=()=>{cenV={sitio:inp.value,fecha:$('#cfFecha').value};renderCenaEd()};
+   $('#cfOtra').onclick=()=>{const x=$('#cfFecha');pickHoy(x)};
+   $('#cfFecha').onchange=()=>{if($('#cfFecha').value){cenV={sitio:inp.value,fecha:$('#cfFecha').value};renderCenaEd()}};
    inp.onfocus=fill;inp.oninput=fill;inp.onblur=()=>setTimeout(()=>{sg.style.display='none'},150)}
-  $('#cfOk').onclick=async()=>{const ok=$('#cfOk'),sitio=$('#cfSitio').value.trim(),fecha=$('#cfFecha').value;cenV={sitio,fecha};
+  $('#cfOk').onclick=async()=>{const ok=$('#cfOk'),sitio=$('#cfSitio').value.trim(),fecha=$('#cfFecha').value||cenV.fecha||iso(new Date());cenV={sitio,fecha};
     if(!sitio||!fecha){cenMsg='Pon el restaurante y la fecha.';renderCenaEd();return}
     ok.disabled=true;ok.textContent='Guardando…';const k=cenEd;const err=await cenaPush(k,{sitio,fecha});
     if(err){cenMsg=err;renderCenaEd();return}
     applyCenas({[k]:{sitio,fecha}});cenEd=null;cenV={};cenMsg='';cenTab='todas';if(sessionStorage.getItem('lotoNav')&&history.length>1)history.back();else location.replace('#cenas')};
 
 }
+function pickHoy(x){const prev=x.value;x.value='';const back=()=>{setTimeout(()=>{if(!x.value)x.value=prev},300)};x.addEventListener('blur',back,{once:true});x.addEventListener('cancel',back,{once:true});try{x.showPicker()}catch(e){x.focus();x.click()}}
 const cap=s=>s.toLowerCase().replace(/(^|[\s\-(/'])(\p{L})/gu,(a,b,c)=>b+c.toUpperCase());
 
 // ---------- charts ----------
@@ -1261,9 +1262,9 @@ function renderCuotas(){
     <h2 style="margin:16px 0 6px">Movimientos</h2>${c.movs.length?`<ul class="list">${c.movs.map(m=>`<li><span>${m.f.split('-').reverse().join('/')}<br><span class="meta">${m.c}</span></span><b style="color:${m.i<0?'#c93636':'#0b8a3a'}">${m.i>0?'+':''}${eu(m.i)}</b></li>`).join('')}</ul>`:'<p class="note" style="margin:0">Todavía no hay movimientos.</p>'}
     <div class="cuS act"><span>Saldo actual</span><b>${eu(act)}</b></div></div>`})()}`;
   document.querySelectorAll('[data-cu]').forEach(b=>b.onclick=()=>{cuoTab=b.dataset.cu;renderCuotas()});
-  const today=iso(new Date()),keep=()=>{cuV={f:$('#cuF').value||today,c:'',i:$('#cuI').value}};
+  const today=iso(new Date()),keep=()=>{cuV={f:$('#cuF').value||cuV.f||today,c:'',i:$('#cuI').value}};
   $('#cuIng').onclick=()=>{if(RESTR){restrToast();return}cuOpen=!cuOpen;cuMsg='';renderCuotas()};
-  $('#cuOtra').onclick=()=>{const x=$('#cuF');try{x.showPicker()}catch(e){x.focus();x.click()}};
+  $('#cuOtra').onclick=()=>{const x=$('#cuF');pickHoy(x)};
   $('#cuF').onchange=()=>{keep();cuWk=false;renderCuotas()};
   document.querySelectorAll('[data-cqd]').forEach(b=>b.onclick=()=>{keep();cuV.f=b.dataset.cqd;if(!b.closest('.wkrow'))cuWk=false;renderCuotas()});
   $('#cuSem').onclick=()=>{keep();cuWk=!cuWk;renderCuotas()};
@@ -1334,10 +1335,10 @@ function renderBote(){const today=iso(new Date()),ayer=iso(new Date(Date.now()-8
   <div class="card"><div class="cjB big"><span>CAJA</span><b>${eur(boteTot())}</b></div>
   <h2 style="margin:16px 0 6px">Movimientos</h2>${movs.length?`<ul class="list bomov">${movs.map(m=>`<li><span><b>${m.f.split('-').reverse().join('/')}</b><br><span class="meta">${m.c}${m.auto?' <i class="autot">automático</i>':''}</span></span><b class="${m.i<0?'neg':'pos'}">${m.i>0?'+':'−'}${eur(Math.abs(m.i))}</b></li>`).join('')}</ul>`:'<p class="note" style="margin:0">Todavía no hay movimientos.</p>'}
   <p class="note" style="margin:10px 0 0">Saldo inicial: ${eur(BOTE.inicial)}</p></div>`;
-  const keep=()=>{boV={f:$('#boF').value||today,c:$('#boC').value,i:$('#boI').value}};
+  const keep=()=>{boV={f:$('#boF').value||boV.f||today,c:$('#boC').value,i:$('#boI').value}};
   $('#boAcc').onclick=()=>{if(RESTR){restrToast();return}boOpen=!boOpen;boMsg='';renderBote()};
   document.querySelectorAll('[data-bm]').forEach(b=>b.onclick=()=>{keep();boMode=b.dataset.bm;boMsg='';renderBote()});
-  const pick=()=>{const x=$('#boF');try{x.showPicker()}catch(e){x.focus();x.click()}};
+  const pick=()=>{const x=$('#boF');pickHoy(x)};
   $('#boOtra').onclick=pick;
   $('#boF').onchange=()=>{keep();renderBote()};
   document.querySelectorAll('[data-qd]').forEach(b=>b.onclick=()=>{keep();boV.f=b.dataset.qd;renderBote()});
