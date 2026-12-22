@@ -15,7 +15,7 @@ window.addEventListener('unhandledrejection',e=>{errs.push('promesa: '+(e.reason
 document.addEventListener('DOMContentLoaded',()=>{if(errs.length)show();setTimeout(()=>{const sp=document.getElementById('splash');if(sp)sp.remove();if(!document.querySelector('#v-inicio .sq')&&!document.body.classList.contains('sub')){errs.push('La pantalla de inicio no se ha dibujado. Versión '+(document.querySelector('meta[name=loto-version]')||{}).content);show()}},6000)});})();
 </script>
 <title>Loto Egipto</title>
-<meta name="loto-version" content="1797930635">
+<meta name="loto-version" content="1797934066">
 <link rel="manifest" href="manifest.json?v=13">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=13">
 <link rel="icon" href="icon-192.png?v=13">
@@ -238,7 +238,7 @@ body{min-height:100vh}
 .balls span.nb,.apu span.nb{position:relative;border:0;background:radial-gradient(circle at 36% 30%,#fff 0,#f7f6f2 30%,#d8d6cf 62%,#a9a69c 85%,#8a867c 100%);box-shadow:0 3px 4px rgba(0,0,0,.28);font-family:'Arial Black',Arial,sans-serif;font-weight:900;color:#141414;width:40px;height:40px;font-size:14px;letter-spacing:-.5px}
 .balls span.nb::before,.apu span.nb::before{content:'';position:absolute;inset:4px;border:1px solid rgba(20,20,20,.6);border-radius:50%}
 .balls span.nb::after,.apu span.nb::after{content:'';position:absolute;left:7px;top:4px;width:12px;height:7px;border-radius:50%;background:radial-gradient(#fff,rgba(255,255,255,0));transform:rotate(-30deg)}
-.apu span.nb.rein{background:radial-gradient(circle at 36% 30%,#fffbe0 0,#ffe680 30%,#f5c518 62%,#c99a00 88%,#9c7600 100%)}
+.apu span.nb.rein{background:radial-gradient(circle at 36% 30%,#fffbe0 0,#ffe680 30%,#f5c518 62%,#c99a00 88%,#9c7600 100%)}.apu span.nb.rein.hit{background:radial-gradient(circle at 36% 30%,#eafff0 0,#9ff0b8 30%,#3fc26a 62%,#1f8f45 88%,#146b31 100%);border-color:#1f8f45;color:#062d14}
 #v-semana .balls{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;width:100%}#v-semana .apu.ap2{display:block}#v-semana .balls span.nb{width:100%;height:auto;aspect-ratio:1/1;max-width:64px;justify-self:center;font-size:clamp(16px,5.4vw,23px)}#v-semana .apu span.nb{width:52px;height:52px;font-size:20px}#v-semana .respanel .balls{margin:10px 0!important}#v-semana .balls input.nb{width:44px;height:44px;font-size:17px}
 #splImg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
 #splash{position:fixed;inset:0;z-index:200;background:#f2bf80;transition:opacity .6s}html:has(#splash),html:has(#splash) body{background:#f2bf80!important}#splImg{opacity:0;transition:opacity .6s}#splImg.on{opacity:1}
