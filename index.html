@@ -15,7 +15,7 @@ window.addEventListener('unhandledrejection',e=>{errs.push('promesa: '+(e.reason
 document.addEventListener('DOMContentLoaded',()=>{if(errs.length)show();setTimeout(()=>{const sp=document.getElementById('splash');if(sp)sp.remove();if(!document.querySelector('#v-inicio .sq')&&!document.body.classList.contains('sub')){errs.push('La pantalla de inicio no se ha dibujado. Versión '+(document.querySelector('meta[name=loto-version]')||{}).content);show()}},6000)});})();
 </script>
 <title>Loto Egipto</title>
-<meta name="loto-version" content="1797970186">
+<meta name="loto-version" content="1797970352">
 <link rel="manifest" href="manifest.json?v=13">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=13">
 <link rel="icon" href="icon-192.png?v=13">
@@ -317,7 +317,7 @@ body.noscroll{overflow:hidden}
 @keyframes saveShine{0%{left:-60%}55%,100%{left:120%}}
 .dsel{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700;padding:12px 14px;border-radius:10px;border:2px solid #b9b5aa;background:#fff;color:#2b2a27;margin:-4px 0 12px}
 .wkrow{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:-4px 0 12px}.wkrow button{font:inherit;font-size:18px;font-weight:800;padding:6px 0;border-radius:10px;border:1px solid #cfcbc0;background:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;line-height:1.1}.wkrow small{font-size:11px;font-weight:700;color:#8a867c}.wkrow button.on{background:#1d5fbf;border-color:#1a56ad;color:#fff}.wkrow button.on small{color:#dbe7ff}.wkrow button:disabled{opacity:.35}
-#v-cenaed .cfsug{display:flex;flex-direction:column;max-height:42vh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;border:2px solid #b9b5aa;border-radius:10px;background:#fff;margin-top:-4px}#v-cenaed .cfsug button{display:flex;justify-content:space-between;align-items:center;font:inherit;font-size:18px;font-weight:700;text-align:left;padding:11px 14px;border:0;border-bottom:1px solid #eee9de;background:#fff;color:#2b2a27;cursor:pointer}#v-cenaed .cfsug button:active{background:#eef4ff}#v-cenaed .cfsug i{font-style:normal;font-size:14px;color:#8a867c}
+.cfsug{display:flex;flex-direction:column;max-height:42vh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;border:2px solid #b9b5aa;border-radius:10px;background:#fff;margin-top:-4px}.cfsug button{display:flex;justify-content:space-between;align-items:center;font:inherit;font-size:18px;font-weight:700;text-align:left;padding:11px 14px;border:0;border-bottom:1px solid #eee9de;background:#fff;color:#2b2a27;cursor:pointer}.cfsug button:active{background:#eef4ff}.cfsug i{font-style:normal;font-size:14px;color:#8a867c}
 #v-cenaed .cmsg{margin:4px 0 0;color:#c93636;font-weight:700}
 #v-cenas .list li{padding-top:12px;padding-bottom:12px}
 #v-cenas .list li>span:last-child{font-size:18px}
@@ -1340,7 +1340,7 @@ function renderBote(){const today=iso(new Date()),ayer=iso(new Date(Date.now()-8
     <label>Fecha</label>
     <div class="boQuick boDate"><button type="button" data-qd="${today}" class="${fsel===today&&!boWk?'on':''}">Hoy</button><button type="button" data-qd="${ayer}" class="${fsel===ayer&&!boWk?'on':''}">Ayer</button><button type="button" id="boSem" class="${l7.includes(fsel)&&fsel!==today&&fsel!==ayer||boWk?'on':''}">Últimos 7 días</button><button type="button" id="boOtra" class="${l7.includes(fsel)?'':'on'}">📅 ${l7.includes(fsel)?'Otra fecha':fsel.split('-').reverse().join('/')}</button><input type="date" id="boF" value="${fsel}"></div>
     ${boWk?wkRow(l7,fsel,'data-qd'):''}${selBox(fsel)}
-    <label>Concepto<input type="text" id="boC" maxlength="60" placeholder="${inn?'Ej.: premio, cuota…':'Ej.: cena, boleto…'}" value="${boV.c.replace(/"/g,'&quot;')}"></label>
+    <label>Concepto<input type="text" id="boC" maxlength="60" autocomplete="off" placeholder="${inn?'Ej.: premio, cuota…':'Ej.: cena, boleto…'}" value="${boV.c.replace(/"/g,'&quot;')}"></label><div id="boSug" class="cfsug" style="display:none;margin:-6px 0 12px"></div>
     <label>Cantidad a ${inn?'sumar':'restar'} (€)<input type="text" id="boI" inputmode="decimal" placeholder="0,00" value="${boV.i}"></label>
     <button class="cjBtn ${inn?'boMas':'boMen'} boSave" id="boSave">${inn?'Guardar ingreso':'Guardar gasto'}</button>
     ${boMsg?`<p class="bomsg">${boMsg}</p>`:''}
@@ -1356,6 +1356,11 @@ function renderBote(){const today=iso(new Date()),ayer=iso(new Date(Date.now()-8
   $('#boF').onchange=()=>{keep();boWk=false;renderBote()};
   document.querySelectorAll('[data-qd]').forEach(b=>b.onclick=()=>{keep();boV.f=b.dataset.qd;if(!b.closest('.wkrow'))boWk=false;renderBote()});
   $('#boSem').onclick=()=>{keep();boWk=!boWk;renderBote()};
+  {const inp=$('#boC'),sg=$('#boSug'),cnt={};BOTE.movs.forEach(m=>{const c=(m.c||'').trim();if(c&&(boMode==='in'?m.i>0:m.i<0))cnt[c]=(cnt[c]||0)+1});
+   const all=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||a.localeCompare(b)),nz=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+   const fill=()=>{const q=nz(inp.value.trim()),l=all.filter(n=>!q||nz(n).includes(q)&&nz(n)!==q);sg.innerHTML=l.map(n=>`<button type="button" data-bsg="${n.replace(/"/g,'&quot;')}">${n}<i>${cnt[n]}</i></button>`).join('');sg.style.display=l.length?'':'none';
+     sg.querySelectorAll('[data-bsg]').forEach(b=>b.onclick=e=>{e.preventDefault();inp.value=b.dataset.bsg;boV.c=inp.value;sg.style.display='none';inp.blur()})};
+   inp.onfocus=fill;inp.oninput=()=>{boV.c=inp.value;fill()};inp.onpointerdown=e=>{if(document.activeElement===inp){e.preventDefault();inp.blur()}};if(!inp.value.trim())fill()}
   $('#boSave').onclick=async()=>{const b=$('#boSave');keep();
     const c=boV.c.trim(),v=parseFloat((boV.i||'').replace(/\./g,'').replace(',','.')),f=boV.f||today;
     if(!c){boMsg='⚠ Escribe el concepto.';renderBote();return}
