@@ -15,7 +15,7 @@ window.addEventListener('unhandledrejection',e=>{errs.push('promesa: '+(e.reason
 document.addEventListener('DOMContentLoaded',()=>{if(errs.length)show();setTimeout(()=>{const sp=document.getElementById('splash');if(sp)sp.remove();if(!document.querySelector('#v-inicio .sq')&&!document.body.classList.contains('sub')){errs.push('La pantalla de inicio no se ha dibujado. Versión '+(document.querySelector('meta[name=loto-version]')||{}).content);show()}},6000)});})();
 </script>
 <title>Loto Egipto</title>
-<meta name="loto-version" content="1797930358">
+<meta name="loto-version" content="1797930436">
 <link rel="manifest" href="manifest.json?v=13">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=13">
 <link rel="icon" href="icon-192.png?v=13">
@@ -172,6 +172,8 @@ body{min-height:100vh}
 .sq.fotobar.numbar.ok:active{transform:translateY(5px);box-shadow:0 1px 0 #0d7a32,0 2px 0 #0a5f27,0 3px 6px rgba(0,0,0,.3),inset 0 3px 0 rgba(255,255,255,.4)}
 .sq.fotobar.numbar .nbtx>span:last-child{position:relative;z-index:2}
 .sq.fotobar.numbar.ok .nbtx>span:last-child{text-shadow:none;background:linear-gradient(100deg,#04381a 0%,#04381a 41%,#fff3a0 46%,#fffbe0 50%,#ffe14a 54%,#04381a 59%,#04381a 100%);background-size:300% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:sirTxt 2.5s linear infinite,sirTxtGl 2.5s linear infinite}
+.sq.fotobar.numbar.ok{position:relative}.sq.fotobar.numbar.ok::after{content:"";position:absolute;inset:-2px;border-radius:inherit;pointer-events:none;border:3px solid rgba(255,236,120,0);animation:sirEdge 2.5s linear infinite}
+@keyframes sirEdge{0%,8%{border-color:rgba(255,236,120,0);box-shadow:0 0 0 0 rgba(255,220,80,0),inset 0 0 0 0 rgba(255,240,150,0)}32%{border-color:rgba(255,232,90,1);box-shadow:0 0 14px 3px rgba(255,220,70,.8),inset 0 0 16px 3px rgba(255,236,120,.75)}62%,100%{border-color:rgba(255,236,120,0);box-shadow:0 0 0 0 rgba(255,220,80,0),inset 0 0 0 0 rgba(255,240,150,0)}}
 @keyframes sirTxt{0%,8%{background-position:100% 0}62%{background-position:0% 0}62.01%,100%{background-position:100% 0}}
 @keyframes sirTxtGl{0%,10%{filter:drop-shadow(0 0 0 rgba(255,225,80,0))}35%{filter:drop-shadow(0 0 6px rgba(255,230,90,.95))}60%,100%{filter:drop-shadow(0 0 0 rgba(255,225,80,0))}}
 .sq.fotobar.numbar .nbtx{display:flex;align-items:center;justify-content:center;gap:12px;text-shadow:0 1px 0 rgba(255,255,255,.45)}
