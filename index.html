@@ -15,7 +15,7 @@ window.addEventListener('unhandledrejection',e=>{errs.push('promesa: '+(e.reason
 document.addEventListener('DOMContentLoaded',()=>{if(errs.length)show();setTimeout(()=>{const sp=document.getElementById('splash');if(sp)sp.remove();if(!document.querySelector('#v-inicio .sq')&&!document.body.classList.contains('sub')){errs.push('La pantalla de inicio no se ha dibujado. Versión '+(document.querySelector('meta[name=loto-version]')||{}).content);show()}},6000)});})();
 </script>
 <title>Loto Egipto</title>
-<meta name="loto-version" content="1797967995">
+<meta name="loto-version" content="1797968133">
 <link rel="manifest" href="manifest.json?v=13">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=13">
 <link rel="icon" href="icon-192.png?v=13">
@@ -774,7 +774,7 @@ function renderCenaEd(){const m=cenEdM();if(!m){location.replace('#cenas');retur
    $('#cfSem').onclick=()=>{cenV={sitio:inp.value,fecha:cenV.fecha};cfWk=!cfWk;renderCenaEd()};
    $('#cfOtra').onclick=()=>{const x=$('#cfFecha');pickHoy(x)};
    $('#cfFecha').onchange=()=>{if($('#cfFecha').value){cenV={sitio:inp.value,fecha:$('#cfFecha').value};cfWk=false;renderCenaEd()}};
-   inp.onfocus=fill;inp.oninput=fill;inp.onblur=()=>{sgT=setTimeout(()=>{sg.style.display='none'},400)}}
+   inp.onfocus=fill;inp.oninput=fill;if(!inp.value.trim())fill()}
   $('#cfOk').onclick=async()=>{const ok=$('#cfOk'),sitio=$('#cfSitio').value.trim(),fecha=$('#cfFecha').value||cenV.fecha||iso(new Date());cenV={sitio,fecha};
     if(!sitio||!fecha){cenMsg='Pon el restaurante y la fecha.';renderCenaEd();return}
     ok.disabled=true;ok.textContent='Guardando…';const k=cenEd;const err=await cenaPush(k,{sitio,fecha});
