@@ -15,7 +15,7 @@ window.addEventListener('unhandledrejection',e=>{errs.push('promesa: '+(e.reason
 document.addEventListener('DOMContentLoaded',()=>{if(errs.length)show();setTimeout(()=>{const sp=document.getElementById('splash');if(sp)sp.remove();if(!document.querySelector('#v-inicio .sq')&&!document.body.classList.contains('sub')){errs.push('La pantalla de inicio no se ha dibujado. Versión '+(document.querySelector('meta[name=loto-version]')||{}).content);show()}},6000)});})();
 </script>
 <title>Loto Egipto</title>
-<meta name="loto-version" content="1797969522">
+<meta name="loto-version" content="1797970186">
 <link rel="manifest" href="manifest.json?v=13">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=13">
 <link rel="icon" href="icon-192.png?v=13">
@@ -48,7 +48,7 @@ body:not(.sub) main{padding-top:20px}
 body.sub .brand span{display:none}
 .hmcur{background-color:#eefbf1;background-image:linear-gradient(100deg,rgba(255,255,255,0) 35%,rgba(150,230,175,.55) 50%,rgba(255,255,255,0) 65%);background-size:300% 100%;background-repeat:no-repeat;animation:curSweep 4s linear infinite}
 @keyframes curSweep{0%{background-position:100% 0}70%,100%{background-position:0% 0}}
-.bigsel{font-size:34px;font-weight:800;padding:12px 18px;border-radius:16px;min-width:190px;border:2px solid #b9b5aa;background:#fff;color:#2b2a27}
+.bigsel{font-size:22px;font-weight:800;padding:8px 42px 8px 14px;border-radius:12px;min-width:120px;border:2px solid #b9b5aa;background-color:#fff;color:#2b2a27;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232b2a27' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center;background-size:26px 26px}
 .mesv .tile{text-align:center;padding:6px 4px}
 .mesv .tile .name{font-size:15px;color:var(--text);text-transform:uppercase;justify-content:center;font-weight:800}
 .mesv .tile .big{font-size:32px;line-height:1.05;margin-top:0}
@@ -122,7 +122,7 @@ body.sub .brand span{display:none}
 .semrank .sr.g{background:#2fae5a;border-color:#23934a;box-shadow:0 3px 0 #1b7a3c;color:#fff}.semrank .sr.g .pos{color:#d8ffe4}
 .semrank .sr.r{background:#e04848;border-color:#c53a3a;box-shadow:0 3px 0 #a52f2f;color:#fff}.semrank .sr.r .pos{color:#ffe0e0}
 #v-hist tr.hmrow{cursor:pointer}#v-hist tr.hmrow:active td{background:#eef6ff}#v-hist .chev{color:var(--muted);font-weight:700;margin-left:2px}
-#v-hist tr.semrow td{background:#f5f2ff}#v-hist tr.semrow td:first-child{font-weight:700;color:#4b2386}
+#v-hist tr.semrow td{background:#141414}#v-hist tr.semrow td:first-child{font-weight:700;color:#fff;font-size:23px;border-radius:10px 0 0 10px}#v-hist tr.semrow td:last-child{border-radius:0 10px 10px 0}
 .sq .t{text-shadow:0 1px 0 #fff}
 @media (prefers-color-scheme:dark){.sq{background:linear-gradient(180deg,#2a2a28,#1f1f1d);border-color:#333;box-shadow:0 6px 0 #0e0e0d,0 10px 18px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08)}.sq .t{text-shadow:none}}
 .sq svg{width:38px;height:38px}
