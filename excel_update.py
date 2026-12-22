@@ -10,6 +10,7 @@ Uso: python3 excel_update.py "LOTERIA PEÑA.xlsx" resultados.json boletos.json [
 - Cenas asignadas en la app (cenas.json): fecha y sitio en R:S de la fila del mes, y hoja "CENAS APP".
 - Caja de la app (bote.json + premios automáticos): hoja "CAJA APP".
 - Números de cada semana (boletos.json): hoja "BOLETOS APP".
+- Saldos de Raúl y Ricardo (cuotas.json, se descarga solo): hoja "SALDOS APP".
 """
 import sys, json, copy, datetime as dt, urllib.request
 import openpyxl
@@ -77,6 +78,7 @@ def main(xlsx, resp, bolp, botep=None, cenp=None):
     bol = load(bolp, 'boletos.json', {})
     bote = load(botep, 'bote.json', {'inicial': CAJA_INICIAL, 'movs': []})
     cenas = load(cenp, 'cenas.json', {})
+    cuotas = load(None, 'cuotas.json', {})
     wb = openpyxl.load_workbook(xlsx)
     log = []
 
@@ -147,6 +149,23 @@ def main(xlsx, resp, bolp, botep=None, cenp=None):
         try: wsn.cell(i, 3, dt.date.fromisoformat(v.get('fecha'))).number_format = 'DD/MM/YYYY'
         except Exception: wsn.cell(i, 3, v.get('fecha'))
     log.append(f'CENAS APP: {len(cenas)} cenas')
+
+    # ---- hoja SALDOS APP (ingresos de Raúl y Ricardo) ----
+    wsq = sheet(wb, 'SALDOS APP', ['PERSONA','FECHA','CONCEPTO','IMPORTE €','SALDO €'], [12,12,40,11,11])
+    r = 2
+    for k, nom in (('raul', 'RAÚL'), ('ric', 'RICARDO')):
+        c = cuotas.get(k) or {}
+        sal = float(c.get('inicio') or 0)
+        wsq.cell(r, 1, nom).font = Font(bold=True); wsq.cell(r, 3, 'Saldo de inicio'); wsq.cell(r, 5, sal).number_format = '#,##0.00 €'; r += 1
+        for m in sorted(c.get('movs') or [], key=lambda x: x.get('f') or ''):
+            v = float(m.get('i') or 0); sal += v
+            wsq.cell(r, 1, nom)
+            try: wsq.cell(r, 2, dt.date.fromisoformat(m.get('f'))).number_format = 'DD/MM/YYYY'
+            except Exception: wsq.cell(r, 2, m.get('f'))
+            wsq.cell(r, 3, m.get('c')); wsq.cell(r, 4, v).number_format = '#,##0.00 €'; wsq.cell(r, 5, round(sal, 2)).number_format = '#,##0.00 €'; r += 1
+        x = wsq.cell(r, 3, f'SALDO ACTUAL {nom}'); x.font = Font(bold=True)
+        x = wsq.cell(r, 5, round(sal, 2)); x.font = Font(bold=True); x.number_format = '#,##0.00 €'; r += 2
+    log.append('SALDOS APP: ' + ', '.join(f"{k} {len((cuotas.get(k) or {}).get('movs') or [])} movs" for k in ('raul', 'ric')))
 
     h2 = wb['Hoja2']
 
