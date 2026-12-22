@@ -15,7 +15,7 @@ window.addEventListener('unhandledrejection',e=>{errs.push('promesa: '+(e.reason
 document.addEventListener('DOMContentLoaded',()=>{if(errs.length)show();setTimeout(()=>{const sp=document.getElementById('splash');if(sp)sp.remove();if(!document.querySelector('#v-inicio .sq')&&!document.body.classList.contains('sub')){errs.push('La pantalla de inicio no se ha dibujado. Versión '+(document.querySelector('meta[name=loto-version]')||{}).content);show()}},6000)});})();
 </script>
 <title>Loto Egipto</title>
-<meta name="loto-version" content="1797981218">
+<meta name="loto-version" content="1797981281">
 <link rel="manifest" href="manifest.json?v=13">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=13">
 <link rel="icon" href="icon-192.png?v=13">
@@ -1272,8 +1272,7 @@ function renderCuotas(){
     ${cuWk?wkRow(wk,fsel,'data-cqd'):''}${selBox(fsel)}
     <label>Importe (€)<input type="text" id="cuI" inputmode="decimal" placeholder="0,00" value="${cuV.i}"></label>
     <button class="cjBtn boMas boSave" id="cuSave">Guardar ingreso</button>${cuMsg?`<p class="bomsg">${cuMsg}</p>`:''}`})()}</div><div class="card"><div class="cuS"><span>Saldo de inicio<small>2 de enero de 2027</small></span><b>${eu(c.inicio)}</b></div>
-    <h2 style="margin:16px 0 6px">Movimientos</h2>${c.movs.length?`<ul class="list">${c.movs.map(m=>`<li><span>${m.f.split('-').reverse().join('/')}<br><span class="meta">${m.c}</span></span><b style="color:${m.i<0?'#c93636':'#0b8a3a'}">${m.i>0?'+':''}${eu(m.i)}</b></li>`).join('')}</ul>`:'<p class="note" style="margin:0">Todavía no hay movimientos.</p>'}
-    <div class="cuS act"><span>Saldo actual</span><b>${eu(act)}</b></div></div>`})()}`;
+    <h2 style="margin:16px 0 6px">Movimientos</h2>${c.movs.length?`<ul class="list">${c.movs.map(m=>`<li><span>${m.f.split('-').reverse().join('/')}<br><span class="meta">${m.c}</span></span><b style="color:${m.i<0?'#c93636':'#0b8a3a'}">${m.i>0?'+':''}${eu(m.i)}</b></li>`).join('')}</ul>`:'<p class="note" style="margin:0">Todavía no hay movimientos.</p>'}</div>`})()}`;
   document.querySelectorAll('[data-cu]').forEach(b=>b.onclick=()=>{cuoTab=b.dataset.cu;renderCuotas()});
   const today=iso(new Date()),keep=()=>{cuV={f:$('#cuF').value||cuV.f||today,c:'',i:$('#cuI').value}};
   $('#cuIng').onclick=()=>{if(RESTR){restrToast();return}cuOpen=!cuOpen;cuMsg='';renderCuotas()};
