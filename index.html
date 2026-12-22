@@ -15,7 +15,7 @@ window.addEventListener('unhandledrejection',e=>{errs.push('promesa: '+(e.reason
 document.addEventListener('DOMContentLoaded',()=>{if(errs.length)show();setTimeout(()=>{const sp=document.getElementById('splash');if(sp)sp.remove();if(!document.querySelector('#v-inicio .sq')&&!document.body.classList.contains('sub')){errs.push('La pantalla de inicio no se ha dibujado. Versión '+(document.querySelector('meta[name=loto-version]')||{}).content);show()}},6000)});})();
 </script>
 <title>Loto Egipto</title>
-<meta name="loto-version" content="1797968133">
+<meta name="loto-version" content="1797968298">
 <link rel="manifest" href="manifest.json?v=13">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=13">
 <link rel="icon" href="icon-192.png?v=13">
@@ -172,7 +172,8 @@ body{min-height:100vh}
 .sq.fotobar.numbar.ok:active{transform:translateY(5px);box-shadow:0 1px 0 #0d7a32,0 2px 0 #0a5f27,0 3px 6px rgba(0,0,0,.3),inset 0 3px 0 rgba(255,255,255,.4)}
 .sq.fotobar.numbar .nbtx>span:last-child{position:relative;z-index:2}
 .sq.fotobar.numbar.ok .nbtx>span:last-child{text-shadow:none;background:linear-gradient(100deg,#04381a 0%,#04381a 41%,#fff3a0 46%,#fffbe0 50%,#ffe14a 54%,#04381a 59%,#04381a 100%);background-size:300% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:sirTxt 2.5s linear infinite,sirTxtGl 2.5s linear infinite}
-.sq.fotobar.numbar.ok{position:relative}.sq.fotobar.numbar.ok::after{content:"";position:absolute;inset:-2px;border-radius:inherit;pointer-events:none;border:3px solid rgba(255,236,120,0);animation:sirEdge 2.5s linear infinite}
+.sq.fotobar.numbar.ok{position:relative;animation:keyPress 2.5s ease-in-out infinite}.sq.fotobar.numbar.ok:active{animation:none}
+@keyframes keyPress{0%,64%,92%,100%{transform:translateY(-4px);box-shadow:0 9px 0 #0d7a32,0 10px 0 #0a5f27,0 16px 20px rgba(0,0,0,.35),inset 0 3px 0 rgba(255,255,255,.5),inset 0 -5px 0 rgba(0,0,0,.12)}72%,82%{transform:translateY(5px);box-shadow:0 1px 0 #0d7a32,0 2px 0 #0a5f27,0 3px 6px rgba(0,0,0,.3),inset 0 3px 0 rgba(255,255,255,.4),inset 0 -5px 0 rgba(0,0,0,.12)}}.sq.fotobar.numbar.ok::after{content:"";position:absolute;inset:-2px;border-radius:inherit;pointer-events:none;border:3px solid rgba(255,236,120,0);animation:sirEdge 2.5s linear infinite}
 @keyframes sirEdge{0%,8%{border-color:rgba(255,236,120,0);box-shadow:0 0 0 0 rgba(255,220,80,0),inset 0 0 0 0 rgba(255,240,150,0)}32%{border-color:rgba(255,232,90,1);box-shadow:0 0 14px 3px rgba(255,220,70,.8),inset 0 0 16px 3px rgba(255,236,120,.75)}62%,100%{border-color:rgba(255,236,120,0);box-shadow:0 0 0 0 rgba(255,220,80,0),inset 0 0 0 0 rgba(255,240,150,0)}}
 @keyframes sirTxt{0%,8%{background-position:100% 0}62%{background-position:0% 0}62.01%,100%{background-position:100% 0}}
 @keyframes sirTxtGl{0%,10%{filter:drop-shadow(0 0 0 rgba(255,225,80,0))}35%{filter:drop-shadow(0 0 6px rgba(255,230,90,.95))}60%,100%{filter:drop-shadow(0 0 0 rgba(255,225,80,0))}}
@@ -774,7 +775,7 @@ function renderCenaEd(){const m=cenEdM();if(!m){location.replace('#cenas');retur
    $('#cfSem').onclick=()=>{cenV={sitio:inp.value,fecha:cenV.fecha};cfWk=!cfWk;renderCenaEd()};
    $('#cfOtra').onclick=()=>{const x=$('#cfFecha');pickHoy(x)};
    $('#cfFecha').onchange=()=>{if($('#cfFecha').value){cenV={sitio:inp.value,fecha:$('#cfFecha').value};cfWk=false;renderCenaEd()}};
-   inp.onfocus=fill;inp.oninput=fill;if(!inp.value.trim())fill()}
+   inp.onfocus=fill;inp.oninput=fill;inp.onpointerdown=e=>{if(document.activeElement===inp){e.preventDefault();inp.blur()}};if(!inp.value.trim())fill()}
   $('#cfOk').onclick=async()=>{const ok=$('#cfOk'),sitio=$('#cfSitio').value.trim(),fecha=$('#cfFecha').value||cenV.fecha||iso(new Date());cenV={sitio,fecha};
     if(!sitio||!fecha){cenMsg='Pon el restaurante y la fecha.';renderCenaEd();return}
     ok.disabled=true;ok.textContent='Guardando…';const k=cenEd;const err=await cenaPush(k,{sitio,fecha});
