@@ -15,7 +15,7 @@ window.addEventListener('unhandledrejection',e=>{errs.push('promesa: '+(e.reason
 document.addEventListener('DOMContentLoaded',()=>{if(errs.length)show();setTimeout(()=>{const sp=document.getElementById('splash');if(sp)sp.remove();if(!document.querySelector('#v-inicio .sq')&&!document.body.classList.contains('sub')){errs.push('La pantalla de inicio no se ha dibujado. Versión '+(document.querySelector('meta[name=loto-version]')||{}).content);show()}},6000)});})();
 </script>
 <title>Loto Egipto</title>
-<meta name="loto-version" content="1797981404">
+<meta name="loto-version" content="1797981456">
 <link rel="manifest" href="manifest.json?v=13">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=13">
 <link rel="icon" href="icon-192.png?v=13">
@@ -421,6 +421,7 @@ select,input{font:inherit;color:var(--text);background:var(--surface);border:1px
 html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 body input,body textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 .nbw{grid-column:1/-1;justify-self:center;width:82%;margin-top:-46px;margin-bottom:6px;position:relative;z-index:2;display:grid}.nbw>.sq.fotobar.numbar{width:100%;margin:0;z-index:1}.nbwell::before{content:"";position:absolute;inset:8px -10px -12px 6px;border-radius:20px;background:linear-gradient(135deg,#8a4a22 0%,#c47a45 28%,#eab08a 48%,#c97f47 66%,#8f4c24 100%);box-shadow:inset 0 4px 7px rgba(0,0,0,.6),inset 0 -1px 0 rgba(255,210,160,.35),0 0 0 1px #3a1a08;pointer-events:none;z-index:0}
+#v-hist th.hyth{text-align:left;padding-left:0}#v-hist th .hyt{display:inline-block;background:#141414;color:#fff;border-radius:10px;padding:6px 14px;font-size:20px;font-weight:800;letter-spacing:.01em;white-space:nowrap;text-transform:none}
 </style>
 </head>
 <body>
@@ -647,9 +648,8 @@ function renderHist(){
   const per=years.slice().reverse().map(y=>{const c=[0,0,0];closed().filter(m=>m.y===y).forEach(m=>{shares(m).forEach((v,i)=>c[i]+=v)});return {y,c:c.map(v=>Math.round(v*10)/10)}});
   $("#v-hist").innerHTML=`
   <div class="card">
-    <h2 class="hyt">AÑO ${histYear}</h2>
     <div class="scroll"><table>
-      <thead><tr><th></th>${P.map((p,i)=>`<th>${D.corto[i]}</th>`).join('')}</tr></thead>
+      <thead><tr><th class="hyth"><span class="hyt">AÑO ${histYear}</span></th>${P.map((p,i)=>`<th>${D.corto[i]}</th>`).join('')}</tr></thead>
       <tbody>${(()=>{const MR=m=>{const lo=lows(m.tot),hi=highs(m.tot),p=payer(m);return `<tr class="hmrow${m.enCurso?' hmcur':''}" data-hm="${meses.indexOf(m)}"><td>${label(m)}${m.enCurso?' <span class="meta" style="color:var(--muted);font-size:11px">en curso</span>':''} <span class="chev">›</span></td>${m.tot.map((v,i)=>`<td><span class="sqv ${lo.length<N&&lo.includes(i)?'r':hi.length<N&&hi.includes(i)?'g':''}">${v}</span></td>`).join('')}</tr>`},SR=h=>{const S=semData(histYear,h);if(!S.ms.length)return '';const hi=highs(S.tot),lo=lows(S.tot);return `<tr class="semrow"><td>${h}º semestre</td>${S.tot.map((v,i)=>`<td><span class="sqv ${lo.length<N&&lo.includes(i)?'r':hi.length<N&&hi.includes(i)?'g':''}">${v}</span></td>`).join('')}</tr>`};const a=ms.filter(m=>m.m<=6),b=ms.filter(m=>m.m>6);return a.map(MR).join('')+SR(1)+b.map(MR).join('')+SR(2)})()}</tbody>
     </table></div>
   </div>`;
