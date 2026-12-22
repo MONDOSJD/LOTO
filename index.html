@@ -15,7 +15,7 @@ window.addEventListener('unhandledrejection',e=>{errs.push('promesa: '+(e.reason
 document.addEventListener('DOMContentLoaded',()=>{if(errs.length)show();setTimeout(()=>{const sp=document.getElementById('splash');if(sp)sp.remove();if(!document.querySelector('#v-inicio .sq')&&!document.body.classList.contains('sub')){errs.push('La pantalla de inicio no se ha dibujado. Versión '+(document.querySelector('meta[name=loto-version]')||{}).content);show()}},6000)});})();
 </script>
 <title>Loto Egipto</title>
-<meta name="loto-version" content="1797968298">
+<meta name="loto-version" content="1797969522">
 <link rel="manifest" href="manifest.json?v=13">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=13">
 <link rel="icon" href="icon-192.png?v=13">
@@ -46,7 +46,9 @@ body.sub #back{display:flex;align-items:center;justify-content:center}
 body:not(.sub) header{display:none}
 body:not(.sub) main{padding-top:20px}
 body.sub .brand span{display:none}
-.bigsel{font-size:20px;font-weight:700;padding:8px 12px;border-radius:12px;min-width:110px}
+.hmcur{background-color:#eefbf1;background-image:linear-gradient(100deg,rgba(255,255,255,0) 35%,rgba(150,230,175,.55) 50%,rgba(255,255,255,0) 65%);background-size:300% 100%;background-repeat:no-repeat;animation:curSweep 4s linear infinite}
+@keyframes curSweep{0%{background-position:100% 0}70%,100%{background-position:0% 0}}
+.bigsel{font-size:34px;font-weight:800;padding:12px 18px;border-radius:16px;min-width:190px;border:2px solid #b9b5aa;background:#fff;color:#2b2a27}
 .mesv .tile{text-align:center;padding:6px 4px}
 .mesv .tile .name{font-size:15px;color:var(--text);text-transform:uppercase;justify-content:center;font-weight:800}
 .mesv .tile .big{font-size:32px;line-height:1.05;margin-top:0}
@@ -57,7 +59,7 @@ body.sub .brand span{display:none}
 #v-hist td,#v-hist th{font-size:19px;padding:6px 8px;line-height:1.25}
 #v-hist th{font-size:15px;color:var(--text2);padding-bottom:6px}
 #v-hist .card{padding:12px 14px}
-#v-hist .card h2{font-size:19px}
+#v-hist .card h2{font-size:19px}#v-hist .card h2.hyt{font-size:30px;font-weight:800;text-align:center;letter-spacing:.06em;margin:2px 0 10px}#v-hist .hmrow td:first-child{font-size:23px;font-weight:600}
 #v-hist .card .row{margin-bottom:4px!important}
 #v-hist .note{margin-top:4px}
 .rank{list-style:none;margin:0;padding:0}
@@ -486,7 +488,7 @@ const label=m=>(m.label||MES[m.m-1]);
 function lows(t){const mn=Math.min(...t);return t.map((v,i)=>v===mn?i:-1).filter(i=>i>=0)}
 function highs(t){const mx=Math.max(...t);return t.map((v,i)=>v===mx?i:-1).filter(i=>i>=0)}
 function payer(m){const l=lows(m.tot);return l.length===1?l[0]:(l.length===N?'all':l)}
-// reparto: 1º no paga, 2º paga 1/3, 3º paga 2/3 (empates: se reparten a partes iguales)
+// reparto: 1º no paga, 2º paga 33%, 3º paga 66% (empates: se reparten a partes iguales)
 const SH=[0,1/3,2/3];
 // Desempate: a igualdad de puntos, va delante quien tiene el acierto más alto en un sorteo (más 6, luego 5, 4, 3, 2...). Si todo es igual, empate real.
 function rkey(m,i){if(m.rk)return [-m.rk[i]];const c=[0,0,0,0,0,0,0];(m.draws||[]).forEach(x=>{const v=+x.p[i]||0;if(v>=1&&v<=6)c[v]++});return [m.tot[i],c[6],c[5],c[4],c[3],c[2]]}
@@ -495,7 +497,7 @@ function rankOrd(m){return [0,1,2].sort((a,b)=>cmpK(rkey(m,a),rkey(m,b))||a-b)}
 function shares(m){const o=rankOrd(m),K=o.map(i=>rkey(m,i));const r=[0,0,0];let k=0;while(k<3){let j=k;while(j+1<3&&cmpK(K[j+1],K[k])===0)j++;let sum=0;for(let q=k;q<=j;q++)sum+=SH[q];for(let q=k;q<=j;q++)r[o[q]]=sum/(j-k+1);k=j+1}return r}
 // Color por puesto (orden fijo GUI·RIC·RAÚL): líder verde, segundo naranja, último rojo (empates comparten color)
 function rankCls(m){const o=rankOrd(m),K=o.map(i=>rkey(m,i)),r=['','',''];let k=0;while(k<3){let j=k;while(j+1<3&&cmpK(K[j+1],K[k])===0)j++;const c=k===0?'rkg':(j===2?'rkr':'rko');for(let q=k;q<=j;q++)r[o[q]]=c;k=j+1}return r}
-function frac(v){const t=[[0,'0'],[1/6,'1/6'],[1/3,'1/3'],[1/2,'1/2'],[2/3,'2/3'],[1,'1']];let b=t[0];t.forEach(x=>{if(Math.abs(x[0]-v)<Math.abs(b[0]-v))b=x});return b[1]}
+function frac(v){return Math.floor(v*100+1e-6)+'%'}
 function payTxt(m,sep='<br>',noDot){const sh=shares(m);return [0,1,2].filter(i=>sh[i]>1e-9).sort((a,b)=>sh[b]-sh[a]).map(i=>`<span style="white-space:nowrap">${noDot?'':dot(i)+' '}<b>${P[i]}</b> ${frac(sh[i])}</span>`).join(sep)}
 const f1=v=>(Math.round(v*10)/10).toLocaleString('es-ES',{minimumFractionDigits:1,maximumFractionDigits:1});
 
@@ -610,14 +612,14 @@ function renderClasif(){
       <tbody>
         ${row('Cenas pagadas',s.map(x=>f1(x.pago)),'lo-hi')}
         ${row('Veces 1º (no paga)',s.map(x=>x.gana),'hi')}
-        ${row('Veces último (2/3)',s.map(x=>x.ult),'lo-hi')}
+        ${row('Veces último (66%)',s.map(x=>x.ult),'lo-hi')}
         ${row('Puntos totales',s.map(x=>x.pts),'hi')}
         ${row('Media por mes',s.map(x=>x.meses?(x.pts/x.meses).toFixed(1):'–'),'hi')}
         ${row('Media por sorteo',s.map(x=>x.draws?(x.dpts/x.draws).toFixed(2):'–'),'hi')}
         ${row('Racha sin ser último (récord)',s.map(x=>x.racha+' m'),'hi')}
         ${row('Racha actual sin ser último',s.map(x=>x.rachaAct+' m'),'hi')}
       </tbody></table></div>
-    <div class="note">Cada mes el 1º no paga, el 2º paga 1/3 de la cena y el último 2/3. Si hay empate, se reparten a partes iguales. "Cenas pagadas" suma esas partes. "Media por sorteo" solo usa los meses con el detalle de cada sorteo (2010–2021).</div>
+    <div class="note">Cada mes el 1º no paga, el 2º paga el 33% de la cena y el último el 66%. Si hay empate, se reparten a partes iguales. "Cenas pagadas" suma esas partes. "Media por sorteo" solo usa los meses con el detalle de cada sorteo (2010–2021).</div>
   </div>
   <div class="card"><h2>Récords</h2><div class="kv">
     ${rOld?`<div>Mejor mes (formato antiguo)</div><div>${dot(rOld.hi.i)} ${P[rOld.hi.i]} · ${rOld.hi.v} pts · ${label(rOld.hi.m)} ${rOld.hi.m.y}</div>
@@ -644,12 +646,10 @@ function renderHist(){
   const per=years.slice().reverse().map(y=>{const c=[0,0,0];closed().filter(m=>m.y===y).forEach(m=>{shares(m).forEach((v,i)=>c[i]+=v)});return {y,c:c.map(v=>Math.round(v*10)/10)}});
   $("#v-hist").innerHTML=`
   <div class="card">
-    <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px">
-      <h2 style="margin:0">Año ${histYear}</h2>
-    </div>
+    <h2 class="hyt">AÑO ${histYear}</h2>
     <div class="scroll"><table>
-      <thead><tr><th>Mes</th>${P.map((p,i)=>`<th>${D.corto[i]}</th>`).join('')}</tr></thead>
-      <tbody>${(()=>{const MR=m=>{const lo=lows(m.tot),hi=highs(m.tot),p=payer(m);return `<tr class="hmrow" data-hm="${meses.indexOf(m)}"><td>${label(m)}${m.enCurso?' <span class="meta" style="color:var(--muted);font-size:11px">en curso</span>':''} <span class="chev">›</span></td>${m.tot.map((v,i)=>`<td><span class="sqv ${lo.length<N&&lo.includes(i)?'r':hi.length<N&&hi.includes(i)?'g':''}">${v}</span></td>`).join('')}</tr>`},SR=h=>{const S=semData(histYear,h);if(!S.ms.length)return '';const hi=highs(S.tot),lo=lows(S.tot);return `<tr class="semrow"><td>${h}º semestre</td>${S.tot.map((v,i)=>`<td><span class="sqv ${lo.length<N&&lo.includes(i)?'r':hi.length<N&&hi.includes(i)?'g':''}">${v}</span></td>`).join('')}</tr>`};const a=ms.filter(m=>m.m<=6),b=ms.filter(m=>m.m>6);return a.map(MR).join('')+SR(1)+b.map(MR).join('')+SR(2)})()}</tbody>
+      <thead><tr><th></th>${P.map((p,i)=>`<th>${D.corto[i]}</th>`).join('')}</tr></thead>
+      <tbody>${(()=>{const MR=m=>{const lo=lows(m.tot),hi=highs(m.tot),p=payer(m);return `<tr class="hmrow${m.enCurso?' hmcur':''}" data-hm="${meses.indexOf(m)}"><td>${label(m)}${m.enCurso?' <span class="meta" style="color:var(--muted);font-size:11px">en curso</span>':''} <span class="chev">›</span></td>${m.tot.map((v,i)=>`<td><span class="sqv ${lo.length<N&&lo.includes(i)?'r':hi.length<N&&hi.includes(i)?'g':''}">${v}</span></td>`).join('')}</tr>`},SR=h=>{const S=semData(histYear,h);if(!S.ms.length)return '';const hi=highs(S.tot),lo=lows(S.tot);return `<tr class="semrow"><td>${h}º semestre</td>${S.tot.map((v,i)=>`<td><span class="sqv ${lo.length<N&&lo.includes(i)?'r':hi.length<N&&hi.includes(i)?'g':''}">${v}</span></td>`).join('')}</tr>`};const a=ms.filter(m=>m.m<=6),b=ms.filter(m=>m.m>6);return a.map(MR).join('')+SR(1)+b.map(MR).join('')+SR(2)})()}</tbody>
     </table></div>
   </div>`;
   $('#hx').innerHTML=`<select id="hSel" class="bigsel">${years.map(y=>`<option ${y===histYear?'selected':''}>${y}</option>`).join('')}</select>`;$('#hSel').onchange=e=>{histYear=+e.target.value;renderHist()};
@@ -715,7 +715,7 @@ function renderRec(){
   $('#v-clasif').innerHTML=
     card('🔥 Más meses seguidos ganando','primero en solitario o empatado',stRows(sW))+
     card('🥶 Más meses seguidos perdiendo','último en solitario o empatado',stRows(sL))+
-    card('🛡️ Más meses seguidos sin ser último','sin pagar 2/3',stRows(sNoL))+
+    card('🛡️ Más meses seguidos sin ser último','sin pagar el 66%',stRows(sNoL))+
     card('🏜️ Más meses seguidos sin ganar','',stRows(sNoW))+
     card('🏆 Meses ganados','primero en solitario',rk(won,' meses'))+
     card('💸 Meses perdidos','último en solitario',rk(lost,' meses'))+
@@ -1243,7 +1243,7 @@ function renderInicio(){
     ${(()=>{const b=curBol(),ok=b&&b.apuestas.length;return `<button class="sq fotobar numbar ${ok?'ok':'ko'}" data-go="semana">${ok?'<span class="nbtx"><span class="siren"><i class="sbm"></i><i class="sgl"></i><i class="sdm"></i><i class="sbs"></i></span><span>Números de la semana disponibles</span></span>':'<span>⚠ Números de la semana no disponibles</span>'}</button>`})()}
     <button class="sq k5 fotobar fb2" data-go="boleto">${ic.boleto}<span>Hacer foto del boleto</span></button>
     <button class="sq k1 u" data-go="mes"><div class="uw"><div class="hd"><svg class="ic ic-his" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><rect class="b1" x="5" y="11" width="3" height="10" rx=".5"/><rect class="b2" x="10.5" y="5" width="3" height="16" rx=".5"/><rect class="b3" x="16" y="13" width="3" height="8" rx=".5"/></svg><span>MARCADOR</span></div><div class="ticker alt"><div class="tk ta"><span class="pc">${label(cur).toUpperCase()}/${String(cur.y).slice(2)}:</span>${tk}</div></div><div class="ticker t3 alt"><div class="tk tb">${tkS}</div></div></div></button>
-    <button class="sq k4 u" data-go="cenas"><div class="uw"><div class="hd"><svg class="ic ic-cen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g class="fork"><path d="M7 3v8a2 2 0 0 0 2 2v8M5 3v5a2 2 0 0 0 2 2M9 3v5"/></g><g class="knife"><path d="M17 21V3c-2 1-3 4-3 7h3"/></g></svg><span>CENAS</span></div>${pend.length?`<div class="ticker t2 tdbl"><div class="tk"><span class="pc">Próximas cenas a pagar:</span><span class="rows">${pend.slice(0,2).map(m=>{const sh=shares(m);const mx=Math.max(...sh);const ord=[0,1,2].sort((a,b)=>sh[a]-sh[b]);return `<span class="r"><span class="pm">${label(m)}/${String(m.y).slice(2)}</span>`+ord.map(i=>`<span>${P[i]} <b class="${sh[i]<1e-9?'free':(Math.abs(sh[i]-mx)<1e-9?'max':'mid')}">${sh[i]<1e-9?'0':frac(sh[i])}</b></span>`).join('')+`</span>`}).join('')}</span></div></div>`:'<div class="d">Ninguna pendiente</div>'}</div></button>
+    <button class="sq k4 u" data-go="cenas"><div class="uw"><div class="hd"><svg class="ic ic-cen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g class="fork"><path d="M7 3v8a2 2 0 0 0 2 2v8M5 3v5a2 2 0 0 0 2 2M9 3v5"/></g><g class="knife"><path d="M17 21V3c-2 1-3 4-3 7h3"/></g></svg><span>CENAS</span></div>${pend.length?`<div class="ticker t2 tdbl"><div class="tk"><span class="pc">Próximas cenas a pagar:</span><span class="rows">${pend.slice(0,2).map(m=>{const sh=shares(m);const mx=Math.max(...sh);const ord=[0,1,2].sort((a,b)=>sh[a]-sh[b]);return `<span class="r"><span class="pm">${label(m)}/${String(m.y).slice(2)}</span>`+ord.map(i=>`<span>${P[i]} <b class="${sh[i]<1e-9?'free':(Math.abs(sh[i]-mx)<1e-9?'max':'mid')}">${sh[i]<1e-9?'0%':frac(sh[i])}</b></span>`).join('')+`</span>`}).join('')}</span></div></div>`:'<div class="d">Ninguna pendiente</div>'}</div></button>
     <button class="sq k3 u" data-go="hist"><div class="uw"><div class="hd"><svg class="ic ic-rec" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g class="tro"><path d="M8 3h8v6a4 4 0 0 1-8 0z"/><path d="M8 5H5a3 3 0 0 0 3 4.5M16 5h3a3 3 0 0 1-3 4.5M12 13v3.5M8.5 21h7M10 16.5h4V21h-4z"/></g><path class="spk" d="M20.5 1.5v3M19 3h3"/></svg><span>HISTÓRICO</span></div><div class="d">Desde ${MES[meses[0].m-1].toLowerCase()} ${meses[0].y}, año a año</div></div></button>
     <button class="sq k2 u" data-go="clasif"><div class="uw"><div class="hd"><svg class="ic ic-med" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g class="sw"><path d="M8 2l3 7M16 2l-3 7"/><circle cx="12" cy="15" r="6"/><path class="st" d="M12 11.8l1 2 2.2.3-1.6 1.5.4 2.2-2-1.1-2 1.1.4-2.2-1.6-1.5 2.2-.3z"/></g></svg><span>RÉCORDS</span></div><div class="d">Rachas y mejores marcas</div></div></button>
     <div class="sq k7 cuot u"><div class="hd"><svg class="ic ic-cuo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12" rx="2.2" fill="var(--icbg,#fff)"/><rect class="bill" x="6.5" y="8" width="11" height="6" rx="1" fill="#e9f7ef"/><g class="flap"><path d="M3 9h18v4.6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="var(--icbg,#fff)"/><circle cx="12" cy="13.6" r="1.1" fill="currentColor"/></g></svg><span>SALDO</span></div><div class="cuB"><button class="cjBtn cuN" data-go="cuotas" data-cus="raul"><span>Raúl</span><b>${eur(cuoSaldo('raul'))}</b></button><button class="cjBtn cuN" data-go="cuotas" data-cus="ric"><span>Ricardo</span><b>${eur(cuoSaldo('ric'))}</b></button></div></div>
