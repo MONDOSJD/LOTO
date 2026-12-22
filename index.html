@@ -15,7 +15,7 @@ window.addEventListener('unhandledrejection',e=>{errs.push('promesa: '+(e.reason
 document.addEventListener('DOMContentLoaded',()=>{if(errs.length)show();setTimeout(()=>{const sp=document.getElementById('splash');if(sp)sp.remove();if(!document.querySelector('#v-inicio .sq')&&!document.body.classList.contains('sub')){errs.push('La pantalla de inicio no se ha dibujado. Versión '+(document.querySelector('meta[name=loto-version]')||{}).content);show()}},6000)});})();
 </script>
 <title>Loto Egipto</title>
-<meta name="loto-version" content="1797946215">
+<meta name="loto-version" content="1797953155">
 <link rel="manifest" href="manifest.json?v=13">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=13">
 <link rel="icon" href="icon-192.png?v=13">
@@ -414,6 +414,9 @@ select,input{font:inherit;color:var(--text);background:var(--surface);border:1px
 @media (max-width:560px){.tile .big{font-size:28px}.form{grid-template-columns:1fr 1fr}main{padding:12px}}
 .autot{font-style:normal;font-size:11px;font-weight:800;color:#0d7a32;background:#d9f7e2;border-radius:6px;padding:1px 6px}
 .bomov li>b{white-space:nowrap}
+/* Sin selección de texto al tocar (evita la búsqueda de Google de Chrome) */
+html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+body input,body textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 </style>
 </head>
 <body>
