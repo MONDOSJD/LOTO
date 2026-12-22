@@ -15,7 +15,7 @@ window.addEventListener('unhandledrejection',e=>{errs.push('promesa: '+(e.reason
 document.addEventListener('DOMContentLoaded',()=>{if(errs.length)show();setTimeout(()=>{const sp=document.getElementById('splash');if(sp)sp.remove();if(!document.querySelector('#v-inicio .sq')&&!document.body.classList.contains('sub')){errs.push('La pantalla de inicio no se ha dibujado. Versión '+(document.querySelector('meta[name=loto-version]')||{}).content);show()}},6000)});})();
 </script>
 <title>Loto Egipto</title>
-<meta name="loto-version" content="1797929976">
+<meta name="loto-version" content="1797930080">
 <link rel="manifest" href="manifest.json?v=13">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=13">
 <link rel="icon" href="icon-192.png?v=13">
@@ -1226,12 +1226,41 @@ function renderCuotas(){
   const tabs=[['raul','Raúl'],['ric','Ricardo']];
   $('#ttl').textContent='Saldo · '+(cuoTab==='raul'?'Raúl':'Ricardo');
   $('#v-cuotas').innerHTML=`<div class="cuHead"><span>${cuoTab==='raul'?'RAÚL':'RICARDO'}</span><b>${eur(cuoSaldo(cuoTab))}</b></div>
-  ${(()=>{const c=CUOTAS[cuoTab],eu=v=>v==null?'—':(Math.round(v*100)/100).toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';const act=c.inicio==null?null:c.inicio+c.movs.reduce((a,m)=>a+m.i,0);return `<button class="cjBtn ingr" id="cuIng">＋ INGRESOS</button><div id="cuIngP" class="card" style="display:none"><p class="note" style="margin:0;font-size:15px">Aquí se apuntarán los ingresos de ${cuoTab==='raul'?'Raúl':'Ricardo'}. Próximamente.</p></div><div class="card"><div class="cuS"><span>Saldo de inicio<small>2 de enero de 2027</small></span><b>${eu(c.inicio)}</b></div>
+  ${(()=>{const c=CUOTAS[cuoTab],eu=v=>v==null?'—':(Math.round(v*100)/100).toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';const act=c.inicio==null&&!c.movs.length?null:(c.inicio||0)+c.movs.reduce((a,m)=>a+(+m.i||0),0);return `<button class="cjBtn ingr" id="cuIng">＋ INGRESOS</button><div id="cuIngP" class="card bofrm" style="display:${cuOpen?'':'none'}">${(()=>{const today=iso(new Date()),ayer=iso(new Date(Date.now()-864e5)),sem=(()=>{const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));return iso(d)})(),fsel=cuV.f||today,q=[today,ayer,sem].includes(fsel);return `<label>Fecha</label>
+    <div class="boQuick boDate"><button type="button" data-cqd="${today}" class="${fsel===today?'on':''}">Hoy</button><button type="button" data-cqd="${ayer}" class="${fsel===ayer?'on':''}">Ayer</button><button type="button" data-cqd="${sem}" class="${fsel===sem&&sem!==today&&sem!==ayer?'on':''}">Esta semana</button><button type="button" id="cuOtra" class="${q?'':'on'}">📅 ${q?'Otra fecha':fsel.split('-').reverse().join('/')}</button><input type="date" id="cuF" value="${fsel}"></div>
+    <label>Concepto<input type="text" id="cuC" maxlength="60" placeholder="Ej.: cuota, transferencia…" value="${cuV.c.replace(/"/g,'&quot;')}"></label>
+    <label>Importe (€)<input type="text" id="cuI" inputmode="decimal" placeholder="0,00" value="${cuV.i}"></label>
+    <button class="cjBtn boMas boSave" id="cuSave">Guardar ingreso</button>${cuMsg?`<p class="bomsg">${cuMsg}</p>`:''}`})()}</div><div class="card"><div class="cuS"><span>Saldo de inicio<small>2 de enero de 2027</small></span><b>${eu(c.inicio)}</b></div>
     <h2 style="margin:16px 0 6px">Movimientos</h2>${c.movs.length?`<ul class="list">${c.movs.map(m=>`<li><span>${m.f.split('-').reverse().join('/')}<br><span class="meta">${m.c}</span></span><b style="color:${m.i<0?'#c93636':'#0b8a3a'}">${m.i>0?'+':''}${eu(m.i)}</b></li>`).join('')}</ul>`:'<p class="note" style="margin:0">Todavía no hay movimientos.</p>'}
     <div class="cuS act"><span>Saldo actual</span><b>${eu(act)}</b></div></div>`})()}`;
   document.querySelectorAll('[data-cu]').forEach(b=>b.onclick=()=>{cuoTab=b.dataset.cu;renderCuotas()});
-  {const ib=$('#cuIng');if(ib)ib.onclick=()=>{const p=$('#cuIngP');p.style.display=p.style.display==='none'?'':'none'}}
-}
+  const today=iso(new Date()),keep=()=>{cuV={f:$('#cuF').value||today,c:$('#cuC').value,i:$('#cuI').value}};
+  $('#cuIng').onclick=()=>{if(RESTR){restrToast();return}cuOpen=!cuOpen;cuMsg='';renderCuotas()};
+  $('#cuOtra').onclick=()=>{const x=$('#cuF');try{x.showPicker()}catch(e){x.focus();x.click()}};
+  $('#cuF').onchange=()=>{keep();renderCuotas()};
+  document.querySelectorAll('[data-cqd]').forEach(b=>b.onclick=()=>{keep();cuV.f=b.dataset.cqd;renderCuotas()});
+  $('#cuSave').onclick=async()=>{const b=$('#cuSave');keep();
+    const c=cuV.c.trim(),v=parseFloat((cuV.i||'').replace(/\./g,'').replace(',','.')),f=cuV.f||today,who=cuoTab==='raul'?'Raúl':'Ricardo';
+    if(!c){cuMsg='⚠ Escribe el concepto.';renderCuotas();return}
+    if(!(v>0)){cuMsg='⚠ Escribe un importe mayor que 0.';renderCuotas();return}
+    const i=Math.round(v*100)/100;
+    if(!confirm(`Ingreso de ${eur(i)} a ${who} el ${f.split('-').reverse().join('/')} — ${c}?`))return;
+    b.disabled=true;b.textContent='Guardando…';
+    const err=await cuoPush(cuoTab,{f,c,i});cuMsg=err?'⚠ '+err:'✓ Apuntado. Saldo de '+who+': '+eur(cuoSaldo(cuoTab));if(!err){cuOpen=false;cuV={f:'',c:'',i:''}}renderCuotas();
+  }}
+// Saldos de Raúl y Ricardo: cuotas.json en GitHub
+let cuOpen=false,cuMsg='',cuV={f:'',c:'',i:''};
+(async()=>{try{const r=await fetch('https://raw.githubusercontent.com/'+GH_REPO+'/main/cuotas.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const j=await r.json();for(const k of ['raul','ric'])if(j[k]){if(Array.isArray(j[k].movs))CUOTAS[k].movs=j[k].movs;if(typeof j[k].inicio==='number')CUOTAS[k].inicio=j[k].inicio}if(typeof renderAll==='function')renderAll()}}catch(e){}})();
+async function cuoPush(k,mov){const tk=ghTok();if(!tk)return 'Falta la clave de GitHub (Números de la semana → Copia en GitHub).';
+  const api=`https://api.github.com/repos/${GH_REPO}/contents/cuotas.json`,H={Authorization:'Bearer '+tk,Accept:'application/vnd.github+json'};
+  for(let t=0;t<3;t++){let sha=null,cur={raul:{inicio:CUOTAS.raul.inicio,movs:[]},ric:{inicio:CUOTAS.ric.inicio,movs:[]}};const g=await fetch(api+'?ref=main&t='+Date.now(),{headers:H,cache:'no-store'});
+    if(g.status===401||g.status===403)return 'La clave de GitHub no es válida.';
+    if(g.ok){const j=await g.json();sha=j.sha;try{cur=JSON.parse(b64d(j.content))}catch(e){}}
+    cur[k]=cur[k]||{inicio:CUOTAS[k].inicio,movs:[]};cur[k].movs=(cur[k].movs||[]).concat([mov]);
+    const r=await fetch(api,{method:'PUT',headers:H,body:JSON.stringify({message:'Saldo '+k+': +'+mov.i+' € '+mov.c,content:b64e(JSON.stringify(cur,null,1)),branch:'main',...(sha?{sha}:{})})});
+    if(r.ok){for(const q of ['raul','ric'])if(cur[q]){CUOTAS[q].movs=cur[q].movs||[];if(typeof cur[q].inicio==='number')CUOTAS[q].inicio=cur[q].inicio}return ''}
+    if(r.status!==409&&r.status!==422)return 'No se pudo guardar en GitHub ('+r.status+').';
+  }return 'No se pudo guardar en GitHub.'}
 // Bote: saldo inicial + movimientos (bote.json en GitHub). Solo puede apuntar quien tenga la clave de GitHub y no esté restringido.
 let boMsg='',boOpen=false,boV={f:'',c:'',i:''};
 (async()=>{try{const r=await fetch('https://raw.githubusercontent.com/MONDOSJD/LOTO/main/bote.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const j=await r.json();if(Array.isArray(j.movs))BOTE.movs=j.movs;if(typeof j.inicial==='number')BOTE.inicial=j.inicial;if(typeof renderAll==='function')renderAll()}}catch(e){}})();
@@ -1297,7 +1326,7 @@ function renderBote(){const today=iso(new Date()),ayer=iso(new Date(Date.now()-8
 const R={cuotas:renderCuotas,bote:renderBote,caja:renderCaja,saldos:()=>{$('#v-saldos').innerHTML='<div class="card"><p class="note" style="margin:0;font-size:15px">Aquí irán los saldos. Próximamente.</p></div>'},premios:()=>{$('#v-premios').innerHTML='<div class="card"><p class="note" style="margin:0;font-size:15px">Aquí irán los premios. Próximamente.</p></div>'},semana:renderSemana,boleto:renderBoleto,inicio:renderInicio,mes:renderMes,clasif:renderRec,hist:renderHist,hmes:renderHMes,cenas:renderCenas,cenaed:renderCenaEd};
 let view='inicio';
 const TT={cuotas:'Saldo',bote:'Caja',caja:'Caja',saldos:'Saldos',premios:'Premios',semana:'Números de la semana',boleto:'Hacer foto o subir boleto',mes:'',clasif:'Récords',hist:'Histórico',cenas:'Cenas',cenaed:'Asignar cena'};
-function show(v){if(v!==view){showFoto=false;if(typeof boOpen!=='undefined'&&v!=='bote'){boOpen=false;boMsg=''}}view=v;$('#hx').innerHTML='';$('#ttl').textContent=v==='mes'?'Marcador':v==='hmes'&&meses[hmIdx]?`${label(meses[hmIdx]).toUpperCase()} ${meses[hmIdx].y}`:(TT[v]||'');document.body.classList.toggle('sub',v!=='inicio');document.querySelectorAll('section').forEach(s=>s.classList.toggle("on",s.id==="v-"+v));R[v]();scrollTo(0,0)}
+function show(v){if(v!==view){showFoto=false;if(typeof boOpen!=='undefined'&&v!=='bote'){boOpen=false;boMsg=''}if(typeof cuOpen!=='undefined'&&v!=='cuotas'){cuOpen=false;cuMsg=''}}view=v;$('#hx').innerHTML='';$('#ttl').textContent=v==='mes'?'Marcador':v==='hmes'&&meses[hmIdx]?`${label(meses[hmIdx]).toUpperCase()} ${meses[hmIdx].y}`:(TT[v]||'');document.body.classList.toggle('sub',v!=='inicio');document.querySelectorAll('section').forEach(s=>s.classList.toggle("on",s.id==="v-"+v));R[v]();scrollTo(0,0)}
 function renderAll(){R[view]()}
 $('#back').onclick=()=>{if(history.length>1&&view!=='inicio'&&sessionStorage.getItem('lotoNav'))history.back();else location.hash='inicio'};
 // ---------- usuarios ----------
