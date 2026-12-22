@@ -15,7 +15,7 @@ window.addEventListener('unhandledrejection',e=>{errs.push('promesa: '+(e.reason
 document.addEventListener('DOMContentLoaded',()=>{if(errs.length)show();setTimeout(()=>{const sp=document.getElementById('splash');if(sp)sp.remove();if(!document.querySelector('#v-inicio .sq')&&!document.body.classList.contains('sub')){errs.push('La pantalla de inicio no se ha dibujado. Versión '+(document.querySelector('meta[name=loto-version]')||{}).content);show()}},6000)});})();
 </script>
 <title>Loto Egipto</title>
-<meta name="loto-version" content="1797953155">
+<meta name="loto-version" content="1797967926">
 <link rel="manifest" href="manifest.json?v=13">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=13">
 <link rel="icon" href="icon-192.png?v=13">
@@ -314,7 +314,7 @@ body.noscroll{overflow:hidden}
 @keyframes saveShine{0%{left:-60%}55%,100%{left:120%}}
 .dsel{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700;padding:12px 14px;border-radius:10px;border:2px solid #b9b5aa;background:#fff;color:#2b2a27;margin:-4px 0 12px}
 .wkrow{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:-4px 0 12px}.wkrow button{font:inherit;font-size:18px;font-weight:800;padding:6px 0;border-radius:10px;border:1px solid #cfcbc0;background:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;line-height:1.1}.wkrow small{font-size:11px;font-weight:700;color:#8a867c}.wkrow button.on{background:#1d5fbf;border-color:#1a56ad;color:#fff}.wkrow button.on small{color:#dbe7ff}.wkrow button:disabled{opacity:.35}
-#v-cenaed .cfsug{display:flex;flex-direction:column;max-height:42vh;overflow:auto;border:2px solid #b9b5aa;border-radius:10px;background:#fff;margin-top:-4px}#v-cenaed .cfsug button{display:flex;justify-content:space-between;align-items:center;font:inherit;font-size:18px;font-weight:700;text-align:left;padding:11px 14px;border:0;border-bottom:1px solid #eee9de;background:#fff;color:#2b2a27;cursor:pointer}#v-cenaed .cfsug button:active{background:#eef4ff}#v-cenaed .cfsug i{font-style:normal;font-size:14px;color:#8a867c}
+#v-cenaed .cfsug{display:flex;flex-direction:column;max-height:42vh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;border:2px solid #b9b5aa;border-radius:10px;background:#fff;margin-top:-4px}#v-cenaed .cfsug button{display:flex;justify-content:space-between;align-items:center;font:inherit;font-size:18px;font-weight:700;text-align:left;padding:11px 14px;border:0;border-bottom:1px solid #eee9de;background:#fff;color:#2b2a27;cursor:pointer}#v-cenaed .cfsug button:active{background:#eef4ff}#v-cenaed .cfsug i{font-style:normal;font-size:14px;color:#8a867c}
 #v-cenaed .cmsg{margin:4px 0 0;color:#c93636;font-weight:700}
 #v-cenas .list li{padding-top:12px;padding-bottom:12px}
 #v-cenas .list li>span:last-child{font-size:18px}
@@ -766,14 +766,14 @@ function renderCenaEd(){const m=cenEdM();if(!m){location.replace('#cenas');retur
   $('#v-cenaed').innerHTML=`<div class="card cedit"><div class="cehd"><b class="mlab">${label(m)} ${m.y}</b><span class="paytx">${payTxt(m,'<br>',true)}</span></div>
   <div class="cform"><label>Restaurante</label><input id="cfSitio" type="text" autocomplete="off" placeholder="Nombre del restaurante" value="${(cenV.sitio||'').replace(/"/g,'&quot;')}"><div id="cfSug" class="cfsug" style="display:none"></div><label>Fecha</label>${(()=>{const today=iso(new Date()),ayer=iso(new Date(Date.now()-864e5)),sem=(()=>{const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));return iso(d)})(),fsel=cenV.fecha||today,l7=last7(),q=l7.includes(fsel);return `<div class="boQuick boDate"><button type="button" data-cfd="${today}" class="${fsel===today&&!cfWk?'on':''}">Hoy</button><button type="button" data-cfd="${ayer}" class="${fsel===ayer&&!cfWk?'on':''}">Ayer</button><button type="button" id="cfSem" class="${q&&fsel!==today&&fsel!==ayer||cfWk?'on':''}">Últimos 7 días</button><button type="button" id="cfOtra" class="${q?'':'on'}">📅 ${q?'Otra fecha':fsel.split('-').reverse().join('/')}</button><input id="cfFecha" type="date" value="${fsel}"></div>${cfWk?wkRow(l7,fsel,'data-cfd'):''}<div class="cfsel">📅 ${(()=>{const t=new Date(fsel+'T12:00').toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'});return t.charAt(0).toUpperCase()+t.slice(1)})()}</div>`})()}<button class="cjBtn" id="cfOk">Guardar datos</button>${cenMsg?`<p class="cmsg">${cenMsg}</p>`:''}</div></div>`;
   {if(!Object.keys(CENVIS).length){const h=$('#v-cenas').innerHTML;renderCenas();$('#v-cenas').innerHTML=h}
-   const all=Object.keys(CENVIS).sort((a,b)=>CENVIS[b].length-CENVIS[a].length||a.localeCompare(b)),inp=$('#cfSitio'),sg=$('#cfSug'),nz=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+   let sgT;const all=Object.keys(CENVIS).sort((a,b)=>CENVIS[b].length-CENVIS[a].length||a.localeCompare(b)),inp=$('#cfSitio'),sg=$('#cfSug'),nz=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
    const fill=()=>{const q=nz(inp.value.trim()),l=all.filter(n=>!q||nz(n).includes(q));sg.innerHTML=l.map(n=>`<button type="button" data-sg="${n.replace(/"/g,'&quot;')}">${n}<i>${CENVIS[n].length}</i></button>`).join('');sg.style.display=l.length?'':'none';
-     sg.querySelectorAll('[data-sg]').forEach(b=>b.onpointerdown=e=>{e.preventDefault();inp.value=b.dataset.sg;cenV.sitio=inp.value;sg.style.display='none';inp.blur()})};
+     sg.querySelectorAll('[data-sg]').forEach(b=>b.onclick=e=>{e.preventDefault();clearTimeout(sgT);inp.value=b.dataset.sg;cenV.sitio=inp.value;sg.style.display='none';inp.blur()})};
    document.querySelectorAll('[data-cfd]').forEach(b=>b.onclick=()=>{cenV={sitio:inp.value,fecha:b.dataset.cfd};if(!b.closest('.wkrow'))cfWk=false;renderCenaEd()});
    $('#cfSem').onclick=()=>{cenV={sitio:inp.value,fecha:cenV.fecha};cfWk=!cfWk;renderCenaEd()};
    $('#cfOtra').onclick=()=>{const x=$('#cfFecha');pickHoy(x)};
    $('#cfFecha').onchange=()=>{if($('#cfFecha').value){cenV={sitio:inp.value,fecha:$('#cfFecha').value};cfWk=false;renderCenaEd()}};
-   inp.onfocus=fill;inp.oninput=fill;inp.onblur=()=>setTimeout(()=>{sg.style.display='none'},150)}
+   inp.onfocus=fill;inp.oninput=fill;inp.onblur=()=>{sgT=setTimeout(()=>{sg.style.display='none'},400)}}
   $('#cfOk').onclick=async()=>{const ok=$('#cfOk'),sitio=$('#cfSitio').value.trim(),fecha=$('#cfFecha').value||cenV.fecha||iso(new Date());cenV={sitio,fecha};
     if(!sitio||!fecha){cenMsg='Pon el restaurante y la fecha.';renderCenaEd();return}
     ok.disabled=true;ok.textContent='Guardando…';const k=cenEd;const err=await cenaPush(k,{sitio,fecha});
