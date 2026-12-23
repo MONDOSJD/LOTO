@@ -15,7 +15,7 @@ window.addEventListener('unhandledrejection',e=>{errs.push('promesa: '+(e.reason
 document.addEventListener('DOMContentLoaded',()=>{if(errs.length)show();setTimeout(()=>{const sp=document.getElementById('splash');if(sp)sp.remove();if(!document.querySelector('#v-inicio .sq')&&!document.body.classList.contains('sub')){errs.push('La pantalla de inicio no se ha dibujado. Versión '+(document.querySelector('meta[name=loto-version]')||{}).content);show()}},6000)});})();
 </script>
 <title>Loto Egipto</title>
-<meta name="loto-version" content="1798009770">
+<meta name="loto-version" content="1798009950">
 <link rel="manifest" href="manifest.json?v=13">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=13">
 <link rel="icon" href="icon-192.png?v=13">
@@ -427,6 +427,8 @@ body input,body textarea{-webkit-user-select:text;user-select:text;-webkit-touch
 .semrank .sr .srpt{font-size:13px;font-weight:700;opacity:.75;margin-top:-2px}
 #ttl{text-transform:uppercase}
 .sq.fotobar.numbar.ok{animation:none;transform:none;box-shadow:0 6px 14px rgba(0,0,0,.3),inset 0 3px 0 rgba(255,255,255,.5),inset 0 -5px 0 rgba(0,0,0,.12)}.sq.fotobar.numbar.ok:active{transform:translateY(2px);box-shadow:0 3px 8px rgba(0,0,0,.3),inset 0 3px 0 rgba(255,255,255,.4)}
+.cjBtn.acb{position:relative;padding-left:56px;padding-right:56px}.cjBtn.acb .acbk{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:36px;line-height:1}
+#v-bote .cjB.big{padding:30px 24px}#v-bote .cjB.big span{font-size:30px}#v-bote .cjB.big b{font-size:56px;white-space:nowrap;background:linear-gradient(180deg,#d9fbe4,#aef0c4);border:1px solid #7fd9a0;border-radius:14px;padding:4px 16px;box-shadow:inset 0 2px 4px rgba(0,0,0,.12),0 2px 0 rgba(255,255,255,.5);color:#04381a}#v-bote .cjB.big{padding:24px 18px 24px 22px}#v-bote .card h2,#v-bote .card h3{font-size:24px}#v-bote .note{font-size:17px}
 </style>
 </head>
 <body>
@@ -1339,7 +1341,7 @@ function renderBote(){const today=iso(new Date()),ayer=iso(new Date(Date.now()-8
   const fd=f=>{const d=new Date(f+'T12:00');const t=d.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'});return t.charAt(0).toUpperCase()+t.slice(1)};
   const fsel=boV.f||today,inn=boMode==='in',l7=last7();
   const movs=[...BOTE.movs.map((m,k)=>({...m,k})),...premiosAuto().map((m,k)=>({...m,k:-1-k}))].sort((a,b)=>b.f.localeCompare(a.f)||b.k-a.k);
-  $('#v-bote').innerHTML=`<button class="cjBtn acb" id="boAcc">🔑 ACCESO A CAJA</button>
+  $('#v-bote').innerHTML=`<button class="cjBtn acb" id="boAcc"><span class="acbk">🔑</span>ACCESO A CAJA</button>
   <div id="boAccP" class="card bofrm" style="display:${boOpen?'':'none'}">
     <div class="boTabs"><button class="boTab in ${inn?'on':''}" data-bm="in">＋ INGRESOS</button><button class="boTab out ${inn?'':'on'}" data-bm="out">− GASTOS</button></div>
     <label>Fecha</label>
@@ -1350,7 +1352,7 @@ function renderBote(){const today=iso(new Date()),ayer=iso(new Date(Date.now()-8
     <button class="cjBtn ${inn?'boMas':'boMen'} boSave" id="boSave">${inn?'Guardar ingreso':'Guardar gasto'}</button>
     ${boMsg?`<p class="bomsg">${boMsg}</p>`:''}
   </div>
-  <div class="card"><div class="cjB big"><span>CAJA</span><b>${eur(boteTot())}</b></div>
+  <div class="card"><div class="cjB big"><span>CAJA</span><b style="font-size:${(t=>t.length>6?Math.max(26,Math.round(56*6/t.length)):56)(eur(boteTot()))}px">${eur(boteTot())}</b></div>
   <h2 style="margin:16px 0 6px">Movimientos</h2>${movs.length?`<ul class="list bomov">${movs.map(m=>`<li><span><b>${m.f.split('-').reverse().join('/')}</b><br><span class="meta">${m.c}${m.auto?' <i class="autot">automático</i>':''}</span></span><b class="${m.i<0?'neg':'pos'}">${m.i>0?'+':'−'}${eur(Math.abs(m.i))}</b></li>`).join('')}</ul>`:'<p class="note" style="margin:0">Todavía no hay movimientos.</p>'}
   <p class="note" style="margin:10px 0 0">Saldo inicial: ${eur(BOTE.inicial)}</p></div>`;
   const keep=()=>{boV={f:$('#boF').value||boV.f||today,c:$('#boC').value,i:$('#boI').value}};
