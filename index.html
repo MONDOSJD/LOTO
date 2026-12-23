@@ -15,7 +15,7 @@ window.addEventListener('unhandledrejection',e=>{errs.push('promesa: '+(e.reason
 document.addEventListener('DOMContentLoaded',()=>{if(errs.length)show();setTimeout(()=>{const sp=document.getElementById('splash');if(sp)sp.remove();if(!document.querySelector('#v-inicio .sq')&&!document.body.classList.contains('sub')){errs.push('La pantalla de inicio no se ha dibujado. Versión '+(document.querySelector('meta[name=loto-version]')||{}).content);show()}},6000)});})();
 </script>
 <title>Loto Egipto</title>
-<meta name="loto-version" content="1798007064">
+<meta name="loto-version" content="1798009770">
 <link rel="manifest" href="manifest.json?v=13">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=13">
 <link rel="icon" href="icon-192.png?v=13">
@@ -426,6 +426,7 @@ body input,body textarea{-webkit-user-select:text;user-select:text;-webkit-touch
 #v-hist .covid{margin:12px 2px 2px;padding:10px 12px;background:#fff6e0;border:1px solid #f0d58a;border-radius:10px;font-size:15px;line-height:1.35;color:#5a4300}
 .semrank .sr .srpt{font-size:13px;font-weight:700;opacity:.75;margin-top:-2px}
 #ttl{text-transform:uppercase}
+.sq.fotobar.numbar.ok{animation:none;transform:none;box-shadow:0 6px 14px rgba(0,0,0,.3),inset 0 3px 0 rgba(255,255,255,.5),inset 0 -5px 0 rgba(0,0,0,.12)}.sq.fotobar.numbar.ok:active{transform:translateY(2px);box-shadow:0 3px 8px rgba(0,0,0,.3),inset 0 3px 0 rgba(255,255,255,.4)}
 </style>
 </head>
 <body>
