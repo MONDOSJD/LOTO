@@ -15,7 +15,7 @@ window.addEventListener('unhandledrejection',e=>{errs.push('promesa: '+(e.reason
 document.addEventListener('DOMContentLoaded',()=>{if(errs.length)show();setTimeout(()=>{const sp=document.getElementById('splash');if(sp)sp.remove();if(!document.querySelector('#v-inicio .sq')&&!document.body.classList.contains('sub')){errs.push('La pantalla de inicio no se ha dibujado. Versión '+(document.querySelector('meta[name=loto-version]')||{}).content);show()}},6000)});})();
 </script>
 <title>Loto Egipto</title>
-<meta name="loto-version" content="1798041580">
+<meta name="loto-version" content="1798041661">
 <link rel="manifest" href="manifest.json?v=13">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=13">
 <link rel="icon" href="icon-192.png?v=13">
@@ -326,7 +326,7 @@ body.noscroll{overflow:hidden}
 #v-cenas .rank .rn{font-weight:700}
 #v-cenas .rank b{font-size:26px}
 #v-cenas .rank .rp,#v-cenas .rank .rp.m1,#v-cenas .rank .rp.m2,#v-cenas .rank .rp.m3{font-size:20px;width:34px}
-#v-cenas .stab{font-size:17px}
+#v-cenas .stab{font-size:20px}#v-cenas .stab span{font-size:22px;font-weight:800;color:#111}#v-cenas .stab.on span{color:#fff}
 #v-mes .tile{padding:5px 4px}
 #v-mes .tile .name{font-size:17px}
 #v-mes .tile .big{font-size:34px}
