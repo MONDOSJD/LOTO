@@ -15,7 +15,7 @@ window.addEventListener('unhandledrejection',e=>{errs.push('promesa: '+(e.reason
 document.addEventListener('DOMContentLoaded',()=>{if(errs.length)show();setTimeout(()=>{const sp=document.getElementById('splash');if(sp)sp.remove();if(!document.querySelector('#v-inicio .sq')&&!document.body.classList.contains('sub')){errs.push('La pantalla de inicio no se ha dibujado. Versión '+(document.querySelector('meta[name=loto-version]')||{}).content);show()}},6000)});})();
 </script>
 <title>Loto Egipto</title>
-<meta name="loto-version" content="1798041661">
+<meta name="loto-version" content="1798041757">
 <link rel="manifest" href="manifest.json?v=13">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=13">
 <link rel="icon" href="icon-192.png?v=13">
@@ -431,6 +431,7 @@ body input,body textarea{-webkit-user-select:text;user-select:text;-webkit-touch
 #v-bote .cjB.big{padding:30px 24px}#v-bote .cjB.big span{font-size:30px}#v-bote .cjB.big b{font-size:56px;white-space:nowrap;background:linear-gradient(180deg,#d9fbe4,#aef0c4);border:1px solid #7fd9a0;border-radius:14px;padding:4px 16px;box-shadow:inset 0 2px 4px rgba(0,0,0,.12),0 2px 0 rgba(255,255,255,.5);color:#04381a}#v-bote .cjB.big{padding:24px 18px 24px 22px}#v-bote .card h2,#v-bote .card h3{font-size:24px}#v-bote .note{font-size:17px}
 .cuHead{padding:20px 16px 20px 20px}.cuHead span{font-size:28px}.cuHead b{font-size:50px;white-space:nowrap;background:linear-gradient(180deg,#e3efff,#b9d6fb);border:1px solid #8fbaf2;border-radius:14px;padding:4px 16px;box-shadow:inset 0 2px 4px rgba(0,0,0,.12),0 2px 0 rgba(255,255,255,.4);color:#0d3a7a}
 .row6 .r6gap{display:none}.nbw>.siren.nbsir{display:none!important}.nbw>.siren.nbsir{position:absolute;left:50%;top:-24px;width:42px;height:46px;margin-left:-21px;perspective:160px;transform:scale(1.25);z-index:4;pointer-events:none}.siren.off .sbm,.siren.off .sgl,.siren.off .sdm::before{display:none}.siren.off *{animation:none!important}.sq.fotobar.numbar.ok .nbtx{width:100%;justify-content:flex-start;gap:14px;padding-left:4px}.sq.fotobar.numbar.ok .nbtx>span:last-child{flex:1;text-align:center}.sq.fotobar.numbar .pwr{flex:none;width:64px;height:64px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35));position:relative;z-index:2}
+#v-clasif .card.rec{background:linear-gradient(180deg,#ecebe6,#e2e0d9);border:1px solid #cfccc3;box-shadow:0 3px 0 #c4c1b7,0 6px 14px rgba(0,0,0,.1)}#v-clasif .rec .list li{border-color:rgba(0,0,0,.09)}
 </style>
 </head>
 <body>
