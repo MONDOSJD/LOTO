@@ -15,7 +15,7 @@ window.addEventListener('unhandledrejection',e=>{errs.push('promesa: '+(e.reason
 document.addEventListener('DOMContentLoaded',()=>{if(errs.length)show();setTimeout(()=>{const sp=document.getElementById('splash');if(sp)sp.remove();if(!document.querySelector('#v-inicio .sq')&&!document.body.classList.contains('sub')){errs.push('La pantalla de inicio no se ha dibujado. Versión '+(document.querySelector('meta[name=loto-version]')||{}).content);show()}},6000)});})();
 </script>
 <title>Loto Egipto</title>
-<meta name="loto-version" content="1798132472">
+<meta name="loto-version" content="1798132788">
 <link rel="manifest" href="manifest.json?v=13">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=13">
 <link rel="icon" href="icon-192.png?v=13">
@@ -433,6 +433,7 @@ body input,body textarea{-webkit-user-select:text;user-select:text;-webkit-touch
 .row6 .r6gap{display:none}.nbw>.siren.nbsir{display:none!important}.nbw>.siren.nbsir{position:absolute;left:50%;top:-24px;width:42px;height:46px;margin-left:-21px;perspective:160px;transform:scale(1.25);z-index:4;pointer-events:none}.siren.off .sbm,.siren.off .sgl,.siren.off .sdm::before{display:none}.siren.off *{animation:none!important}.sq.fotobar.numbar.ok .nbtx{width:100%;justify-content:flex-start;gap:14px;padding-left:4px}.sq.fotobar.numbar.ok .nbtx>span:last-child{flex:1;text-align:center}.sq.fotobar.numbar .pwr{flex:none;width:64px;height:64px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35));position:relative;z-index:2}
 #v-clasif .card.rec{background:linear-gradient(180deg,#ecebe6,#e2e0d9);border:1px solid #cfccc3;box-shadow:0 3px 0 #c4c1b7,0 6px 14px rgba(0,0,0,.1)}#v-clasif .rec .list li{border-color:rgba(0,0,0,.09)}
 .sq.fotobar.fb2 svg{width:36px;height:36px}.sq.fotobar.fb2{gap:8px}
+.manr{padding:10px 0;border-top:1px solid #eee}.manr b{display:block;font-size:17px;margin-bottom:8px}.mang{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}.mnum{width:100%;aspect-ratio:1;border-radius:50%;border:2px solid #c9c4ee;background:radial-gradient(circle at 35% 30%,#fff,#eceaf6);text-align:center;font-size:22px;font-weight:800;color:#111;padding:0;-webkit-user-select:text;user-select:text}.mnum:focus{outline:none;border-color:#6250d6;box-shadow:0 0 0 3px rgba(98,80,214,.25)}.manre{display:flex;align-items:center;gap:14px}.manre b{margin:0}.manre .mrein{width:52px;background:radial-gradient(circle at 35% 30%,#fff6c8,#f3c623);border-color:#d7a800}.manerr{color:#c62828;font-weight:700;min-height:1em;margin:8px 0}.manb{display:flex;gap:10px}.manb .cjBtn{flex:1}.manb #manOk{background:linear-gradient(180deg,#8b7cf0,#6250d6 55%,#5140c2);color:#fff;border:1px solid #4a3ab3;box-shadow:0 4px 0 #392c94}.manb .cjBtn.sec{background:#fff;color:#333;border:1px solid #ccc;box-shadow:0 3px 0 #ccc}
 </style>
 </head>
 <body>
@@ -913,7 +914,7 @@ function getRes(){let m={};try{m=JSON.parse(localStorage.getItem(RKEY)||'{}')}ca
 function setRes(o){try{localStorage.setItem(RKEY,JSON.stringify(o))}catch(e){}}
 let selDay=null,resEdit=false;
 function weekTxt(k){const [y,m,d]=k.split('-').map(Number);const a=new Date(y,m-1,d),b=new Date(y,m-1,d+6);return `${a.getDate()} ${MES[a.getMonth()].slice(0,3).toLowerCase()} – ${b.getDate()} ${MES[b.getMonth()].slice(0,3).toLowerCase()}`}
-let draft=null, ocrState='', editMode=false, semMsg='', showFoto=false, pendFoto=null, dudRows=[];
+let draft=null, ocrState='', manMode=false, editMode=false, semMsg='', showFoto=false, pendFoto=null, dudRows=[];
 const ball=(n,cls='')=>`<span class="nb ${cls}" style="display:inline-flex;align-items:center;justify-content:center">${String(n).padStart(2,'0')}</span>`;
 const apName=k=>k<P.length?P[k]:`Apuesta ${k+1}`;
 function curBol(){const b=getBol();if(b&&b.semana===weekKey())return b;const h=getHist()[weekKey()];return h&&h.apuestas&&h.apuestas.length?{semana:weekKey(),apuestas:h.apuestas,reintegro:h.reintegro}:null}
@@ -990,6 +991,26 @@ function renderSemana(){
   };
 }
 function renderBoleto(){
+  if(manMode){
+    $('#v-boleto').innerHTML=`<div class="card manc"><p class="bolTxt">Apunta los números del boleto de esta semana: 6 números por fila (del 1 al 49) y el reintegro.</p>
+    ${[0,1,2].map(r=>`<div class="manr"><b>${P[r].toUpperCase()}</b><div class="mang">${[0,1,2,3,4,5].map(c=>`<input class="mnum" data-r="${r}" data-c="${c}" inputmode="numeric" maxlength="2" autocomplete="off">`).join('')}</div></div>`).join('')}
+    <div class="manr manre"><b>REINTEGRO</b><input class="mnum mrein" inputmode="numeric" maxlength="1" autocomplete="off"></div>
+    <p class="manerr" id="manErr"></p>
+    <div class="manb"><button class="cjBtn" id="manOk">Guardar boleto</button><button class="cjBtn sec" id="manNo">Cancelar</button></div></div>`;
+    const ins=[...document.querySelectorAll('#v-boleto .mnum')];
+    ins.forEach((el,i)=>el.oninput=()=>{el.value=el.value.replace(/\D/g,'');if(el.value.length>=(+el.maxLength||2)&&ins[i+1])ins[i+1].focus()});
+    $('#manNo').onclick=()=>{manMode=false;renderBoleto()};
+    $('#manOk').onclick=()=>{
+      const ap=[0,1,2].map(r=>ins.filter(x=>x.dataset.r==r).map(x=>+x.value));
+      const rv=document.querySelector('#v-boleto .mrein').value;const err=$('#manErr');
+      for(let r=0;r<3;r++){const a=ap[r];if(a.some(n=>!n||n<1||n>49)){err.textContent=`Revisa la fila de ${P[r]}: faltan números o hay alguno fuera del 1 al 49.`;return}if(new Set(a).size<6){err.textContent=`En la fila de ${P[r]} hay un número repetido.`;return}}
+      if(rv===''){err.textContent='Falta el reintegro (del 0 al 9).';return}
+      setBol({semana:weekKey(),apuestas:ap.map(a=>a.slice().sort((x,y)=>x-y)),reintegro:+rv,foto:null,guardado:Date.now()});
+      manMode=false;editMode=false;draft=null;pendFoto=null;dudRows=[];semMsg='Boleto apuntado a mano.';
+      history.replaceState(null,'','#semana');show('semana');
+    };
+    return;
+  }
   $('#v-boleto').innerHTML=`
   <div class="card">
     <p class="bolTxt">Haz la foto de frente, con buena luz y que se vean bien los números y el reintegro. Al terminar de leerlos pasan solos a "Números de la semana".</p>
@@ -1001,7 +1022,7 @@ function renderBoleto(){
     ${ocrState?`<p class="bolTxt" id="ocrN" style="margin:14px 0 0">${ocrState}</p>`:''}
   </div>`;
   const onFile=e=>{const f=e.target.files&&e.target.files[0];if(f)readTicket(f)};
-  $('#camIn').onchange=onFile;$('#galIn').onchange=onFile;$('#manIn').onclick=()=>{pendFoto=null;dudRows=[];draft=[0,1,2].map(()=>['','','','','','']);draft.rein='';semMsg='Apunta las apuestas y el reintegro del boleto y pulsa Guardar.';editMode=true;history.replaceState(null,'','#semana');show('semana')};
+  $('#camIn').onchange=onFile;$('#galIn').onchange=onFile;$('#manIn').onclick=()=>{manMode=true;renderBoleto();window.scrollTo(0,0)};
 }
 function loadTess(){return window.Tesseract?Promise.resolve():new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';sc.onload=ok;sc.onerror=ko;document.head.appendChild(sc)})}
 async function prep(file){
