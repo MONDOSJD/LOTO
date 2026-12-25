@@ -15,7 +15,7 @@ window.addEventListener('unhandledrejection',e=>{errs.push('promesa: '+(e.reason
 document.addEventListener('DOMContentLoaded',()=>{if(errs.length)show();setTimeout(()=>{const sp=document.getElementById('splash');if(sp)sp.remove();if(!document.querySelector('#v-inicio .sq')&&!document.body.classList.contains('sub')){errs.push('La pantalla de inicio no se ha dibujado. Versión '+(document.querySelector('meta[name=loto-version]')||{}).content);show()}},6000)});})();
 </script>
 <title>Loto Egipto</title>
-<meta name="loto-version" content="1798132788">
+<meta name="loto-version" content="1798192016">
 <link rel="manifest" href="manifest.json?v=13">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=13">
 <link rel="icon" href="icon-192.png?v=13">
@@ -1406,7 +1406,7 @@ function renderBote(){const today=iso(new Date()),ayer=iso(new Date(Date.now()-8
 const R={cuotas:renderCuotas,bote:renderBote,caja:renderCaja,saldos:()=>{$('#v-saldos').innerHTML='<div class="card"><p class="note" style="margin:0;font-size:15px">Aquí irán los saldos. Próximamente.</p></div>'},premios:()=>{$('#v-premios').innerHTML='<div class="card"><p class="note" style="margin:0;font-size:15px">Aquí irán los premios. Próximamente.</p></div>'},semana:renderSemana,boleto:renderBoleto,inicio:renderInicio,mes:renderMes,clasif:renderRec,hist:renderHist,hmes:renderHMes,cenas:renderCenas,cenaed:renderCenaEd,cenasit:renderCenaSit};
 let view='inicio';
 const TT={cuotas:'Saldo',bote:'Caja',caja:'Caja',saldos:'Saldos',premios:'Premios',semana:'Números de la semana',boleto:'Hacer foto o subir boleto',mes:'',clasif:'Récords',hist:'Histórico',cenas:'Cenas',cenaed:'Asignar cena',cenasit:'Restaurante'};
-function show(v){if(v!==view){showFoto=false;if(typeof boOpen!=='undefined'&&v!=='bote'){boOpen=false;boMsg=''}if(typeof cuOpen!=='undefined'&&v!=='cuotas'){cuOpen=false;cuMsg=''}}view=v;$('#hx').innerHTML='';$('#ttl').textContent=v==='mes'?'Marcador':v==='hmes'&&meses[hmIdx]?`${label(meses[hmIdx]).toUpperCase()} ${meses[hmIdx].y}`:(TT[v]||'');$('#ttl').style.fontSize=$('#ttl').textContent.length>21?'19px':'';document.body.classList.toggle('sub',v!=='inicio');document.querySelectorAll('section').forEach(s=>s.classList.toggle("on",s.id==="v-"+v));R[v]();scrollTo(0,0)}
+function show(v){if(v!==view){showFoto=false;if(v!=='boleto')manMode=false;if(typeof boOpen!=='undefined'&&v!=='bote'){boOpen=false;boMsg=''}if(typeof cuOpen!=='undefined'&&v!=='cuotas'){cuOpen=false;cuMsg=''}}view=v;$('#hx').innerHTML='';$('#ttl').textContent=v==='mes'?'Marcador':v==='hmes'&&meses[hmIdx]?`${label(meses[hmIdx]).toUpperCase()} ${meses[hmIdx].y}`:(TT[v]||'');$('#ttl').style.fontSize=$('#ttl').textContent.length>21?'19px':'';document.body.classList.toggle('sub',v!=='inicio');document.querySelectorAll('section').forEach(s=>s.classList.toggle("on",s.id==="v-"+v));R[v]();scrollTo(0,0)}
 function renderAll(){R[view]()}
 $('#back').onclick=()=>{if(history.length>1&&view!=='inicio'&&sessionStorage.getItem('lotoNav'))history.back();else location.hash='inicio'};
 // ---------- usuarios ----------
