@@ -15,7 +15,7 @@ window.addEventListener('unhandledrejection',e=>{errs.push('promesa: '+(e.reason
 document.addEventListener('DOMContentLoaded',()=>{if(errs.length)show();setTimeout(()=>{const sp=document.getElementById('splash');if(sp)sp.remove();if(!document.querySelector('#v-inicio .sq')&&!document.body.classList.contains('sub')){errs.push('La pantalla de inicio no se ha dibujado. Versión '+(document.querySelector('meta[name=loto-version]')||{}).content);show()}},6000)});})();
 </script>
 <title>Loto Egipto</title>
-<meta name="loto-version" content="1798226478">
+<meta name="loto-version" content="1798242302">
 <link rel="manifest" href="manifest.json?v=13">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=13">
 <link rel="icon" href="icon-192.png?v=13">
@@ -434,6 +434,8 @@ body input,body textarea{-webkit-user-select:text;user-select:text;-webkit-touch
 #v-clasif .card.rec{background:linear-gradient(180deg,#ecebe6,#e2e0d9);border:1px solid #cfccc3;box-shadow:0 3px 0 #c4c1b7,0 6px 14px rgba(0,0,0,.1)}#v-clasif .rec .list li{border-color:rgba(0,0,0,.09)}
 .sq.fotobar.fb2 svg{width:36px;height:36px}.sq.fotobar.fb2{gap:8px}
 .manr{padding:10px 0;border-top:1px solid #eee}.manr b{display:block;font-size:17px;margin-bottom:8px}.mang{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}.mnum{width:100%;aspect-ratio:1;border-radius:50%;border:2px solid #c9c4ee;background:radial-gradient(circle at 35% 30%,#fff,#eceaf6);text-align:center;font-size:22px;font-weight:800;color:#111;padding:0;-webkit-user-select:text;user-select:text}.mnum:focus{outline:none;border-color:#6250d6;box-shadow:0 0 0 3px rgba(98,80,214,.25)}.manre{display:flex;align-items:center;gap:14px}.manre b{margin:0}.manre .mrein{width:52px;background:radial-gradient(circle at 35% 30%,#fff6c8,#f3c623);border-color:#d7a800}.manerr{color:#c62828;font-weight:700;min-height:1em;margin:8px 0}.manb{display:flex;gap:10px}.manb .cjBtn{flex:1}.manb #manOk{background:linear-gradient(180deg,#8b7cf0,#6250d6 55%,#5140c2);color:#fff;border:1px solid #4a3ab3;box-shadow:0 4px 0 #392c94}.manb .cjBtn.sec{background:#fff;color:#333;border:1px solid #ccc;box-shadow:0 3px 0 #ccc}
+.gsep{display:block;height:8px}.gjunt{font-size:13px;color:#6250d6;font-weight:700}
+.cpend .cpg{display:flex;flex-direction:column;width:100%;gap:6px}.cpr{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.cpr2{border-top:1px dashed #ddd;padding-top:8px}.cpend .asig{align-self:flex-start;margin-top:4px}.cehgw{flex-direction:column;align-items:stretch!important;gap:8px}.cehg{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 </style>
 </head>
 <body>
@@ -752,15 +754,17 @@ function renderCenas(){
   const paid=[...closed().filter(m=>m.pago),...SEMC.filter(s=>s.pago)].sort(byYM).reverse();
   const PL=[[/ABANICO/,'Abanico'],[/FUSTA/,'La Fusta (Castefa)'],[/ORGIVA/,'Orgiva'],[/FAROLAS/,'5 Farolas (Sant Boi)'],[/EUROTAPA/,'Eurotapa'],[/BURGER CASTEFA/,'Burger Castefa'],[/POP VIEJO/,'Pop Viejo (Sant Boi)'],[/PUNTO UY/,'Punto Uy'],[/\b101\b/,'101 (Gavà)'],[/ADAN/,"Ca l'Adan"],[/MINA/,'La Mina'],[/TERRASSA/,'La Terrassa'],[/CASA PACO/,'Casa Paco'],[/RIERA/,'La Riera'],[/TASCA/,'La Tasca'],[/RAMBLA VILADECANS/,'Rambla (Viladecans)'],[/FRI-?TOP/,'Fri-Top'],[/TALLARINAS/,'Tallarinas'],[/CAÑA[ -]TAPA/,'Caña Tapa (Viladecans)'],[/RAC[OÓ] D'EN TITO/,"El Racó d'en Tito"],[/TAPICA/,'La Tapica'],[/MALA SOMBRA/,'Mala Sombra'],[/MARTI[NÑ]AN/,'Martiñán'],[/URUGUAYO/,'Uruguayo'],[/ALMUERZO BARATO/,'Almuerzo barato']];
   const norm=s=>{const u=(s||'').toUpperCase();if(!u||u.includes('COMPENSADAS'))return '';for(const [r,n] of PL)if(r.test(u))return n;return u.replace(/\s{2,}.*/,'').trim()};
-  const sitios={};paid.forEach(m=>{const k=norm(m.pago.sitio);if(k)sitios[k]=(sitios[k]||0)+1});
-  CENVIS={};paid.forEach(m=>{const k=norm(m.pago.sitio);if(k)(CENVIS[k]=CENVIS[k]||[]).push({l:`${label(m)} ${m.y}`,f:m.pago.fecha})});
+  const grp=[];{const ix={};paid.forEach(m=>{const f=m.pago.fecha;if(f&&ix[f]){ix[f].push(m);return}const g=[m];if(f)ix[f]=g;grp.push(g)});grp.forEach(g=>g.reverse())}
+  const sitios={};grp.forEach(g=>{const k=norm(g[0].pago.sitio);if(k)sitios[k]=(sitios[k]||0)+1});
+  CENVIS={};grp.forEach(g=>{const k=norm(g[0].pago.sitio);if(k)(CENVIS[k]=CENVIS[k]||[]).push({l:g.map(m=>`${label(m)} ${m.y}`).join(' + '),f:g[0].pago.fecha})});
   const top=Object.entries(sitios).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));const mx=top.length?top[0][1]:1;
   const fmt=f=>{if(!f)return '';const [y,mo,d]=f.split('-');return `${+d}/${+mo}/${y.slice(2)}`};
-  const tabs=[['pend','Pendientes',pend.length],['todas','Cerradas',paid.length],['sitios','Ranking',top.length]];
+  const pgr=[];{const ix={};pend.forEach(m=>{const k=m.sem?'S'+cenaKey(m):`${m.y}-B${Math.floor((m.m-1)/2)}`;if(ix[k]){ix[k].push(m);return}ix[k]=[m];pgr.push(ix[k])})}
+  const tabs=[['pend','Pendientes',pgr.length],['todas','Cerradas',grp.length],['sitios','Ranking',top.length]];
   if(!tabs.some(t=>t[0]===cenTab))cenTab='pend';
   let body='';
-  if(cenTab==='pend')body=pend.length?`<ul class="list">${pend.map(m=>`<li class="cpend">${(()=>{const ia=meses.indexOf(m),at=ia>=0?`data-hm="${ia}"`:m.label?`data-hy="${m.y}"`:'',go=ia>=0||m.label;return `<span><b class="mlab${go?' mgo':''}" ${at}>${label(m)} ${m.y}${go?' ›':''}</b>${RESTR?'':`<br><button class="asig" data-ak="${cenaKey(m)}">🍽️ Asignar cena</button>`}</span><span class="paytx${go?' pgo':''}" ${at} style="text-align:right;cursor:pointer">${payTxt(m,'<br>',true)}</span>`})()}</li>`).join('')}</ul>`:'<p class="note">No hay cenas pendientes.</p>';
-  if(cenTab==='todas')body=`<ul class="list">${paid.map(m=>`<li><span><b class="mlab${meses.indexOf(m)>=0||m.label?' mgo':''}" ${meses.indexOf(m)>=0?`data-hm="${meses.indexOf(m)}"`:m.label?`data-hy="${m.y}"`:''}>${label(m)} ${m.y}${meses.indexOf(m)>=0||m.label?' ›':''}</b><br><span class="paytx">${payTxt(m," · ",true)}</span></span><span style="text-align:right" ${norm(m.pago.sitio)?`class="gsit" data-gs="${norm(m.pago.sitio).replace(/"/g,'&quot;')}"`:''}>${cap(m.pago.sitio||'—')}<br><span class="meta">${fmt(m.pago.fecha)}${m.pago.importe?` · ${m.pago.importe} €`:''}</span></span></li>`).join('')}</ul>`;
+  if(cenTab==='pend')body=pgr.length?`<ul class="list">${pgr.map(g=>`<li class="cpend"><span class="cpg">${g.map((m,k)=>{const ia=meses.indexOf(m),at=ia>=0?`data-hm="${ia}"`:m.label?`data-hy="${m.y}"`:'',go=ia>=0||m.label;return `<span class="cpr${k?' cpr2':''}"><b class="mlab${go?' mgo':''}" ${at}>${label(m)} ${m.y}${go?' ›':''}</b><span class="paytx${go?' pgo':''}" ${at} style="text-align:right;cursor:pointer">${payTxt(m,'<br>',true)}</span></span>`}).join('')}${RESTR?'':`<button class="asig" data-ak="${g.map(cenaKey).join('|')}">🍽️ Asignar cena${g.length>1?' ('+g.length+' meses)':''}</button>`}</span></li>`).join('')}</ul>`:'<p class="note">No hay cenas pendientes.</p>';
+  if(cenTab==='todas')body=`<ul class="list">${grp.map(g=>{const m=g[0];return `<li><span>${g.map((x,k)=>`${k?'<span class="gsep"></span>':''}<b class="mlab${meses.indexOf(x)>=0||x.label?' mgo':''}" ${meses.indexOf(x)>=0?`data-hm="${meses.indexOf(x)}"`:x.label?`data-hy="${x.y}"`:''}>${label(x)} ${x.y}${meses.indexOf(x)>=0||x.label?' ›':''}</b><br><span class="paytx">${payTxt(x," · ",true)}</span>`).join('')}${g.length>1?`<br><span class="meta gjunt">Pagadas juntas en una sola cena</span>`:''}</span><span style="text-align:right" ${norm(m.pago.sitio)?`class="gsit" data-gs="${norm(m.pago.sitio).replace(/"/g,'&quot;')}"`:''}>${cap(m.pago.sitio||'—')}<br><span class="meta">${fmt(m.pago.fecha)}${g.reduce((a,x)=>a+(+x.pago.importe||0),0)?` · ${g.reduce((a,x)=>a+(+x.pago.importe||0),0)} €`:''}</span></span></li>`}).join('')}</ul>`;
   if(cenTab==='sitios'){let pos=0,prev=null;body=`<ol class="rank">${top.map(([k,v],i)=>{if(v!==prev){pos=i+1;prev=v}return `<li class="rsit${k===cenHi?' rhi':''}" data-sit="${k.replace(/"/g,'&quot;')}"><span class="rp ${pos<=3?'m'+pos:''}">${pos}</span><span class="rn">${k}</span><b>${v}</b><i class="rchev">›</i></li>`}).join('')}</ol><p class="note" style="margin:10px 0 0">Toca un restaurante para ver cuándo fuimos.</p>`}
   $("#v-cenas").innerHTML=`<div class="subtabs">${tabs.map(([k,t,n])=>`<button class="stab ${k===cenTab?'on':''}" data-ct="${k}">${t}<span>${n}</span></button>`).join('')}</div>
   <div class="card">${body}</div>`;
@@ -776,9 +780,9 @@ function renderCenaSit(){if(!cenSit||!CENVIS[cenSit]){if(!Object.keys(CENVIS).le
   const v=[...CENVIS[cenSit]].sort((a,b)=>(b.f||'').localeCompare(a.f||'')),fd=f=>{if(!f)return 'Sin fecha';const d=new Date(f+'T12:00');const t=d.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'});return t.charAt(0).toUpperCase()+t.slice(1)};
   $('#v-cenasit').innerHTML=`<div class="card"><div class="cshd"><b>${cenSit}</b><span>${v.length} ${v.length===1?'vez':'veces'}</span></div>
   <ul class="list csl">${v.map(x=>`<li><span><b>${fd(x.f)}</b><br><span class="meta">Cena de ${x.l}</span></span></li>`).join('')}</ul></div>`}
-const cenEdM=()=>pendientes().find(m=>cenaKey(m)===cenEd);
+const cenEdG=()=>{const ks=(cenEd||'').split('|');return pendientes().filter(m=>ks.includes(cenaKey(m)))};const cenEdM=()=>cenEdG()[0];
 function renderCenaEd(){const m=cenEdM();if(!m){location.replace('#cenas');return}
-  $('#v-cenaed').innerHTML=`<div class="card cedit"><div class="cehd"><b class="mlab">${label(m)} ${m.y}</b><span class="paytx">${payTxt(m,'<br>',true)}</span></div>
+  $('#v-cenaed').innerHTML=`<div class="card cedit"><div class="cehd cehgw">${cenEdG().map(x=>`<div class="cehg"><b class="mlab">${label(x)} ${x.y}</b><span class="paytx">${payTxt(x,'<br>',true)}</span></div>`).join('')}</div>
   <div class="cform"><label>Restaurante</label><input id="cfSitio" type="text" autocomplete="off" placeholder="Nombre del restaurante" value="${(cenV.sitio||'').replace(/"/g,'&quot;')}"><div id="cfSug" class="cfsug" style="display:none"></div><label>Fecha</label>${(()=>{const today=iso(new Date()),ayer=iso(new Date(Date.now()-864e5)),sem=(()=>{const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));return iso(d)})(),fsel=cenV.fecha||today,l7=last7(),q=l7.includes(fsel);return `<div class="boQuick boDate"><button type="button" data-cfd="${today}" class="${fsel===today&&!cfWk?'on':''}">Hoy</button><button type="button" data-cfd="${ayer}" class="${fsel===ayer&&!cfWk?'on':''}">Ayer</button><button type="button" id="cfSem" class="${q&&fsel!==today&&fsel!==ayer||cfWk?'on':''}">Últimos 7 días</button><button type="button" id="cfOtra" class="${q?'':'on'}">📅 ${q?'Otra fecha':fsel.split('-').reverse().join('/')}</button><input id="cfFecha" type="date" value="${fsel}"></div>${cfWk?wkRow(l7,fsel,'data-cfd'):''}<div class="cfsel">📅 ${(()=>{const t=new Date(fsel+'T12:00').toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'});return t.charAt(0).toUpperCase()+t.slice(1)})()}</div>`})()}<button class="cjBtn" id="cfOk">Guardar datos</button>${cenMsg?`<p class="cmsg">${cenMsg}</p>`:''}</div></div>`;
   {if(!Object.keys(CENVIS).length){const h=$('#v-cenas').innerHTML;renderCenas();$('#v-cenas').innerHTML=h}
    let sgT;const all=Object.keys(CENVIS).sort((a,b)=>CENVIS[b].length-CENVIS[a].length||a.localeCompare(b)),inp=$('#cfSitio'),sg=$('#cfSug'),nz=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
@@ -793,7 +797,7 @@ function renderCenaEd(){const m=cenEdM();if(!m){location.replace('#cenas');retur
     if(!sitio||!fecha){cenMsg='Pon el restaurante y la fecha.';renderCenaEd();return}
     ok.disabled=true;ok.textContent='Guardando…';const k=cenEd;const err=await cenaPush(k,{sitio,fecha});
     if(err){cenMsg=err;renderCenaEd();return}
-    applyCenas({[k]:{sitio,fecha}});cenEd=null;cfWk=false;cenV={};cenMsg='';cenTab='todas';if(sessionStorage.getItem('lotoNav')&&history.length>1)history.back();else location.replace('#cenas')};
+    applyCenas(Object.fromEntries(k.split('|').map(x=>[x,{sitio,fecha}])));cenEd=null;cfWk=false;cenV={};cenMsg='';cenTab='todas';if(sessionStorage.getItem('lotoNav')&&history.length>1)history.back();else location.replace('#cenas')};
 
 }
 function last7(){const r=[];for(let i=6;i>=0;i--)r.push(iso(new Date(Date.now()-i*864e5)));return r}
@@ -1360,7 +1364,7 @@ async function cenaPush(key,val){const tk=ghTok();if(!tk)return 'Falta la clave 
   for(let t=0;t<3;t++){let sha=null,cur={};const g=await fetch(api+'?ref=main&t='+Date.now(),{headers:H,cache:'no-store'});
     if(g.status===401||g.status===403)return 'La clave de GitHub no es válida.';
     if(g.ok){const j=await g.json();sha=j.sha;try{cur=JSON.parse(b64d(j.content))}catch(e){}}
-    cur[key]=val;const sorted=Object.fromEntries(Object.keys(cur).sort().map(k=>[k,cur[k]]));
+    key.split('|').forEach(x=>cur[x]=val);const sorted=Object.fromEntries(Object.keys(cur).sort().map(k=>[k,cur[k]]));
     const r=await fetch(api,{method:'PUT',headers:H,body:JSON.stringify({message:'Cena '+key+': '+val.sitio,content:b64e(JSON.stringify(sorted,null,1)),branch:'main',...(sha?{sha}:{})})});
     if(r.ok){CENAS=sorted;return ''}
     if(r.status!==409&&r.status!==422)return 'No se pudo guardar en GitHub ('+r.status+').';
