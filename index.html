@@ -15,7 +15,7 @@ window.addEventListener('unhandledrejection',e=>{errs.push('promesa: '+(e.reason
 document.addEventListener('DOMContentLoaded',()=>{if(errs.length)show();setTimeout(()=>{const sp=document.getElementById('splash');if(sp)sp.remove();if(!document.querySelector('#v-inicio .sq')&&!document.body.classList.contains('sub')){errs.push('La pantalla de inicio no se ha dibujado. Versión '+(document.querySelector('meta[name=loto-version]')||{}).content);show()}},6000)});})();
 </script>
 <title>Loto Egipto</title>
-<meta name="loto-version" content="1798242302">
+<meta name="loto-version" content="1798242534">
 <link rel="manifest" href="manifest.json?v=13">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=13">
 <link rel="icon" href="icon-192.png?v=13">
@@ -436,6 +436,7 @@ body input,body textarea{-webkit-user-select:text;user-select:text;-webkit-touch
 .manr{padding:10px 0;border-top:1px solid #eee}.manr b{display:block;font-size:17px;margin-bottom:8px}.mang{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}.mnum{width:100%;aspect-ratio:1;border-radius:50%;border:2px solid #c9c4ee;background:radial-gradient(circle at 35% 30%,#fff,#eceaf6);text-align:center;font-size:22px;font-weight:800;color:#111;padding:0;-webkit-user-select:text;user-select:text}.mnum:focus{outline:none;border-color:#6250d6;box-shadow:0 0 0 3px rgba(98,80,214,.25)}.manre{display:flex;align-items:center;gap:14px}.manre b{margin:0}.manre .mrein{width:52px;background:radial-gradient(circle at 35% 30%,#fff6c8,#f3c623);border-color:#d7a800}.manerr{color:#c62828;font-weight:700;min-height:1em;margin:8px 0}.manb{display:flex;gap:10px}.manb .cjBtn{flex:1}.manb #manOk{background:linear-gradient(180deg,#8b7cf0,#6250d6 55%,#5140c2);color:#fff;border:1px solid #4a3ab3;box-shadow:0 4px 0 #392c94}.manb .cjBtn.sec{background:#fff;color:#333;border:1px solid #ccc;box-shadow:0 3px 0 #ccc}
 .gsep{display:block;height:8px}.gjunt{font-size:13px;color:#6250d6;font-weight:700}
 .cpend .cpg{display:flex;flex-direction:column;width:100%;gap:6px}.cpr{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.cpr2{border-top:1px dashed #ddd;padding-top:8px}.cpend .asig{align-self:flex-start;margin-top:4px}.cehgw{flex-direction:column;align-items:stretch!important;gap:8px}.cehg{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+#v-cenas .list>li{background:linear-gradient(180deg,#f6f4fd,#eeebf9);border:1px solid #ddd8f2;border-radius:14px;padding:12px 12px;margin:0 0 12px;box-shadow:0 3px 0 #d6d0ee,0 6px 12px rgba(60,40,140,.06)}#v-cenas .list>li:last-child{margin-bottom:2px}
 </style>
 </head>
 <body>
