@@ -15,7 +15,7 @@ window.addEventListener('unhandledrejection',e=>{errs.push('promesa: '+(e.reason
 document.addEventListener('DOMContentLoaded',()=>{if(errs.length)show();setTimeout(()=>{const sp=document.getElementById('splash');if(sp)sp.remove();if(!document.querySelector('#v-inicio .sq')&&!document.body.classList.contains('sub')){errs.push('La pantalla de inicio no se ha dibujado. Versión '+(document.querySelector('meta[name=loto-version]')||{}).content);show()}},6000)});})();
 </script>
 <title>Loto Egipto</title>
-<meta name="loto-version" content="1798242534">
+<meta name="loto-version" content="1798243240">
 <link rel="manifest" href="manifest.json?v=13">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=13">
 <link rel="icon" href="icon-192.png?v=13">
@@ -760,7 +760,7 @@ function renderCenas(){
   CENVIS={};grp.forEach(g=>{const k=norm(g[0].pago.sitio);if(k)(CENVIS[k]=CENVIS[k]||[]).push({l:g.map(m=>`${label(m)} ${m.y}`).join(' + '),f:g[0].pago.fecha})});
   const top=Object.entries(sitios).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));const mx=top.length?top[0][1]:1;
   const fmt=f=>{if(!f)return '';const [y,mo,d]=f.split('-');return `${+d}/${+mo}/${y.slice(2)}`};
-  const pgr=[];{const ix={};pend.forEach(m=>{const k=m.sem?'S'+cenaKey(m):`${m.y}-B${Math.floor((m.m-1)/2)}`;if(ix[k]){ix[k].push(m);return}ix[k]=[m];pgr.push(ix[k])})}
+  const pgr=[];for(let i=0;i<pend.length;i+=2)pgr.push(pend.slice(i,i+2));
   const tabs=[['pend','Pendientes',pgr.length],['todas','Cerradas',grp.length],['sitios','Ranking',top.length]];
   if(!tabs.some(t=>t[0]===cenTab))cenTab='pend';
   let body='';
