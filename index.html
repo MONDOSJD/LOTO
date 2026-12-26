@@ -15,7 +15,7 @@ window.addEventListener('unhandledrejection',e=>{errs.push('promesa: '+(e.reason
 document.addEventListener('DOMContentLoaded',()=>{if(errs.length)show();setTimeout(()=>{const sp=document.getElementById('splash');if(sp)sp.remove();if(!document.querySelector('#v-inicio .sq')&&!document.body.classList.contains('sub')){errs.push('La pantalla de inicio no se ha dibujado. Versión '+(document.querySelector('meta[name=loto-version]')||{}).content);show()}},6000)});})();
 </script>
 <title>Loto Egipto</title>
-<meta name="loto-version" content="1798243240">
+<meta name="loto-version" content="1798297586">
 <link rel="manifest" href="manifest.json?v=13">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=13">
 <link rel="icon" href="icon-192.png?v=13">
@@ -437,6 +437,7 @@ body input,body textarea{-webkit-user-select:text;user-select:text;-webkit-touch
 .gsep{display:block;height:8px}.gjunt{font-size:13px;color:#6250d6;font-weight:700}
 .cpend .cpg{display:flex;flex-direction:column;width:100%;gap:6px}.cpr{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.cpr2{border-top:1px dashed #ddd;padding-top:8px}.cpend .asig{align-self:flex-start;margin-top:4px}.cehgw{flex-direction:column;align-items:stretch!important;gap:8px}.cehg{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 #v-cenas .list>li{background:linear-gradient(180deg,#f6f4fd,#eeebf9);border:1px solid #ddd8f2;border-radius:14px;padding:12px 12px;margin:0 0 12px;box-shadow:0 3px 0 #d6d0ee,0 6px 12px rgba(60,40,140,.06)}#v-cenas .list>li:last-child{margin-bottom:2px}
+.cpend .asig{align-self:stretch;display:flex;align-items:center;justify-content:center;gap:12px;font-size:22px!important;font-weight:800;padding:12px 16px;border-radius:14px;margin-top:8px}.cpend .asig .asic{font-size:34px;line-height:1}
 </style>
 </head>
 <body>
@@ -764,7 +765,7 @@ function renderCenas(){
   const tabs=[['pend','Pendientes',pgr.length],['todas','Cerradas',grp.length],['sitios','Ranking',top.length]];
   if(!tabs.some(t=>t[0]===cenTab))cenTab='pend';
   let body='';
-  if(cenTab==='pend')body=pgr.length?`<ul class="list">${pgr.map(g=>`<li class="cpend"><span class="cpg">${g.map((m,k)=>{const ia=meses.indexOf(m),at=ia>=0?`data-hm="${ia}"`:m.label?`data-hy="${m.y}"`:'',go=ia>=0||m.label;return `<span class="cpr${k?' cpr2':''}"><b class="mlab${go?' mgo':''}" ${at}>${label(m)} ${m.y}${go?' ›':''}</b><span class="paytx${go?' pgo':''}" ${at} style="text-align:right;cursor:pointer">${payTxt(m,'<br>',true)}</span></span>`}).join('')}${RESTR?'':`<button class="asig" data-ak="${g.map(cenaKey).join('|')}">🍽️ Asignar cena${g.length>1?' ('+g.length+' meses)':''}</button>`}</span></li>`).join('')}</ul>`:'<p class="note">No hay cenas pendientes.</p>';
+  if(cenTab==='pend')body=pgr.length?`<ul class="list">${pgr.map(g=>`<li class="cpend"><span class="cpg">${g.map((m,k)=>{const ia=meses.indexOf(m),at=ia>=0?`data-hm="${ia}"`:m.label?`data-hy="${m.y}"`:'',go=ia>=0||m.label;return `<span class="cpr${k?' cpr2':''}"><b class="mlab${go?' mgo':''}" ${at}>${label(m)} ${m.y}${go?' ›':''}</b><span class="paytx${go?' pgo':''}" ${at} style="text-align:right;cursor:pointer">${payTxt(m,'<br>',true)}</span></span>`}).join('')}${RESTR?'':`<button class="asig" data-ak="${g.map(cenaKey).join('|')}"><span class="asic">🍽️</span>Asignar cena</button>`}</span></li>`).join('')}</ul>`:'<p class="note">No hay cenas pendientes.</p>';
   if(cenTab==='todas')body=`<ul class="list">${grp.map(g=>{const m=g[0];return `<li><span>${g.map((x,k)=>`${k?'<span class="gsep"></span>':''}<b class="mlab${meses.indexOf(x)>=0||x.label?' mgo':''}" ${meses.indexOf(x)>=0?`data-hm="${meses.indexOf(x)}"`:x.label?`data-hy="${x.y}"`:''}>${label(x)} ${x.y}${meses.indexOf(x)>=0||x.label?' ›':''}</b><br><span class="paytx">${payTxt(x," · ",true)}</span>`).join('')}${g.length>1?`<br><span class="meta gjunt">Pagadas juntas en una sola cena</span>`:''}</span><span style="text-align:right" ${norm(m.pago.sitio)?`class="gsit" data-gs="${norm(m.pago.sitio).replace(/"/g,'&quot;')}"`:''}>${cap(m.pago.sitio||'—')}<br><span class="meta">${fmt(m.pago.fecha)}${g.reduce((a,x)=>a+(+x.pago.importe||0),0)?` · ${g.reduce((a,x)=>a+(+x.pago.importe||0),0)} €`:''}</span></span></li>`}).join('')}</ul>`;
   if(cenTab==='sitios'){let pos=0,prev=null;body=`<ol class="rank">${top.map(([k,v],i)=>{if(v!==prev){pos=i+1;prev=v}return `<li class="rsit${k===cenHi?' rhi':''}" data-sit="${k.replace(/"/g,'&quot;')}"><span class="rp ${pos<=3?'m'+pos:''}">${pos}</span><span class="rn">${k}</span><b>${v}</b><i class="rchev">›</i></li>`}).join('')}</ol><p class="note" style="margin:10px 0 0">Toca un restaurante para ver cuándo fuimos.</p>`}
   $("#v-cenas").innerHTML=`<div class="subtabs">${tabs.map(([k,t,n])=>`<button class="stab ${k===cenTab?'on':''}" data-ct="${k}">${t}<span>${n}</span></button>`).join('')}</div>
