@@ -97,17 +97,17 @@ def main(xlsx, resp, bolp, botep=None, cenp=None):
 
     # ---- hoja SORTEOS APP (todos los sorteos oficiales que tiene la app) ----
     ws = sheet(wb, 'SORTEOS APP',
-               ['FECHA','DÍA','COMBINACIÓN','C','R','APUESTA GUI','APUESTA RIC','APUESTA RAÚL','REINT.','GUI','RIC','RAÚL','PREMIO €','DETALLE PREMIO','BOTE €'],
-               [12,6,22,5,5,20,20,20,7,6,6,6,10,34,14])
+               ['FECHA','DÍA','COMBINACIÓN','C','R','APUESTA GUI','APUESTA RIC','APUESTA RAÚL','REINT.','GUI','RIC','RAÚL','PREMIO €','DETALLE PREMIO'],
+               [12,6,22,5,5,20,20,20,7,6,6,6,10,34])
     for i, (d, r, b, pts, pr) in enumerate(rows, 2):
         ap = (b or {}).get('apuestas') or []
         vals = [d, WD[d.weekday()], ' '.join(f'{n:02d}' for n in r['n']), r.get('c'), r.get('r'),
                 *[' '.join(f'{n:02d}' for n in ap[j]) if j < len(ap) else None for j in range(3)],
-                (b or {}).get('reintegro'), *(pts or [None]*3), pr[0] or None, pr[1] or None, num(r.get('bote')) or None]
+                (b or {}).get('reintegro'), *(pts or [None]*3), pr[0] or None, pr[1] or None]
         for j, v in enumerate(vals, 1):
             c = ws.cell(i, j, v)
             if j == 1: c.number_format = 'DD/MM/YYYY'
-            if j in (13, 15): c.number_format = '#,##0.00 €'
+            if j == 13: c.number_format = '#,##0.00 €'
             if j not in (3, 6, 7, 8, 14): c.alignment = C
     log.append(f'SORTEOS APP: {len(rows)} sorteos ({rows[0][0]} a {rows[-1][0]})' if rows else 'SORTEOS APP: sin sorteos')
 
