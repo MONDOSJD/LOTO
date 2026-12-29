@@ -15,7 +15,7 @@ window.addEventListener('unhandledrejection',e=>{errs.push('promesa: '+(e.reason
 document.addEventListener('DOMContentLoaded',()=>{if(errs.length)show();setTimeout(()=>{const sp=document.getElementById('splash');if(sp)sp.remove();if(!document.querySelector('#v-inicio .sq')&&!document.body.classList.contains('sub')){errs.push('La pantalla de inicio no se ha dibujado. Versión '+(document.querySelector('meta[name=loto-version]')||{}).content);show()}},6000)});})();
 </script>
 <title>Loto Egipto</title>
-<meta name="loto-version" content="1798565440">
+<meta name="loto-version" content="1798573581">
 <link rel="manifest" href="manifest.json?v=13">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=13">
 <link rel="icon" href="icon-192.png?v=13">
@@ -473,12 +473,12 @@ window.LOTO_DATA={"jugadores":["Guillermo","Ricardo","Raúl"],"corto":["GUI","RI
 <script>
 (function(){
 const D=window.LOTO_DATA, P=D.jugadores, N=P.length;
-const CAJA_BOTE=50; // saldo inicial del bote
+const CAJA_BOTE=54; // saldo inicial del bote (1/1/2027)
 const BOTE={inicial:CAJA_BOTE,movs:[]};
 const boteTot=()=>Math.round((BOTE.inicial+BOTE.movs.reduce((a,m)=>a+(+m.i||0),0)+premiosAuto().reduce((a,m)=>a+m.i,0))*100)/100;
 const eur=v=>(Math.round(v*100)/100).toLocaleString('es-ES',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2})+' €';
 // Cuotas: saldo de inicio a 2/1/2027 (importe pendiente) y movimientos [{f:'AAAA-MM-DD',c:'concepto',i:importe}]
-const CUOTAS={raul:{inicio:null,movs:[]},ric:{inicio:null,movs:[]}};
+const CUOTAS={raul:{inicio:-16,movs:[]},ric:{inicio:-13,movs:[]}};
 const cuoSaldo=k=>{const c=CUOTAS[k];return Math.round(((c.inicio||0)+c.movs.reduce((a,m)=>a+(+m.i||0),0))*100)/100};
 const USR=(()=>{try{const q=new URLSearchParams(location.search).get('u');if(q){localStorage.setItem('loto.user.v1',q.toLowerCase());history.replaceState(null,'',location.pathname+location.hash)}return localStorage.getItem('loto.user.v1')||'ricardo'}catch(e){return 'ricardo'}})();
 const RESTR=['raul'].includes(USR);
@@ -1319,7 +1319,7 @@ function renderCuotas(){
     <div class="boQuick boDate"><button type="button" data-cqd="${today}" class="${fsel===today&&!cuWk?'on':''}">Hoy</button><button type="button" data-cqd="${ayer}" class="${fsel===ayer&&!cuWk?'on':''}">Ayer</button><button type="button" id="cuSem" class="${enSem&&fsel!==today&&fsel!==ayer||cuWk?'on':''}">Últimos 7 días</button><button type="button" id="cuOtra" class="${enSem?'':'on'}">📅 ${enSem?'Otra fecha':fsel.split('-').reverse().join('/')}</button><input type="date" id="cuF" value="${fsel}"></div>
     ${cuWk?wkRow(wk,fsel,'data-cqd'):''}${selBox(fsel)}
     <label>Importe (€)<input type="text" id="cuI" inputmode="decimal" placeholder="0,00" value="${cuV.i}"></label>
-    <button class="cjBtn boMas boSave" id="cuSave">Guardar ingreso</button>${cuMsg?`<p class="bomsg">${cuMsg}</p>`:''}`})()}</div><div class="card"><div class="cuS"><span>Saldo de inicio<small>2 de enero de 2027</small></span><b>${eu(c.inicio)}</b></div>
+    <button class="cjBtn boMas boSave" id="cuSave">Guardar ingreso</button>${cuMsg?`<p class="bomsg">${cuMsg}</p>`:''}`})()}</div><div class="card"><div class="cuS"><span>Saldo de inicio<small>1 de enero de 2027</small></span><b>${eu(c.inicio)}</b></div>
     <h2 style="margin:16px 0 6px">Movimientos</h2>${c.movs.length?`<ul class="list">${c.movs.map(m=>`<li><span>${m.f.split('-').reverse().join('/')}<br><span class="meta">${m.c}</span></span><b style="color:${m.i<0?'#c93636':'#0b8a3a'}">${m.i>0?'+':''}${eu(m.i)}</b></li>`).join('')}</ul>`:'<p class="note" style="margin:0">Todavía no hay movimientos.</p>'}</div>`})()}`;
   document.querySelectorAll('[data-cu]').forEach(b=>b.onclick=()=>{cuoTab=b.dataset.cu;renderCuotas()});
   const today=iso(new Date()),keep=()=>{cuV={f:$('#cuF').value||cuV.f||today,c:'',i:$('#cuI').value}};
@@ -1395,7 +1395,7 @@ function renderBote(){const today=iso(new Date()),ayer=iso(new Date(Date.now()-8
   </div>
   <div class="card"><div class="cjB big"><span>CAJA</span><b style="font-size:${(t=>t.length>6?Math.max(26,Math.round(56*6/t.length)):56)(eur(boteTot()))}px">${eur(boteTot())}</b></div>
   <h2 style="margin:16px 0 6px">Movimientos</h2>${movs.length?`<ul class="list bomov">${movs.map(m=>`<li><span><b>${m.f.split('-').reverse().join('/')}</b><br><span class="meta">${m.c}${m.auto?' <i class="autot">automático</i>':''}</span></span><b class="${m.i<0?'neg':'pos'}">${m.i>0?'+':'−'}${eur(Math.abs(m.i))}</b></li>`).join('')}</ul>`:'<p class="note" style="margin:0">Todavía no hay movimientos.</p>'}
-  <p class="note" style="margin:10px 0 0">Saldo inicial: ${eur(BOTE.inicial)}</p></div>`;
+  <p class="note" style="margin:10px 0 0">Saldo inicial a 1 de enero de 2027: ${eur(BOTE.inicial)}</p></div>`;
   const keep=()=>{boV={f:$('#boF').value||boV.f||today,c:$('#boC').value,i:$('#boI').value}};
   $('#boAcc').onclick=()=>{if(RESTR){restrToast();return}boOpen=!boOpen;boMsg='';renderBote()};
   document.querySelectorAll('[data-bm]').forEach(b=>b.onclick=()=>{keep();boMode=b.dataset.bm;boMsg='';renderBote()});
