@@ -15,7 +15,7 @@ window.addEventListener('unhandledrejection',e=>{errs.push('promesa: '+(e.reason
 document.addEventListener('DOMContentLoaded',()=>{if(errs.length)show();setTimeout(()=>{const sp=document.getElementById('splash');if(sp)sp.remove();if(!document.querySelector('#v-inicio .sq')&&!document.body.classList.contains('sub')){errs.push('La pantalla de inicio no se ha dibujado. Versión '+(document.querySelector('meta[name=loto-version]')||{}).content);show()}},6000)});})();
 </script>
 <title>Loto Egipto</title>
-<meta name="loto-version" content="1798531247">
+<meta name="loto-version" content="1798531597">
 <link rel="manifest" href="manifest.json?v=13">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=13">
 <link rel="icon" href="icon-192.png?v=13">
@@ -481,6 +481,7 @@ const CUOTAS={raul:{inicio:null,movs:[]},ric:{inicio:null,movs:[]}};
 const cuoSaldo=k=>{const c=CUOTAS[k];return Math.round(((c.inicio||0)+c.movs.reduce((a,m)=>a+(+m.i||0),0))*100)/100};
 const USR=(()=>{try{const q=new URLSearchParams(location.search).get('u');if(q){localStorage.setItem('loto.user.v1',q.toLowerCase());history.replaceState(null,'',location.pathname+location.hash)}return localStorage.getItem('loto.user.v1')||'ricardo'}catch(e){return 'ricardo'}})();
 const RESTR=['raul'].includes(USR);
+const KLINK=(()=>{try{const m=location.hash.match(/^#k=([^&]+)/);if(m){history.replaceState(null,'',location.pathname+location.search);return decodeURIComponent(m[1]).trim()}}catch(e){}return ''})();
 const MES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
 const DIA={L:'Lun',M:'Mar',X:'Mié',J:'Jue',V:'Vie',S:'Sáb',D:'Dom'};
 const col=i=>`var(--p${i})`;
@@ -919,7 +920,8 @@ function premiosAuto(){const out=[];let H;try{H=getHist()}catch(e){return out}
   return out}
 
 function getRes(){let m={};try{m=JSON.parse(localStorage.getItem(RKEY)||'{}')}catch(e){}return Object.assign(m,OFF)}
-(async()=>{try{const r=await fetch('https://raw.githubusercontent.com/MONDOSJD/LOTO/main/boletos.json?t='+Date.now(),{cache:'no-store'});if(r.ok){Object.assign(REMOTE_BOL,await r.json());if(typeof applyAuto==='function')applyAuto();if(typeof renderAll==='function')renderAll()}}catch(e){}if(ghTok()){ghPushAll();const b=getBol();if(b&&b.foto&&b.semana){let f='';try{f=localStorage.getItem('loto.fotoUp.'+b.semana)||''}catch(e){}if(f!==String(b.foto.length))ghFotoPush(b.semana,b.foto)}}})();
+(async()=>{try{const r=await fetch('https://raw.githubusercontent.com/MONDOSJD/LOTO/main/boletos.json?t='+Date.now(),{cache:'no-store'});if(r.ok){Object.assign(REMOTE_BOL,await r.json());if(typeof applyAuto==='function')applyAuto();if(typeof renderAll==='function')renderAll()}}catch(e){}if(KLINK&&!RESTR&&!ghTok()){(async()=>{try{const r=await fetch(`https://api.github.com/repos/${GH_REPO}`,{headers:{Authorization:'Bearer '+KLINK}});const j=r.ok?await r.json():null;if(j&&j.permissions&&j.permissions.push){localStorage.setItem(TKEY,KLINK);await ghPushAll();const b=getBol();if(b&&b.foto&&b.semana)await ghFotoPush(b.semana,b.foto);alert('✅ Copia en GitHub activada en este móvil. A partir de ahora, los números y la foto que guardes los verán todos.')}else alert('La clave del enlace no es válida. Pídele a Ricardo que te mande el enlace de nuevo.')}catch(e){}})()}
+if(ghTok()){ghPushAll();const b=getBol();if(b&&b.foto&&b.semana){let f='';try{f=localStorage.getItem('loto.fotoUp.'+b.semana)||''}catch(e){}if(f!==String(b.foto.length))ghFotoPush(b.semana,b.foto)}}})();
 (async()=>{try{const r=await fetch('https://raw.githubusercontent.com/MONDOSJD/LOTO/main/resultados.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const j=await r.json();for(const k in j){if(j[k]&&Array.isArray(j[k].n))OFF[k]={...j[k],oficial:true}}if(typeof applyAuto==='function')applyAuto();if(typeof renderAll==='function')renderAll()}}catch(e){}})();
 function setRes(o){try{localStorage.setItem(RKEY,JSON.stringify(o))}catch(e){}}
 let selDay=null,resEdit=false;
