@@ -15,7 +15,7 @@ window.addEventListener('unhandledrejection',e=>{errs.push('promesa: '+(e.reason
 document.addEventListener('DOMContentLoaded',()=>{if(errs.length)show();setTimeout(()=>{const sp=document.getElementById('splash');if(sp)sp.remove();if(!document.querySelector('#v-inicio .sq')&&!document.body.classList.contains('sub')){errs.push('La pantalla de inicio no se ha dibujado. Versión '+(document.querySelector('meta[name=loto-version]')||{}).content);show()}},6000)});})();
 </script>
 <title>Loto Egipto</title>
-<meta name="loto-version" content="1798531597">
+<meta name="loto-version" content="1798531890">
 <link rel="manifest" href="manifest.json?v=13">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=13">
 <link rel="icon" href="icon-192.png?v=13">
@@ -439,6 +439,7 @@ body input,body textarea{-webkit-user-select:text;user-select:text;-webkit-touch
 #v-cenas .list>li{background:linear-gradient(180deg,#f6f4fd,#eeebf9);border:1px solid #ddd8f2;border-radius:14px;padding:12px 12px;margin:0 0 12px;box-shadow:0 3px 0 #d6d0ee,0 6px 12px rgba(60,40,140,.06)}#v-cenas .list>li:last-child{margin-bottom:2px}
 .cpend .asig{align-self:stretch;display:flex;align-items:center;justify-content:center;gap:12px;font-size:22px!important;font-weight:800;padding:12px 16px;border-radius:14px;margin-top:8px}.cpend .asig .asic{font-size:34px;line-height:1}
 .ghwarn{background:#fff3cd;border:1px solid #f0c36d;color:#5c4100;border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:15px;line-height:1.35}
+.ghbox .ghshare{display:block;width:100%;margin-top:10px;font-size:16px}
 </style>
 </head>
 <body>
@@ -969,10 +970,11 @@ function renderSemana(){
     :past?`<p class="note" style="margin:0">No hay guardados los números de esa semana.</p>`:`<p class="note" style="margin:0 0 10px">Aún no hay números para esta semana.</p><div class="btnrow"><button class="btn" data-go2="boleto">Hacer foto del boleto</button><button class="btn ghost" id="editA">Apuntarlos a mano</button></div>`}
   </div>`;
   {const box=document.createElement('div');box.className='ghbox';const tk=ghTok();
-   box.innerHTML=tk?`<span>☁️ Copia en GitHub: <b>${ghState&&ghState!=='ok'?ghState:'activada'}</b></span> <button class="linkbtn" id="ghOff">Quitar clave</button>`
+   box.innerHTML=tk?`<span>☁️ Copia en GitHub: <b>${ghState&&ghState!=='ok'?ghState:'activada'}</b></span> <button class="linkbtn" id="ghOff">Quitar clave</button>${RESTR?'':`<button class="btn ghost ghshare" id="ghShare">📤 Enviar activación a Guillermo</button>`}`
      :`<span>☁️ Copia en GitHub: <b>desactivada</b></span><div class="ghrow"><input id="ghIn" type="password" placeholder="Pega aquí la clave de GitHub" autocomplete="off"><button class="btn" id="ghSave">Activar</button></div>`;
    $('#v-semana').appendChild(box);
    if(!tk&&!RESTR&&(()=>{const lb=getBol();return lb&&lb.semana===wk&&!(typeof REMOTE_BOL!=='undefined'&&REMOTE_BOL&&REMOTE_BOL[wk])})()){const w=document.createElement('div');w.className='ghwarn';w.innerHTML='⚠️ En este móvil la <b>copia en GitHub está desactivada</b>: estos números y la foto <b>solo los ves tú</b>. Pega la clave abajo, en «Copia en GitHub», y pulsa Activar para que los vean todos.';$('#v-semana').prepend(w)}
+   const gs=$('#ghShare');if(gs)gs.onclick=async()=>{const url=`${location.origin}${location.pathname}?u=guillermo#k=${encodeURIComponent(tk)}`;const txt='Abre este enlace una vez en tu móvil para activar la app de la peña (copia en GitHub):';try{if(navigator.share){await navigator.share({title:'Loto Egipto',text:txt,url});return}}catch(e){if(e&&e.name==='AbortError')return}try{await navigator.clipboard.writeText(url);gs.textContent='✅ Enlace copiado: pégalo en WhatsApp a Guillermo'}catch(e){prompt('Copia este enlace y envíaselo a Guillermo:',url)}};
    const off=$('#ghOff');if(off)off.onclick=()=>{try{localStorage.removeItem(TKEY)}catch(e){}ghState='';renderSemana()};
    const sv=$('#ghSave');if(sv)sv.onclick=async()=>{const v=$('#ghIn').value.trim();if(!v)return;sv.disabled=true;sv.textContent='Comprobando…';
      try{const r=await fetch(`https://api.github.com/repos/${GH_REPO}`,{headers:{Authorization:'Bearer '+v}});const j=r.ok?await r.json():null;
