@@ -15,7 +15,7 @@ window.addEventListener('unhandledrejection',e=>{errs.push('promesa: '+(e.reason
 document.addEventListener('DOMContentLoaded',()=>{if(errs.length)show();setTimeout(()=>{const sp=document.getElementById('splash');if(sp)sp.remove();if(!document.querySelector('#v-inicio .sq')&&!document.body.classList.contains('sub')){errs.push('La pantalla de inicio no se ha dibujado. Versión '+(document.querySelector('meta[name=loto-version]')||{}).content);show()}},6000)});})();
 </script>
 <title>Loto Egipto</title>
-<meta name="loto-version" content="1798531890">
+<meta name="loto-version" content="1798564123">
 <link rel="manifest" href="manifest.json?v=13">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=13">
 <link rel="icon" href="icon-192.png?v=13">
@@ -970,9 +970,9 @@ function renderSemana(){
     :past?`<p class="note" style="margin:0">No hay guardados los números de esa semana.</p>`:`<p class="note" style="margin:0 0 10px">Aún no hay números para esta semana.</p><div class="btnrow"><button class="btn" data-go2="boleto">Hacer foto del boleto</button><button class="btn ghost" id="editA">Apuntarlos a mano</button></div>`}
   </div>`;
   {const box=document.createElement('div');box.className='ghbox';const tk=ghTok();
-   box.innerHTML=tk?`<span>☁️ Copia en GitHub: <b>${ghState&&ghState!=='ok'?ghState:'activada'}</b></span> <button class="linkbtn" id="ghOff">Quitar clave</button>${RESTR?'':`<button class="btn ghost ghshare" id="ghShare">📤 Enviar activación a Guillermo</button>`}`
+   box.innerHTML=tk?`<span>☁️ Copia en GitHub: <b>${ghState&&ghState!=='ok'?ghState:'activada'}</b></span> <button class="linkbtn" id="ghOff">Quitar clave</button>`
      :`<span>☁️ Copia en GitHub: <b>desactivada</b></span><div class="ghrow"><input id="ghIn" type="password" placeholder="Pega aquí la clave de GitHub" autocomplete="off"><button class="btn" id="ghSave">Activar</button></div>`;
-   $('#v-semana').appendChild(box);
+   if(!RESTR)$('#v-semana').appendChild(box);
    if(!tk&&!RESTR&&(()=>{const lb=getBol();return lb&&lb.semana===wk&&!(typeof REMOTE_BOL!=='undefined'&&REMOTE_BOL&&REMOTE_BOL[wk])})()){const w=document.createElement('div');w.className='ghwarn';w.innerHTML='⚠️ En este móvil la <b>copia en GitHub está desactivada</b>: estos números y la foto <b>solo los ves tú</b>. Pega la clave abajo, en «Copia en GitHub», y pulsa Activar para que los vean todos.';$('#v-semana').prepend(w)}
    const gs=$('#ghShare');if(gs)gs.onclick=async()=>{const url=`${location.origin}${location.pathname}?u=guillermo#k=${encodeURIComponent(tk)}`;const txt='Abre este enlace una vez en tu móvil para activar la app de la peña (copia en GitHub):';try{if(navigator.share){await navigator.share({title:'Loto Egipto',text:txt,url});return}}catch(e){if(e&&e.name==='AbortError')return}try{await navigator.clipboard.writeText(url);gs.textContent='✅ Enlace copiado: pégalo en WhatsApp a Guillermo'}catch(e){prompt('Copia este enlace y envíaselo a Guillermo:',url)}};
    const off=$('#ghOff');if(off)off.onclick=()=>{try{localStorage.removeItem(TKEY)}catch(e){}ghState='';renderSemana()};
