@@ -165,7 +165,7 @@ def main(xlsx, resp, bolp, botep=None, cenp=None):
             ahora = dt.datetime.utcnow() + dt.timedelta(hours=1)
         d = dt.datetime(2027, 1, 4, 19, 0)
         while d <= ahora:
-            auto.append({'f': d.date().isoformat(), 'c': 'Gastos semanales (automático)', 'i': -3}); d += dt.timedelta(days=7)
+            auto.append({'f': d.date().isoformat(), 'c': 'Cuota semanal', 'i': -3}); d += dt.timedelta(days=7)
         for m in sorted((c.get('movs') or []) + auto, key=lambda x: x.get('f') or ''):
             v = float(m.get('i') or 0); sal += v
             wsq.cell(r, 1, nom)
