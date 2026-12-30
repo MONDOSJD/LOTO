@@ -150,14 +150,23 @@ def main(xlsx, resp, bolp, botep=None, cenp=None):
         except Exception: wsn.cell(i, 3, v.get('fecha'))
     log.append(f'CENAS APP: {len(cenas)} cenas')
 
-    # ---- hoja SALDOS APP (ingresos de Raúl y Ricardo) ----
+    # ---- hoja SALDOS APP (ingresos de Raúl y Ricardo + gastos semanales automáticos de -3 € cada lunes 19:00 desde 4/1/2027) ----
     wsq = sheet(wb, 'SALDOS APP', ['PERSONA','FECHA','CONCEPTO','IMPORTE €','SALDO €'], [12,12,40,11,11])
     r = 2
     for k, nom in (('raul', 'RAÚL'), ('ric', 'RICARDO')):
         c = cuotas.get(k) or {}
         sal = float(c.get('inicio') or 0)
         wsq.cell(r, 1, nom).font = Font(bold=True); wsq.cell(r, 3, 'Saldo de inicio'); wsq.cell(r, 5, sal).number_format = '#,##0.00 €'; r += 1
-        for m in sorted(c.get('movs') or [], key=lambda x: x.get('f') or ''):
+        auto = []
+        try:
+            from zoneinfo import ZoneInfo
+            ahora = dt.datetime.now(ZoneInfo('Europe/Madrid')).replace(tzinfo=None)
+        except Exception:
+            ahora = dt.datetime.utcnow() + dt.timedelta(hours=1)
+        d = dt.datetime(2027, 1, 4, 19, 0)
+        while d <= ahora:
+            auto.append({'f': d.date().isoformat(), 'c': 'Gastos semanales (automático)', 'i': -3}); d += dt.timedelta(days=7)
+        for m in sorted((c.get('movs') or []) + auto, key=lambda x: x.get('f') or ''):
             v = float(m.get('i') or 0); sal += v
             wsq.cell(r, 1, nom)
             try: wsq.cell(r, 2, dt.date.fromisoformat(m.get('f'))).number_format = 'DD/MM/YYYY'
