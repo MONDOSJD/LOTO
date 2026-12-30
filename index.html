@@ -15,7 +15,7 @@ window.addEventListener('unhandledrejection',e=>{errs.push('promesa: '+(e.reason
 document.addEventListener('DOMContentLoaded',()=>{if(errs.length)show();setTimeout(()=>{const sp=document.getElementById('splash');if(sp)sp.remove();if(!document.querySelector('#v-inicio .sq')&&!document.body.classList.contains('sub')){errs.push('La pantalla de inicio no se ha dibujado. Versión '+(document.querySelector('meta[name=loto-version]')||{}).content);show()}},6000)});})();
 </script>
 <title>Loto Egipto</title>
-<meta name="loto-version" content="1798638223">
+<meta name="loto-version" content="1798638539">
 <link rel="manifest" href="manifest.json?v=13">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=13">
 <link rel="icon" href="icon-192.png?v=13">
@@ -482,7 +482,7 @@ const eur=v=>(Math.round(v*100)/100).toLocaleString('es-ES',{minimumFractionDigi
 // Cuotas: saldo de inicio a 2/1/2027 (importe pendiente) y movimientos [{f:'AAAA-MM-DD',c:'concepto',i:importe}]
 const CUOTAS={raul:{inicio:-16,movs:[]},ric:{inicio:-13,movs:[]}};
 // Cuota semanal automática: -3 € a Raúl y a Ricardo cada lunes a las 19:00 desde el 4/1/2027
-const cuoAuto=()=>{const out=[],now=new Date();let d=new Date(2027,0,4,19,0,0);while(d<=now){out.push({f:`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,c:'Gastos semanales (automático)',i:-3,auto:1});d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+7,19,0,0)}return out};
+const cuoAuto=()=>{const out=[],now=new Date();let d=new Date(2027,0,4,19,0,0);while(d<=now){out.push({f:`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,c:'Cuota semanal',i:-3,auto:1});d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+7,19,0,0)}return out};
 const cuoMovs=k=>[...CUOTAS[k].movs,...cuoAuto()].sort((a,b)=>a.f<b.f?1:a.f>b.f?-1:0);
 const cuoSaldo=k=>{const c=CUOTAS[k];return Math.round(((c.inicio||0)+cuoMovs(k).reduce((a,m)=>a+(+m.i||0),0))*100)/100};
 const USR=(()=>{try{const q=new URLSearchParams(location.search).get('u');if(q){localStorage.setItem('loto.user.v1',q.toLowerCase());history.replaceState(null,'',location.pathname+location.hash)}return localStorage.getItem('loto.user.v1')||'ricardo'}catch(e){return 'ricardo'}})();
